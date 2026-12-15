@@ -43,13 +43,14 @@ form.addEventListener("submit", (evento) => {
     return;
   }
 
-const seuNumero = "5541999809260"; // Substitua pelo seu número de WhatsApp no formato internacional (sem espaços ou símbolos)
+const seuNumero = "5541999809260";
 const mensagem = `Olá, WVM Lab! Me chamo ${nome} (WhatsApp: ${whatsapp}) e gostaria de solicitar um orçamento.`;
-const url = `https://wa.me{seuNumero}?text=${encodeURIComponent(mensagem)}`;
+const url = "https://wa.me" + "/" + seuNumero + "?text=" + encodeURIComponent(mensagem);
 
 retorno.textContent = "Abrindo seu WhatsApp...";
 retorno.style.color = "#16a34a";
 window.open(url, "_blank");
 form.reset();
+
 
 });
