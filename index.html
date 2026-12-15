@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Descrição objetiva do negócio para aparecer no Google." />
+  <title>Nome da Marca | Proposta Principal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topo">
+    <div class="container nav-flex">
+      <a href="#" class="logo">WVM<span>Lab</span></a>
+
+      <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="menu" id="menu">
+        <a href="#solucoes">Soluções</a>
+        <a href="#diferenciais">Diferenciais</a>
+        <a href="#contato" class="btn btn-outline">Falar Agora</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-content">
+        <span class="badge revelar">Solução Sob Medida • Alta Performance</span>
+        <h1 class="revelar">Transforme visitantes em clientes todos os dias</h1>
+        <p class="revelar">
+          Uma estrutura clara, rápida e pensada para gerar confiança e resultados reais no computador e no celular.
+        </p>
+        <div class="hero-acoes revelar">
+          <a href="#contato" class="btn btn-primary btn-glow">Solicitar Orçamento</a>
+          <a href="#solucoes" class="btn btn-ghost">Ver Como Funciona</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="solucoes" class="secao container">
+      <div class="secao-header revelar">
+        <h2>O que entregamos</h2>
+        <p>Estrutura modular pronta para adaptar a qualquer nicho ou negócio.</p>
+      </div>
+
+      <div class="grid-cards">
+        <article class="card revelar">
+          <div class="card-icone">01</div>
+          <h3>Design Responsivo</h3>
+          <p>Layout que se adapta perfeitamente a telas de celular, tablet e desktop sem quebrar elementos.</p>
+        </article>
+
+        <article class="card revelar">
+          <div class="card-icone">02</div>
+          <h3>Carregamento Rápido</h3>
+          <p>Código limpo e sem peso desnecessário para manter a atenção do visitante desde o primeiro segundo.</p>
+        </article>
+
+        <article class="card revelar">
+          <div class="card-icone">03</div>
+          <h3>Foco em Conversão</h3>
+          <p>Chamadas para ação estratégicas e formulário direto para facilitar o contato do cliente.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="diferenciais" class="secao secao-alt">
+      <div class="container grid-duplo">
+        <div class="revelar">
+          <span class="subtitulo">Por que escolher</span>
+          <h2>Visual moderno com identidade própria</h2>
+          <p>
+            Troque apenas as variáveis de cor no topo do CSS para adaptar toda a identidade visual da página ao estilo de cada cliente.
+          </p>
+        </div>
+
+        <div class="lista-checks revelar">
+          <div class="check-item">✓ Estrutura semântica otimizada para SEO</div>
+          <div class="check-item">✓ Animações fluidas sem travar o celular</div>
+          <div class="check-item">✓ Botões com resposta visual imediata</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato" class="secao container">
+      <div class="box-contato revelar">
+        <h2>Vamos conversar sobre seu projeto?</h2>
+        <p>Preencha os dados abaixo para simular o envio ou conectar ao seu WhatsApp.</p>
+
+        <form id="form-lead">
+          <input type="text" id="nome" placeholder="Seu nome" required />
+          <input type="tel" id="whatsapp" placeholder="Seu WhatsApp (com DDD)" required />
+          <button type="submit" class="btn btn-primary btn-glow">Enviar Contato</button>
+        </form>
+
+        <p id="mensagem-retorno" class="retorno"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <p>© 2026 WVMLab — Template Base Responsivo.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html> 
