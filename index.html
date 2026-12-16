@@ -11,7 +11,10 @@
 <body>
   <header class="topo">
     <div class="container nav-flex">
-      <a href="#" class="logo">WVM<span>Lab</span></a>
+     <a href="#" class="logo">
+  <img src="img/logo-topo.png" alt="WVM Lab">
+</a>
+
 
       <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu">
         <span></span>
@@ -29,6 +32,7 @@
 
   <main>
     <section class="hero">
+      <canvas id="ondas-dna"></canvas>
       <div class="container hero-content">
         <span class="badge revelar">Solução Sob Medida • Alta Performance</span>
         <h1 class="revelar">Transforme visitantes em clientes todos os dias</h1>
@@ -88,26 +92,35 @@
     </section>
 
     <section id="contato" class="secao container">
-      <div class="box-contato revelar">
-        <h2>Vamos conversar sobre seu projeto?</h2>
-        <p>Preencha os dados abaixo para simular o envio ou conectar ao seu WhatsApp.</p>
+          <div class="box-contato revelar">
+        <h2>Vamos tirar seu projeto do papel?</h2>
+        <p>Preencha seu nome ou empresa abaixo para iniciar o atendimento direto no WhatsApp.</p>
+
+        <div class="resumo-contrato">
+          <div>⚡ <strong>Entrega rápida:</strong> Até 3 dias úteis</div>
+          <div>💳 <strong>Pagamento:</strong> 50% entrada + 50% na entrega</div>
+          <div>📩 <strong>Materiais (fotos/textos):</strong> Envie exclusivamente para:  <span>contato.wvmlab@gmail.com</span></div>
+        </div>
 
         <form id="form-lead">
           <input type="text" id="nome" placeholder="Seu nome" required />
+          <input type="text" id="empresa" placeholder="Nome da empresa ou comércio (para o site)" required />
           <input type="tel" id="whatsapp" placeholder="Seu WhatsApp (com DDD)" required />
-          <button type="submit" class="btn btn-primary btn-glow">Enviar Contato</button>
+          <button type="submit" class="btn btn-primary btn-glow">Iniciar Contratação no WhatsApp</button>
         </form>
+
 
         <p id="mensagem-retorno" class="retorno"></p>
       </div>
+
     </section>
   </main>
 
-  <footer class="rodape">
-    <div class="container">
-      <p>© 2026 WVMLab — Template Base Responsivo.</p>
-    </div>
-  </footer>
+<footer class="rodape">
+  <img src="img/logo-rodape.png" alt="WVM Lab" class="logo-rodape">
+  <p>© 2026 WVM Lab. Todos os direitos reservados.</p>
+</footer>
+
 
   <script src="script.js"></script>
 </body>
