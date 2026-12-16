@@ -635,16 +635,23 @@ input:focus {
 }
 /* Grade 2x2 simétrica no desktop e 1 coluna no mobile */
 .exemplos-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 1.5rem !important;
 }
 
 @media (min-width: 768px) {
   .exemplos-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
 }
+
+/* Garante que nenhum card ocupe 2 colunas ou fique solto */
+.exemplos-grid .card-exemplo,
+.exemplos-grid .card-exemplo-destaque {
+  grid-column: span 1 !important;
+}
+
 
 /* Barra de filtros dinâmica */
 .exemplos-filtros {
