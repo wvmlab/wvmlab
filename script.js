@@ -102,3 +102,14 @@ if (canvas) {
 
   desenharOndas();
 }
+const btnCopiar = document.getElementById("btn-copiar-email");
+
+if (btnCopiar) {
+  btnCopiar.addEventListener("click", () => {
+    navigator.clipboard.writeText("contato.wvmlab@gmail.com");
+    btnCopiar.textContent = "Copiado!";
+    setTimeout(() => {
+      btnCopiar.textContent = "Copiar";
+    }, 2000);
+  });
+}

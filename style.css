@@ -81,18 +81,26 @@ body {
 }
 
 .logo img {
-  height: clamp(58px, 7vw, 80px); /* Bem maior e 100% responsivo */
-  max-width: none;                 /* Libera a largura para não travar o crescimento */
+  height: clamp(58px, 7vw, 80px);
+  max-width: none;
   width: auto;
   object-fit: contain;
   display: block;
-  mix-blend-mode: lighten;
-  filter: brightness(0.95) contrast(1.25); /* Zera o fundo da imagem para sumir o retângulo */
-  transition: transform 0.3s ease;
+  animation: pulsoLogo 4s ease-in-out infinite;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .logo img:hover {
-  transform: scale(1.04);
+  transform: scale(1.06) rotate(-2deg);
+}
+
+@keyframes pulsoLogo {
+  0%, 100% {
+    filter: drop-shadow(0 0 4px rgba(16, 185, 129, 0.15));
+  }
+  50% {
+    filter: drop-shadow(0 0 14px rgba(16, 185, 129, 0.55));
+  }
 }
 
 /* Controla a logo do rodapé */
@@ -324,7 +332,7 @@ body {
 
 .grid-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
   gap: 24px;
 }
 
@@ -433,20 +441,49 @@ body {
   background: rgba(16, 185, 129, 0.06);
   border: 1px solid rgba(16, 185, 129, 0.25);
   border-radius: var(--raio);
-  padding: 16px;
+  padding: 14px;
   margin-bottom: 22px;
   text-align: left;
-  font-size: 0.9rem;
+  font-size: clamp(0.75rem, 3vw, 0.9rem);
+  line-height: 1.45;
   color: var(--cor-texto);
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
-.resumo-contrato span {
+.resumo-contrato a {
   color: var(--cor-primaria);
   font-weight: 600;
+  text-decoration: none;
+  display: inline-block;
+  border-bottom: 1px dashed rgba(16, 185, 129, 0.5);
+  transition: color 0.2s ease, border-color 0.2s ease;
 }
+
+.resumo-contrato a:hover {
+  color: var(--cor-destaque);
+  border-bottom-style: solid;
+}
+.btn-copiar {
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--cor-primaria);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-left: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-copiar:hover {
+  background: var(--cor-primaria);
+  color: #052e16;
+}
+
+
 
 
 form {
@@ -512,6 +549,9 @@ input:focus {
 /* =========================================================
    AJUSTES PARA CELULAR (RESPONSIVIDADE MOBILE)
    ========================================================= */
+/* =========================================================
+   AJUSTES PARA CELULAR (RESPONSIVIDADE MOBILE)
+   ========================================================= */
 @media (max-width: 768px) {
   .menu-toggle {
     display: flex;
@@ -519,7 +559,7 @@ input:focus {
 
   .menu {
     position: absolute;
-    top: 72px;
+    top: 92px;
     left: 0;
     right: 0;
     background: var(--cor-superficie);
@@ -533,11 +573,20 @@ input:focus {
     display: flex;
   }
 
+  .grid-cards {
+    grid-template-columns: 1fr; /* Garante 1 card por linha perfeito no celular */
+  }
+
   .hero {
     padding: 68px 0;
   }
 
-  .hero-acoes .btn {
+   .hero-acoes .btn {
     width: 100%;
   }
+
+  .box-contato {
+    padding: 32px 18px;
+  }
 }
+
