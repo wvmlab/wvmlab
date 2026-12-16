@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barbearia Navalha de Ouro | Experiência Premium</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .btn-brilho {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .btn-brilho:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 12px 28px -5px rgba(245, 158, 11, 0.45);
+    }
+    .btn-brilho::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+      transform: skewX(-25deg);
+      animation: brilhoPassando 3.5s infinite;
+    }
+    @keyframes brilhoPassando {
+      0% { left: -100%; }
+      40%, 100% { left: 150%; }
+    }
+
+    @keyframes kenBurnsSuave {
+      0% { transform: scale(1) translate3d(0, 0, 0); }
+      50% { transform: scale(1.06) translate3d(-1%, -1%, 0); }
+      100% { transform: scale(1) translate3d(0, 0, 0); }
+    }
+    .foto-animada {
+      animation: kenBurnsSuave 14s ease-in-out infinite;
+    }
+
+    .img-zoom {
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), filter 0.65s ease;
+    }
+    .card-foto:hover .img-zoom {
+      transform: scale(1.1);
+      filter: brightness(1.06);
+    }
+
+    .reflexo-vidro {
+      position: relative;
+      overflow: hidden;
+    }
+    .reflexo-vidro::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 55%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+      transform: skewX(-22deg);
+      transition: left 0.85s ease;
+      z-index: 10;
+      pointer-events: none;
+    }
+    .reflexo-vidro:hover::before {
+      left: 140%;
+    }
+
+    @keyframes pulsoWhatsapp {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65); }
+      70% { box-shadow: 0 0 0 15px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+    .wpp-pulse {
+      animation: pulsoWhatsapp 2.2s infinite;
+    }
+  </style>
+</head>
+<body class="bg-zinc-950 text-zinc-100 font-sans antialiased selection:bg-amber-500 selection:text-zinc-950">
+
+  <div class="bg-gradient-to-r from-amber-600 via-amber-400 to-amber-600 text-zinc-950 text-xs font-extrabold text-center py-2 px-4 tracking-wide">
+    MODELO PRO — Simulador Interativo + Animações + Galeria + Prova Social + FAQ • WVM Lab
+  </div>
+
+  <nav class="sticky top-0 z-40 bg-zinc-950/85 backdrop-blur-md border-b border-zinc-800/80">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="#" class="font-extrabold text-lg tracking-wider text-amber-400">
+        NAVALHA DE OURO
+      </a>
+      <div class="hidden md:flex items-center gap-8 text-sm text-zinc-300">
+        <a href="#servicos" class="hover:text-amber-400 transition-colors">Serviços</a>
+        <a href="#galeria" class="hover:text-amber-400 transition-colors">Galeria</a>
+        <a href="#depoimentos" class="hover:text-amber-400 transition-colors">Avaliações</a>
+        <a href="#faq" class="hover:text-amber-400 transition-colors">Dúvidas</a>
+      </div>
+      <a href="#simulador" data-wpp="Olá! Vim pelo site e quero agendar um horário."
+         class="bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs font-bold px-4 py-2.5 rounded-lg transition-all hover:scale-105">
+        Testar Agendamento
+      </a>
+    </div>
+  </nav>
+
+  <!-- HERO (TOPO) - SIMULADOR + FOTO 1 -->
+  <header id="simulador" class="relative overflow-hidden">
+    <div class="absolute -top-24 -left-24 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-6xl mx-auto px-6 py-16 md:py-24 grid md:grid-cols-2 gap-12 items-center">
+      <div class="reveal">
+        <span class="inline-flex items-center gap-2 bg-amber-500/10 text-amber-400 border border-amber-500/30 text-xs font-bold px-3.5 py-1.5 rounded-full mb-5">
+          <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+          BARBEARIA PREMIUM • HORA MARCADA
+        </span>
+
+        <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-5">
+          Mais que um corte. <span class="text-amber-400">Sua melhor versão.</span>
+        </h1>
+
+        <p class="text-zinc-400 text-lg mb-6 leading-relaxed">
+          Visagismo masculino, barba na toalha quente e ambiente exclusivo com bebida cortesia. Veja na prática como seu cliente agenda com você pelo WhatsApp.
+        </p>
+
+        <!-- SIMULADOR INTERATIVO DE WHATSAPP (BARBEARIA PRO) -->
+        <div class="bg-zinc-900/95 border border-amber-500/40 rounded-2xl p-5 text-left shadow-xl mb-6">
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-amber-400 mb-1">
+            ⚡ Simulador ao vivo no seu WhatsApp
+          </span>
+          <p class="text-sm text-zinc-300 mb-3">
+            Digite <strong>seu próprio número</strong> abaixo para testar como você receberá as mensagens de agendamento dos seus clientes:
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input
+              type="tel"
+              id="whats-teste"
+              placeholder="(41) 99999-9999"
+              maxlength="15"
+              oninput="this.value = this.value.replace(/\D/g,'').replace(/^(\d{2})(\d)/g,'($1) $2').replace(/(\d)(\d{4})$/,'$1-$2')"
+              class="flex-1 bg-zinc-950 border border-zinc-700 focus:border-amber-400 rounded-xl px-4 py-3 text-white text-sm outline-none transition"
+            />
+            <button
+              type="button"
+              onclick="testarWhatsApp('Olá! Gostaria de agendar um horário na Barbearia.')"
+              class="btn-brilho active:scale-95 bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-extrabold text-sm px-5 py-3 rounded-xl transition-all duration-200 shadow-[0_0_20px_rgba(16,185,129,0.35)] hover:shadow-[0_0_28px_rgba(16,185,129,0.6)] cursor-pointer shrink-0"
+            >
+              Simular Mensagem →
+            </button>
+          </div>
+
+          <p id="status-simulador" class="text-xs text-zinc-400 mt-2">
+            Ou clique em qualquer botão de serviço abaixo para simular a mensagem daquele pacote no seu número.
+          </p>
+          <p id="erro-whats-teste" class="text-xs text-red-400 mt-1.5 hidden">
+            Informe seu número com DDD para testar como a mensagem chega no seu WhatsApp.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-3">
+          <a href="#servicos"
+             class="inline-flex items-center justify-center border border-zinc-700 hover:border-amber-500/50 hover:bg-zinc-900 text-zinc-200 font-semibold px-6 py-3.5 rounded-xl transition-all">
+            Ver Tabela de Preços
+          </a>
+        </div>
+
+        <div class="grid grid-cols-3 gap-4 mt-8 pt-6 border-t border-zinc-800/80">
+          <div>
+            <p class="text-2xl font-extrabold text-white">+2.500</p>
+            <p class="text-xs text-zinc-400">Clientes atendidos</p>
+          </div>
+          <div>
+            <p class="text-2xl font-extrabold text-amber-400">4.9 ★</p>
+            <p class="text-xs text-zinc-400">Nota no Google</p>
+          </div>
+          <div>
+            <p class="text-2xl font-extrabold text-white">0 min</p>
+            <p class="text-xs text-zinc-400">Atraso no horário</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal card-foto reflexo-vidro rounded-3xl overflow-hidden border border-zinc-800 shadow-2xl relative group">
+        <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=900&q=80"
+             alt="Interior da Barbearia"
+             class="img-zoom foto-animada w-full h-[440px] object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/85 via-transparent to-transparent"></div>
+        <div class="absolute bottom-5 left-5 right-5 flex items-center justify-between bg-zinc-950/80 backdrop-blur-md p-4 rounded-2xl border border-zinc-800">
+          <div>
+            <p class="text-xs text-amber-400 font-bold">AMBIENTE CLIMATIZADO</p>
+            <p class="text-sm text-zinc-200 font-medium">Café expresso &amp; cerveja gelada cortesia</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SERVIÇOS E PACOTES -->
+  <section id="servicos" class="bg-zinc-900/60 border-y border-zinc-800 py-20 px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+        <h2 class="text-3xl md:text-4xl font-extrabold mb-3">Serviços &amp; Combos</h2>
+        <p class="text-zinc-400">Escolha o atendimento ideal para o seu estilo e simule a reserva com o seu número.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="reveal bg-zinc-950 p-7 rounded-2xl border border-zinc-800 hover:border-amber-500/40 transition-all duration-300 hover:-translate-y-2 flex flex-col justify-between">
+          <div>
+            <div class="flex justify-between items-center mb-3">
+              <h3 class="font-bold text-xl">Corte Executivo</h3>
+              <span class="text-amber-400 font-extrabold text-xl">R$ 50</span>
+            </div>
+            <p class="text-zinc-400 text-sm mb-6">Degradê navalhado, social ou tesoura com lavagem e finalização com pomada premium.</p>
+          </div>
+          <a href="#simulador" data-wpp="Olá! Quero agendar um Corte Executivo (R$ 50)."
+             class="block text-center bg-zinc-900 hover:bg-amber-500 hover:text-zinc-950 font-bold py-3 rounded-xl border border-zinc-700 hover:border-amber-500 transition-all">
+            Simular Agendamento de Corte
+          </a>
+        </div>
+
+        <div class="reveal bg-zinc-950 p-7 rounded-2xl border-2 border-amber-500 relative shadow-xl shadow-amber-500/10 transition-all duration-300 hover:-translate-y-2 flex flex-col justify-between">
+          <span class="absolute -top-3.5 right-6 bg-amber-500 text-zinc-950 text-xs font-extrabold px-3 py-1 rounded-full">
+            MAIS ESCOLHIDO
+          </span>
+          <div>
+            <div class="flex justify-between items-center mb-3">
+              <h3 class="font-bold text-xl">Combo Rei (Corte + Barba)</h3>
+              <span class="text-amber-400 font-extrabold text-xl">R$ 80</span>
+            </div>
+            <p class="text-zinc-400 text-sm mb-6">Corte completo + Barba Terapia com toalha quente, vapor de ozônio e massagem facial.</p>
+          </div>
+          <a href="#simulador" data-wpp="Olá! Quero agendar o Combo Rei - Corte + Barba (R$ 80)."
+             class="btn-brilho block text-center bg-amber-500 text-zinc-950 font-extrabold py-3.5 rounded-xl">
+            Simular Combo Rei
+          </a>
+        </div>
+
+        <div class="reveal bg-zinc-950 p-7 rounded-2xl border border-zinc-800 hover:border-amber-500/40 transition-all duration-300 hover:-translate-y-2 flex flex-col justify-between">
+          <div>
+            <div class="flex justify-between items-center mb-3">
+              <h3 class="font-bold text-xl">Barba Terapia</h3>
+              <span class="text-amber-400 font-extrabold text-xl">R$ 40</span>
+            </div>
+            <p class="text-zinc-400 text-sm mb-6">Alinhamento preciso na navalha, esfoliação facial, toalha quente e óleo hidratante.</p>
+          </div>
+          <a href="#simulador" data-wpp="Olá! Quero agendar uma Barba Terapia (R$ 40)."
+             class="block text-center bg-zinc-900 hover:bg-amber-500 hover:text-zinc-950 font-bold py-3 rounded-xl border border-zinc-700 hover:border-amber-500 transition-all">
+            Simular Agendamento de Barba
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERIA - FOTOS 2 A 8 -->
+  <section id="galeria" class="max-w-6xl mx-auto px-6 py-20">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 reveal">
+      <div>
+        <span class="text-amber-400 text-xs font-bold tracking-widest uppercase">Nosso Padrão</span>
+        <h2 class="text-3xl md:text-4xl font-extrabold mt-1">Resultados Reais</h2>
+      </div>
+      <p class="text-zinc-400 text-sm mt-2 md:mt-0">Movimento contínuo suave, reflexo de vidro e zoom ao passar o mouse ou tocar.</p>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 reveal">
+      <div class="card-foto reflexo-vidro rounded-2xl overflow-hidden border border-zinc-800 h-60 relative group">
+        <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=600&q=80" alt="Corte degradê" class="img-zoom foto-animada w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+          <span class="text-xs font-bold text-white translate-y-2 group-hover:translate-y-0 transition-transform duration-300">Fade Navalhado</span>
+        </div>
+      </div>
+
+      <div class="card-foto reflexo-vidro rounded-2xl overflow-hidden border border-zinc-800 h-60 relative group">
+        <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=600&q=80" alt="Barba alinhada" class="img-zoom w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+          <span class="text-xs font-bold text-white translate-y-2 group-hover:translate-y-0 transition-transform duration-300">Barba Terapia</span>
+        </div>
+      </div>
+
+      <div class="card-foto reflexo-vidro rounded-2xl overflow-hidden border border-zinc-800 h-60 relative group">
+        <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=600&q=80" alt="Acabamento" class="img-zoom w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+          <span class="text-xs font-bold text-white translate-y-2 group-hover:translate-y-0 transition-transform duration-300">Acabamento Preciso</span>
+        </div>
+      </div>
+
+      <div class="card-foto reflexo-vidro rounded-2xl overflow-hidden border border-zinc-800 h-60 relative group">
+        <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=600&q=80" alt="Estilo clássico" class="img-zoom foto-animada w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+          <span class="text-xs font-bold text-white translate-y-2 group-hover:translate-y-0 transition-transform duration-300">Corte Clássico</span>
+        </div>
+      </div>
+
+      <div class="card-foto reflexo-vidro rounded-2xl overflow-hidden border border-zinc-800 h-52 md:col-span-2 relative group">
+        <img src="https://images.unsplash.com/photo-1532710093739-9470acff878f?auto=format&fit=crop&w=800&q=80" alt="Bancada e ferramentas" class="img-zoom w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+          <span class="text-xs font-bold text-white translate-y-2 group-hover:translate-y-0 transition-transform duration-300">Equipamentos Esterilizados</span>
+        </div>
+      </div>
+
+      <div class="card-foto reflexo-vidro rounded-2xl overflow-hidden border border-zinc-800 h-52 relative group">
+        <img src="https://images.unsplash.com/photo-1593702288056-7927b442d0fa?auto=format&fit=crop&w=600&q=80" alt="Finalização" class="img-zoom w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+          <span class="text-xs font-bold text-white translate-y-2 group-hover:translate-y-0 transition-transform duration-300">Produtos Premium</span>
+        </div>
+      </div>
+
+      <div class="card-foto reflexo-vidro rounded-2xl overflow-hidden border border-zinc-800 h-52 relative group">
+        <img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?auto=format&fit=crop&w=600&q=80" alt="Espaço do cliente" class="img-zoom foto-animada w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+          <span class="text-xs font-bold text-white translate-y-2 group-hover:translate-y-0 transition-transform duration-300">Conforto Total</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEPOIMENTOS -->
+  <section id="depoimentos" class="bg-zinc-900/60 border-y border-zinc-800 py-20 px-6">
+    <div class="max-w-6xl mx-auto reveal">
+      <h2 class="text-3xl font-extrabold text-center mb-12">Quem corta aqui não troca</h2>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-zinc-950 p-6 rounded-2xl border border-zinc-800 hover:border-amber-500/30 transition-colors">
+          <div class="text-amber-400 text-sm mb-3">★★★★★</div>
+          <p class="text-zinc-300 text-sm mb-4">"Melhor degradê da região. Pontualidade absurda, chego no horário marcado e já sento na cadeira."</p>
+          <p class="font-bold text-white text-sm">Lucas Ferreira</p>
+        </div>
+        <div class="bg-zinc-950 p-6 rounded-2xl border border-zinc-800 hover:border-amber-500/30 transition-colors">
+          <div class="text-amber-400 text-sm mb-3">★★★★★</div>
+          <p class="text-zinc-300 text-sm mb-4">"A barba terapia com toalha quente é sensacional. Ambiente top e atendimento nota 10."</p>
+          <p class="font-bold text-white text-sm">Rafael Mendes</p>
+        </div>
+        <div class="bg-zinc-950 p-6 rounded-2xl border border-zinc-800 hover:border-amber-500/30 transition-colors">
+          <div class="text-amber-400 text-sm mb-3">★★★★★</div>
+          <p class="text-zinc-300 text-sm mb-4">"Fácil de agendar pelo WhatsApp, preço justo pelo nível do serviço e estacionamento na porta."</p>
+          <p class="font-bold text-white text-sm">Thiago Almeida</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="max-w-3xl mx-auto px-6 py-20 reveal">
+    <h2 class="text-3xl font-extrabold text-center mb-8">Dúvidas Frequentes</h2>
+    <div class="space-y-3">
+      <div class="bg-zinc-900 border border-zinc-800 rounded-xl overflow-hidden">
+        <button onclick="toggleFaq(this)" class="w-full text-left p-5 font-bold flex justify-between items-center hover:text-amber-400 transition-colors">
+          <span>Preciso agendar antes ou atendem por ordem de chegada?</span>
+          <span class="text-amber-400 text-xl">+</span>
+        </button>
+        <div class="hidden px-5 pb-5 text-zinc-400 text-sm leading-relaxed">
+          Trabalhamos prioritariamente com hora marcada pelo WhatsApp para você não perder tempo esperando. Caso haja encaixe livre na hora, atendemos na hora.
+        </div>
+      </div>
+
+      <div class="bg-zinc-900 border border-zinc-800 rounded-xl overflow-hidden">
+        <button onclick="toggleFaq(this)" class="w-full text-left p-5 font-bold flex justify-between items-center hover:text-amber-400 transition-colors">
+          <span>Onde fica a barbearia e qual o horário?</span>
+          <span class="text-amber-400 text-xl">+</span>
+        </button>
+        <div class="hidden px-5 pb-5 text-zinc-400 text-sm leading-relaxed">
+          Rua Exemplo, 123 - Centro. Atendemos de Segunda a Sábado, das 09h às 20h, com estacionamento gratuito para clientes.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA PARA ESCOLHER ESTE MODELO E IR PARA CONTRATAÇÃO -->
+  <section class="max-w-4xl mx-auto px-6 py-12 reveal">
+    <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 md:p-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <p class="text-xs uppercase tracking-wider text-amber-400 font-bold mb-1">Gostou desta estrutura?</p>
+        <h3 class="text-xl font-bold text-white">Adapte este modelo para o seu negócio</h3>
+        <p class="text-zinc-400 text-sm">Envie seu nome, comércio, fotos e textos para começarmos.</p>
+      </div>
+      <a href="../index.html?modelo=Barbearia%20(Modelo%20Completo)#contato"
+         class="btn-brilho w-full sm:w-auto text-center bg-amber-500 hover:bg-amber-400 text-zinc-950 font-extrabold px-6 py-3.5 rounded-xl transition-colors shrink-0">
+        Quero este modelo
+      </a>
+    </div>
+  </section>
+
+  <footer class="text-center text-zinc-500 text-xs py-10 border-t border-zinc-900">
+    © 2026 Barbearia Navalha de Ouro • Desenvolvido por WVM Lab
+  </footer>
+
+  <a href="#simulador" data-wpp="Olá! Gostaria de agendar um horário na barbearia."
+     aria-label="Simular WhatsApp"
+     class="wpp-pulse fixed bottom-6 right-6 z-50 bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-extrabold px-5 py-3.5 rounded-full shadow-2xl flex items-center gap-2 transition-transform hover:scale-105">
+    <span>Simular WhatsApp</span>
+  </a>
+
+  <script>
+    function testarWhatsApp(textoBase) {
+      const input = document.getElementById("whats-teste");
+      const erro = document.getElementById("erro-whats-teste");
+      const status = document.getElementById("status-simulador");
+      const numeroLimpo = input.value.replace(/\D/g, "");
+
+      if (numeroLimpo.length < 10) {
+        erro.classList.remove("hidden");
+        input.scrollIntoView({ behavior: "smooth", block: "center" });
+        setTimeout(() => input.focus(), 250);
+        return;
+      }
+
+      erro.classList.add("hidden");
+      const numeroComDDI = numeroLimpo.startsWith("55") ? numeroLimpo : "55" + numeroLimpo;
+      const url = `https://wa.me/${numeroComDDI}?text=${encodeURIComponent(textoBase)}`;
+      if (status) {
+        status.textContent = `Simulação pronta para o número ${input.value} com a mensagem: "${textoBase}"`;
+      }
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    document.querySelectorAll("[data-wpp]").forEach((botao) => {
+      botao.addEventListener("click", (e) => {
+        e.preventDefault();
+        const mensagem = botao.getAttribute("data-wpp") || "Olá! Gostaria de agendar um horário na barbearia.";
+        testarWhatsApp(mensagem);
+      });
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("active");
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+    function toggleFaq(botao) {
+      const resposta = botao.nextElementSibling;
+      const icone = botao.querySelector("span:last-child");
+      resposta.classList.toggle("hidden");
+      icone.textContent = resposta.classList.contains("hidden") ? "+" : "−";
+    }
+  </script>
+
+</body>
+</html>

@@ -589,4 +589,126 @@ input:focus {
     padding: 32px 18px;
   }
 }
+/* =========================================================
+   BOTÕES DOS EXEMPLOS DENTRO DOS CARDS
+   ========================================================= */
+.card-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
 
+.btn-sm {
+  padding: 9px 16px;
+  font-size: 0.9rem;
+}
+/* =========================================================
+   FUNDO SUTIL E ATALHO DE CONTRATAÇÃO NA SEÇÃO EXEMPLOS
+   ========================================================= */
+.exemplos-bg {
+  position: relative;
+  background-image:
+    linear-gradient(180deg, rgba(11, 14, 13, 0.92) 0%, rgba(20, 25, 23, 0.94) 100%),
+    url("https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1200&q=70");
+  background-size: cover;
+  background-position: center;
+}
+
+.exemplos-bg .container {
+  position: relative;
+  z-index: 1;
+}
+
+.exemplos-cta {
+  margin-top: 36px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.exemplos-cta p {
+  color: var(--cor-texto-suave);
+  font-size: 0.98rem;
+}
+/* Grade 2x2 simétrica no desktop e 1 coluna no mobile */
+.exemplos-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .exemplos-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Barra de filtros dinâmica */
+.exemplos-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-bottom: 2rem;
+}
+
+.filtro-btn {
+  background: rgba(255, 255, 255, 0.04);
+  color: #d4d4d8;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  padding: 0.45rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.filtro-btn:hover,
+.filtro-btn.ativo {
+  background: #10b981;
+  color: #06281e;
+  border-color: #10b981;
+  transform: translateY(-1px);
+}
+
+/* Animação suave de navegação e hover nos cards */
+.card-exemplo {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.card-exemplo.escondido {
+  display: none;
+}
+
+.card-exemplo:hover,
+.card-exemplo:focus-within {
+  transform: translateY(-5px);
+  border-color: rgba(16, 185, 129, 0.55);
+  box-shadow: 0 16px 30px -14px rgba(0, 0, 0, 0.55);
+}
+
+.card-exemplo .card-icone {
+  transition: transform 0.3s ease;
+}
+
+.card-exemplo:hover .card-icone {
+  transform: scale(1.06) translateX(3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .filtro-btn,
+  .card-exemplo,
+  .card-exemplo .card-icone {
+    transition: none;
+  }
+}

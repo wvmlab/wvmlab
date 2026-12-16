@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <!-- ==================== CSS ==================== -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kuro Store | Catálogo Simples</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .card-item {
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .card-item:hover {
+      transform: translateY(-4px);
+      border-color: rgba(16, 185, 129, 0.5);
+    }
+  </style>
+</head>
+
+<body class="bg-slate-950 text-slate-100 font-sans antialiased">
+  <!-- ==================== HTML ==================== -->
+
+  <div class="bg-emerald-500 text-slate-950 text-xs font-extrabold text-center py-2 px-4">
+    MODELO SIMPLES — Loja de Produtos (Demonstração WVM Lab)
+  </div>
+
+  <!-- HERO + SIMULADOR -->
+  <header id="simulador" class="max-w-5xl mx-auto px-6 py-14 grid md:grid-cols-2 gap-10 items-center">
+    <div>
+      <span class="inline-block bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-xs font-bold px-3 py-1 rounded-full mb-4">
+        KURO STORE • VITRINE RÁPIDA
+      </span>
+      <h1 class="text-4xl md:text-5xl font-extrabold leading-tight mb-4">
+        Seus produtos organizados com pedido direto no WhatsApp.
+      </h1>
+      <p class="text-slate-400 text-base md:text-lg mb-6">
+        Modelo simples e objetivo para lojas físicas ou online. Digite seu número abaixo e simule como o pedido chega para você:
+      </p>
+
+      <!-- SIMULADOR INTERATIVO DE WHATSAPP -->
+      <div class="bg-slate-900 border border-emerald-500/40 rounded-2xl p-5">
+        <span class="block text-xs font-bold uppercase tracking-wider text-emerald-400 mb-1">
+          ⚡ Teste ao vivo no seu WhatsApp
+        </span>
+        <p class="text-xs sm:text-sm text-slate-300 mb-3">
+          Digite <strong>seu próprio número</strong> para testar como você receberá os pedidos dos clientes:
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input
+            type="tel"
+            id="whats-teste"
+            placeholder="(41) 99999-9999"
+            maxlength="15"
+            oninput="this.value = this.value.replace(/\D/g,'').replace(/^(\d{2})(\d)/g,'($1) $2').replace(/(\d)(\d{4})$/,'$1-$2')"
+            class="flex-1 bg-slate-950 border border-slate-700 focus:border-emerald-400 rounded-xl px-4 py-3 text-white text-sm outline-none"
+          />
+          <button
+            type="button"
+            onclick="testarWhatsApp('Olá! Gostaria de pedir o *Moletom Kuro Essencial* (R$ 149,90).')"
+            class="bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-slate-950 font-extrabold text-sm px-5 py-3 rounded-xl transition cursor-pointer shrink-0"
+          >
+            Simular Pedido →
+          </button>
+        </div>
+        <p id="erro-whats-teste" class="text-xs text-rose-400 mt-2 hidden">
+          Informe um número com DDD para testar no seu WhatsApp.
+        </p>
+      </div>
+    </div>
+
+    <div class="rounded-2xl overflow-hidden border border-slate-800 bg-slate-900">
+      <img
+        src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80"
+        alt="Produto em destaque da Kuro Store"
+        class="w-full h-80 object-cover"
+      />
+    </div>
+  </header>
+
+  <!-- PRODUTOS -->
+  <section class="bg-slate-900/60 border-y border-slate-800 py-14 px-6">
+    <div class="max-w-5xl mx-auto">
+      <h2 class="text-2xl md:text-3xl font-bold mb-6">Produtos em Destaque</h2>
+      <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-5">
+        <div class="card-item bg-slate-950 border border-slate-800 rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <h3 class="font-bold text-lg text-white">Moletom Kuro Essencial</h3>
+            <p class="text-slate-400 text-xs mt-1">Algodão encorpado, modelagem confortável e toque macio.</p>
+            <p class="text-xl font-extrabold text-emerald-400 mt-4">R$ 149,90</p>
+          </div>
+          <button
+            type="button"
+            onclick="testarWhatsApp('Olá! Quero pedir o *Moletom Kuro Essencial* (R$ 149,90).')"
+            class="mt-4 w-full bg-slate-900 hover:bg-emerald-500 hover:text-slate-950 text-white font-bold text-xs py-3 rounded-xl border border-slate-700 hover:border-emerald-500 transition cursor-pointer"
+          >
+            Simular este produto
+          </button>
+        </div>
+
+        <div class="card-item bg-slate-950 border border-slate-800 rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <h3 class="font-bold text-lg text-white">Tênis Urbano Kuro</h3>
+            <p class="text-slate-400 text-xs mt-1">Solado aderente e visual versátil para o dia a dia.</p>
+            <p class="text-xl font-extrabold text-emerald-400 mt-4">R$ 229,90</p>
+          </div>
+          <button
+            type="button"
+            onclick="testarWhatsApp('Olá! Quero pedir o *Tênis Urbano Kuro* (R$ 229,90).')"
+            class="mt-4 w-full bg-slate-900 hover:bg-emerald-500 hover:text-slate-950 text-white font-bold text-xs py-3 rounded-xl border border-slate-700 hover:border-emerald-500 transition cursor-pointer"
+          >
+            Simular este produto
+          </button>
+        </div>
+
+        <div class="card-item bg-slate-950 border border-slate-800 rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <h3 class="font-bold text-lg text-white">Boné &amp; Bag Kit</h3>
+            <p class="text-slate-400 text-xs mt-1">Combo prático para compor o visual com ótimo custo-benefício.</p>
+            <p class="text-xl font-extrabold text-emerald-400 mt-4">R$ 119,90</p>
+          </div>
+          <button
+            type="button"
+            onclick="testarWhatsApp('Olá! Quero pedir o *Boné & Bag Kit* (R$ 119,90).')"
+            class="mt-4 w-full bg-slate-900 hover:bg-emerald-500 hover:text-slate-950 text-white font-bold text-xs py-3 rounded-xl border border-slate-700 hover:border-emerald-500 transition cursor-pointer"
+          >
+            Simular este produto
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REDES SOCIAIS & CTA -->
+  <section class="max-w-5xl mx-auto px-6 py-12 space-y-6">
+    <div class="flex flex-wrap items-center justify-between gap-4 bg-slate-900/50 border border-slate-800 rounded-2xl p-5">
+      <span class="text-sm text-slate-300 font-semibold">Redes sociais e contato da loja:</span>
+      <div class="flex flex-wrap gap-3 text-xs font-bold">
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer"
+           class="px-3.5 py-2 rounded-lg bg-slate-950 border border-slate-700 hover:border-emerald-400">
+          Instagram
+        </a>
+        <a href="mailto:contato@kurostore.com.br"
+           class="px-3.5 py-2 rounded-lg bg-slate-950 border border-slate-700 hover:border-emerald-400">
+          E-mail
+        </a>
+      </div>
+    </div>
+
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 md:p-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <p class="text-xs uppercase tracking-wider text-emerald-400 font-bold mb-1">Gostou desta estrutura?</p>
+        <h3 class="text-xl font-bold text-white">Adapte este modelo para a sua loja</h3>
+        <p class="text-slate-400 text-sm">Personalizamos produtos, preços, WhatsApp e redes sociais para o seu negócio.</p>
+      </div>
+      <a href="../index.html?modelo=Loja%20de%20Produtos%20(Modelo%20Simples)#contato"
+         class="w-full sm:w-auto text-center bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold px-6 py-3.5 rounded-xl transition shrink-0">
+        Quero este modelo
+      </a>
+    </div>
+  </section>
+
+  <footer class="text-center text-slate-500 text-xs py-8 border-t border-slate-900">
+    © 2026 Kuro Store • Desenvolvido por WVM Lab
+  </footer>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    function testarWhatsApp(textoBase) {
+      const input = document.getElementById("whats-teste");
+      const erro = document.getElementById("erro-whats-teste");
+      const numeroLimpo = input.value.replace(/\D/g, "");
+
+      if (numeroLimpo.length < 10) {
+        erro.classList.remove("hidden");
+        input.scrollIntoView({ behavior: "smooth", block: "center" });
+        setTimeout(() => input.focus(), 200);
+        return;
+      }
+
+      erro.classList.add("hidden");
+      const numeroComDDI = numeroLimpo.startsWith("55") ? numeroLimpo : "55" + numeroLimpo;
+      const url = `https://wa.me/${numeroComDDI}?text=${encodeURIComponent(textoBase)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+  </script>
+</body>
+</html>

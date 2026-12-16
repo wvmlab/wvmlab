@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <!-- ==================== CSS & FONTES ESTILIZADAS ==================== -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kuro Store Pro | Drop &amp; Catálogo Interativo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    body {
+      font-family: "Plus Jakarta Sans", sans-serif;
+    }
+    .fonte-display {
+      font-family: "Bebas Neue", sans-serif;
+      letter-spacing: 0.04em;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.75s ease-out, transform 0.75s ease-out;
+    }
+    .reveal.ativo {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes flutuarFoto {
+      0% { transform: scale(1) translate3d(0, 0, 0); }
+      50% { transform: scale(1.06) translate3d(-1%, -1%, 0); }
+      100% { transform: scale(1) translate3d(0, 0, 0); }
+    }
+    .foto-animada {
+      animation: flutuarFoto 13s ease-in-out infinite;
+    }
+
+    .img-zoom {
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.6s ease;
+    }
+    .card-vitrine:hover .img-zoom {
+      transform: scale(1.09);
+      filter: brightness(1.06);
+    }
+
+    .reflexo-vitrine {
+      position: relative;
+      overflow: hidden;
+    }
+    .reflexo-vitrine::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 55%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18), transparent);
+      transform: skewX(-22deg);
+      transition: left 0.85s ease;
+      z-index: 10;
+      pointer-events: none;
+    }
+    .reflexo-vitrine:hover::before {
+      left: 145%;
+    }
+
+    .btn-brilho {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s ease;
+    }
+    .btn-brilho:hover {
+      transform: translateY(-2px);
+    }
+    .btn-brilho::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+      transform: skewX(-25deg);
+      animation: brilhoPro 3.4s infinite;
+    }
+    @keyframes brilhoPro {
+      0% { left: -100%; }
+      40%, 100% { left: 150%; }
+    }
+  </style>
+</head>
+
+<body class="bg-slate-950 text-slate-100 antialiased selection:bg-emerald-500 selection:text-slate-950">
+  <!-- ==================== HTML ==================== -->
+
+  <div class="bg-gradient-to-r from-emerald-500 via-teal-400 to-emerald-500 text-slate-950 text-xs font-extrabold text-center py-2 px-4 tracking-wide">
+    MODELO PRO — Tipografia Estilizada + Fotos Animadas + Vitrine Interativa • WVM Lab
+  </div>
+
+  <!-- NAVEGAÇÃO -->
+  <nav class="sticky top-0 z-40 bg-slate-950/85 backdrop-blur-md border-b border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="#" class="fonte-display text-2xl tracking-wider text-white">
+        KURO <span class="text-emerald-400">STORE PRO</span>
+      </a>
+      <div class="hidden md:flex gap-7 text-sm text-slate-300">
+        <a href="#drop" class="hover:text-emerald-400 transition">Drop</a>
+        <a href="#galeria" class="hover:text-emerald-400 transition">Lookbook</a>
+        <a href="#canais" class="hover:text-emerald-400 transition">Redes</a>
+      </div>
+      <a href="#simulador" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs px-4 py-2.5 rounded-lg transition">
+        Simular Pedido
+      </a>
+    </div>
+  </nav>
+
+  <!-- HERO + SIMULADOR -->
+  <header id="simulador" class="relative overflow-hidden max-w-6xl mx-auto px-6 py-16 md:py-22 grid md:grid-cols-2 gap-12 items-center">
+    <div class="reveal">
+      <span class="inline-block bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-xs font-bold px-3.5 py-1 rounded-full mb-4">
+        COLEÇÃO EXCLUSIVA • ATENDIMENTO IMEDIATO
+      </span>
+
+      <h1 class="fonte-display text-6xl md:text-7xl leading-none text-white mb-4">
+        ESTILO QUE <span class="text-emerald-400">CHAMA ATENÇÃO</span> NA RUA.
+      </h1>
+
+      <p class="text-slate-400 text-base md:text-lg mb-6 leading-relaxed">
+        Vitrine de alto impacto visual com fotos animadas e envio imediato do pedido para o WhatsApp. Teste abaixo com o seu próprio número.
+      </p>
+
+      <!-- SIMULADOR INTERATIVO -->
+      <div class="bg-slate-900/95 border border-emerald-500/40 rounded-2xl p-5 shadow-xl">
+        <span class="block text-xs font-bold uppercase tracking-wider text-emerald-400 mb-1">
+          ⚡ Simulador ao vivo no seu WhatsApp
+        </span>
+        <p class="text-xs sm:text-sm text-slate-300 mb-3">
+          Digite <strong>seu próprio número</strong> e clique em qualquer peça para simular como o pedido chega para você:
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input
+            type="tel"
+            id="whats-teste"
+            placeholder="(41) 99999-9999"
+            maxlength="15"
+            oninput="this.value = this.value.replace(/\D/g,'').replace(/^(\d{2})(\d)/g,'($1) $2').replace(/(\d)(\d{4})$/,'$1-$2')"
+            class="flex-1 bg-slate-950 border border-slate-700 focus:border-emerald-400 rounded-xl px-4 py-3 text-white text-sm outline-none transition"
+          />
+          <button
+            type="button"
+            onclick="testarWhatsApp('Olá! Quero garantir a *Jaqueta Kuro Signature* (R$ 269,90).')"
+            class="btn-brilho bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm px-5 py-3 rounded-xl cursor-pointer shrink-0"
+          >
+            Simular Compra →
+          </button>
+        </div>
+
+        <p id="status-simulador" class="text-xs text-slate-400 mt-2">
+          Escolha um item no drop abaixo para testar mensagens diferentes no seu número.
+        </p>
+        <p id="erro-whats-teste" class="text-xs text-rose-400 mt-1.5 hidden">
+          Informe um número com DDD para testar no seu WhatsApp.
+        </p>
+      </div>
+    </div>
+
+    <div class="reveal card-vitrine reflexo-vitrine rounded-3xl overflow-hidden border border-slate-800 shadow-2xl relative">
+      <img
+        src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=80"
+        alt="Destaque de produto da Kuro Store Pro"
+        class="img-zoom foto-animada w-full h-[420px] object-cover"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-transparent"></div>
+      <div class="absolute bottom-5 left-5 right-5 bg-slate-950/80 backdrop-blur-md border border-slate-800 rounded-2xl p-4 flex items-center justify-between">
+        <div>
+          <p class="text-xs font-bold text-emerald-400 uppercase">Drop Limitado</p>
+          <p class="text-sm font-semibold text-white">Acabamento premium &amp; despacho rápido</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- DROP DE PRODUTOS -->
+  <section id="drop" class="bg-slate-900/60 border-y border-slate-800 py-18 px-6 reveal">
+    <div class="max-w-6xl mx-auto py-4">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Seleção em Destaque</span>
+        <h2 class="fonte-display text-5xl text-white mt-1">PRODUTOS DO DROP</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="card-vitrine reflexo-vitrine bg-slate-950 border border-slate-800 rounded-2xl overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="h-56 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80" alt="Relógio Kuro Minimal" class="img-zoom foto-animada w-full h-full object-cover" />
+            </div>
+            <div class="p-6">
+              <span class="text-xs font-bold text-emerald-400">ACESSÓRIO</span>
+              <h3 class="fonte-display text-3xl text-white mt-1">KURO MINIMAL WATCH</h3>
+              <p class="text-slate-400 text-xs mt-1">Design limpo, pulseira resistente e presença marcante.</p>
+              <p class="text-2xl font-extrabold text-white mt-4">R$ 189,90</p>
+            </div>
+          </div>
+          <div class="px-6 pb-6">
+            <button type="button" onclick="testarWhatsApp('Olá! Quero pedir o *Kuro Minimal Watch* (R$ 189,90).')"
+                    class="w-full bg-slate-900 hover:bg-emerald-500 hover:text-slate-950 text-white font-bold text-sm py-3 rounded-xl border border-slate-700 hover:border-emerald-500 transition cursor-pointer">
+              Simular este item
+            </button>
+          </div>
+        </div>
+
+        <div class="card-vitrine reflexo-vitrine bg-slate-950 border-2 border-emerald-500 rounded-2xl overflow-hidden flex flex-col justify-between shadow-xl shadow-emerald-500/10">
+          <div>
+            <div class="h-56 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80" alt="Runner Red Edition" class="img-zoom w-full h-full object-cover" />
+            </div>
+            <div class="p-6">
+              <span class="text-xs font-bold text-emerald-400">BEST-SELLER</span>
+              <h3 class="fonte-display text-3xl text-white mt-1">RUNNER PRO EDITION</h3>
+              <p class="text-slate-400 text-xs mt-1">Conforto prolongado com visual esportivo de destaque.</p>
+              <p class="text-2xl font-extrabold text-emerald-400 mt-4">R$ 259,90</p>
+            </div>
+          </div>
+          <div class="px-6 pb-6">
+            <button type="button" onclick="testarWhatsApp('Olá! Quero pedir o *Runner Pro Edition* (R$ 259,90).')"
+                    class="btn-brilho w-full bg-emerald-500 text-slate-950 font-extrabold text-sm py-3.5 rounded-xl cursor-pointer">
+              Simular este item
+            </button>
+          </div>
+        </div>
+
+        <div class="card-vitrine reflexo-vitrine bg-slate-950 border border-slate-800 rounded-2xl overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="h-56 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=700&q=80" alt="Kuro Lens Pack" class="img-zoom foto-animada w-full h-full object-cover" />
+            </div>
+            <div class="p-6">
+              <span class="text-xs font-bold text-emerald-400">EDIÇÃO ESPECIAL</span>
+              <h3 class="fonte-display text-3xl text-white mt-1">KURO STUDIO PACK</h3>
+              <p class="text-slate-400 text-xs mt-1">Pacote completo para quem busca exclusividade e qualidade.</p>
+              <p class="text-2xl font-extrabold text-white mt-4">R$ 299,90</p>
+            </div>
+          </div>
+          <div class="px-6 pb-6">
+            <button type="button" onclick="testarWhatsApp('Olá! Quero pedir o *Kuro Studio Pack* (R$ 299,90).')"
+                    class="w-full bg-slate-900 hover:bg-emerald-500 hover:text-slate-950 text-white font-bold text-sm py-3 rounded-xl border border-slate-700 hover:border-emerald-500 transition cursor-pointer">
+              Simular este item
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REDES SOCIAIS & CTA -->
+  <section id="canais" class="max-w-6xl mx-auto px-6 py-16 space-y-6 reveal">
+    <div class="flex flex-wrap items-center justify-between gap-4 bg-slate-900/60 border border-slate-800 rounded-2xl p-5">
+      <span class="text-sm text-slate-300 font-semibold">Acompanhe a loja nas redes sociais ou fale por e-mail:</span>
+      <div class="flex flex-wrap gap-3 text-xs font-bold">
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer"
+           class="px-4 py-2 rounded-lg bg-slate-950 border border-slate-700 hover:border-emerald-400">
+          Instagram
+        </a>
+        <a href="mailto:contato@kurostore.com.br"
+           class="px-4 py-2 rounded-lg bg-slate-950 border border-slate-700 hover:border-emerald-400">
+          E-mail
+        </a>
+      </div>
+    </div>
+
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 md:p-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <p class="text-xs uppercase tracking-wider text-emerald-400 font-bold mb-1">Gostou desta estrutura?</p>
+        <h3 class="text-xl font-bold text-white">Adapte este modelo para a sua loja</h3>
+        <p class="text-slate-400 text-sm">Envie seus produtos, cores, WhatsApp e redes sociais para começarmos.</p>
+      </div>
+      <a href="../index.html?modelo=Loja%20de%20Produtos%20(Modelo%20Completo)#contato"
+         class="btn-brilho w-full sm:w-auto text-center bg-emerald-500 text-slate-950 font-extrabold px-6 py-3.5 rounded-xl shrink-0">
+        Quero este modelo
+      </a>
+    </div>
+  </section>
+
+  <footer class="text-center text-slate-500 text-xs py-8 border-t border-slate-900">
+    © 2026 Kuro Store Pro • Desenvolvido por WVM Lab
+  </footer>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    const reveals = document.querySelectorAll(".reveal");
+    function mostrarElementos() {
+      const altura = window.innerHeight || document.documentElement.clientHeight;
+      reveals.forEach((el) => {
+        if (el.getBoundingClientRect().top < altura * 0.95) {
+          el.classList.add("ativo");
+        }
+      });
+    }
+    window.addEventListener("load", mostrarElementos);
+    window.addEventListener("scroll", mostrarElementos, { passive: true });
+    setTimeout(mostrarElementos, 200);
+
+    function testarWhatsApp(textoBase) {
+      const input = document.getElementById("whats-teste");
+      const erro = document.getElementById("erro-whats-teste");
+      const status = document.getElementById("status-simulador");
+      const numeroLimpo = input.value.replace(/\D/g, "");
+
+      if (numeroLimpo.length < 10) {
+        erro.classList.remove("hidden");
+        input.scrollIntoView({ behavior: "smooth", block: "center" });
+        setTimeout(() => input.focus(), 250);
+        return;
+      }
+
+      erro.classList.add("hidden");
+      const numeroComDDI = numeroLimpo.startsWith("55") ? numeroLimpo : "55" + numeroLimpo;
+      const url = `https://wa.me/${numeroComDDI}?text=${encodeURIComponent(textoBase)}`;
+      if (status) {
+        status.textContent = `Simulação enviada para ${input.value}: "${textoBase}"`;
+      }
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+  </script>
+</body>
+</html>

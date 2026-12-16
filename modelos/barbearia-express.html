@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barbearia Navalha de Ouro | Agendamento Rápido</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-zinc-950 text-zinc-100 font-sans antialiased">
+
+  <div class="bg-amber-500 text-zinc-950 text-xs font-extrabold text-center py-2 px-4">
+    MODELO EXPRESS - Demonstração WVM Lab
+  </div>
+
+  <!-- HERO + FOTO 1 -->
+  <header class="max-w-5xl mx-auto px-6 py-16 grid md:grid-cols-2 gap-10 items-center">
+    <div>
+      <span class="inline-block bg-amber-500/15 text-amber-400 border border-amber-500/30 text-xs font-bold px-3 py-1 rounded-full mb-4">
+        BARBEARIA CLÁSSICA &amp; MODERNA
+      </span>
+      <h1 class="text-4xl md:text-5xl font-extrabold leading-tight mb-4">
+        Corte preciso, barba alinhada e atendimento sem espera.
+      </h1>
+      <p class="text-zinc-400 text-lg mb-8">
+        Escolha seu serviço e agende seu horário direto pelo WhatsApp em menos de 1 minuto.
+      </p>
+
+      <!-- SIMULADOR INTERATIVO DE WHATSAPP (BARBEARIA) -->
+      <div class="bg-zinc-900/90 border border-amber-500/40 rounded-2xl p-5 text-left shadow-lg">
+        <span class="inline-block text-xs font-bold uppercase tracking-wider text-amber-400 mb-1">
+          ⚡ Teste ao vivo no seu WhatsApp
+        </span>
+        <p class="text-sm text-zinc-300 mb-3">
+          Digite <strong>seu próprio número</strong> abaixo para simular como você receberá os agendamentos dos seus clientes:
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input
+            type="tel"
+            id="whats-teste"
+            placeholder="(41) 99999-9999"
+            maxlength="15"
+            oninput="this.value = this.value.replace(/\D/g,'').replace(/^(\d{2})(\d)/g,'($1) $2').replace(/(\d)(\d{4})$/,'$1-$2')"
+            class="flex-1 bg-zinc-950 border border-zinc-700 focus:border-amber-400 rounded-xl px-4 py-3 text-white text-sm outline-none transition"
+          />
+          <button
+            type="button"
+            onclick="testarWhatsApp('Olá! Gostaria de agendar um horário na barbearia.')"
+            class="group relative overflow-hidden bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-zinc-950 font-extrabold text-sm px-5 py-3 rounded-xl transition-all duration-200 shadow-[0_0_20px_rgba(16,185,129,0.35)] hover:shadow-[0_0_28px_rgba(16,185,129,0.6)] cursor-pointer shrink-0"
+          >
+            <span class="relative z-10 flex items-center justify-center gap-1.5">
+              Simular Mensagem →
+            </span>
+          </button>
+        </div>
+        <p id="erro-whats-teste" class="text-xs text-red-400 mt-2 hidden">
+          Informe um número com DDD para testar no seu WhatsApp.
+        </p>
+      </div>
+    </div>
+
+    <div class="rounded-2xl overflow-hidden border border-zinc-800">
+      <img
+        src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=800&q=80"
+        alt="Interior da Barbearia"
+        class="w-full h-80 object-cover"
+      />
+    </div>
+  </header>
+
+  <!-- SERVIÇOS -->
+  <section class="bg-zinc-900/70 border-y border-zinc-800 py-14 px-6">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-2xl md:text-3xl font-bold mb-2">Nossos Serviços</h2>
+      <p class="text-zinc-400 text-sm mb-6">Atendimento organizado para respeitar o seu tempo.</p>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div class="bg-zinc-950 p-5 rounded-xl border border-zinc-800 flex items-center justify-between">
+          <div>
+            <h3 class="font-bold text-white">Corte Degradê / Social</h3>
+            <p class="text-zinc-400 text-xs mt-1">Acabamento na navalha + finalização</p>
+          </div>
+          <span class="text-amber-400 font-extrabold">R$ 45</span>
+        </div>
+        <div class="bg-zinc-950 p-5 rounded-xl border border-zinc-800 flex items-center justify-between">
+          <div>
+            <h3 class="font-bold text-white">Barba Terapia</h3>
+            <p class="text-zinc-400 text-xs mt-1">Toalha quente, ozônio e hidratação</p>
+          </div>
+          <span class="text-amber-400 font-extrabold">R$ 35</span>
+        </div>
+        <div class="bg-zinc-950 p-5 rounded-xl border border-zinc-800 flex items-center justify-between">
+          <div>
+            <h3 class="font-bold text-white">Combo Corte + Barba</h3>
+            <p class="text-zinc-400 text-xs mt-1">O mais pedido da casa (50 min)</p>
+          </div>
+          <span class="text-amber-400 font-extrabold">R$ 70</span>
+        </div>
+        <div class="bg-zinc-950 p-5 rounded-xl border border-zinc-800 flex items-center justify-between">
+          <div>
+            <h3 class="font-bold text-white">Sobrancelha &amp; Acabamento</h3>
+            <p class="text-zinc-400 text-xs mt-1">Alinhamento natural na pinça ou navalha</p>
+          </div>
+          <span class="text-amber-400 font-extrabold">R$ 15</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIFERENCIAL + FOTO 2 -->
+  <section class="max-w-4xl mx-auto px-6 py-14 grid md:grid-cols-2 gap-8 items-center">
+    <div class="rounded-2xl overflow-hidden border border-zinc-800">
+      <img
+        src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=800&q=80"
+        alt="Ferramentas de barbearia"
+        class="w-full h-72 object-cover"
+      />
+    </div>
+    <div>
+      <h2 class="text-2xl font-bold mb-3">Por que escolher a gente?</h2>
+      <p class="text-zinc-400 text-sm leading-relaxed mb-4">
+        Ambiente climatizado, café e cerveja gelada cortesia enquanto você aguarda. Trabalhamos com produtos profissionais para garantir o melhor caimento no dia a dia.
+      </p>
+      <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-4 text-xs text-zinc-300 space-y-1">
+        <p><strong class="text-white">Endereço:</strong> Rua Exemplo, 123 - Centro</p>
+        <p><strong class="text-white">Horário:</strong> Segunda a Sábado, das 09h às 20h</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA PARA ESCOLHER ESTE MODELO E IR PARA CONTRATAÇÃO -->
+  <section class="max-w-4xl mx-auto px-6 py-12">
+    <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 md:p-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <p class="text-xs uppercase tracking-wider text-amber-400 font-bold mb-1">Gostou desta estrutura?</p>
+        <h3 class="text-xl font-bold text-white">Adapte este modelo para o seu negócio</h3>
+        <p class="text-zinc-400 text-sm">Envie seu nome, comércio, fotos e textos para começarmos.</p>
+      </div>
+      <a href="../index.html?modelo=Barbearia%20(Modelo%20Simples)#contato"
+         class="w-full sm:w-auto text-center bg-amber-500 hover:bg-amber-400 text-zinc-950 font-extrabold px-6 py-3.5 rounded-xl transition-colors shrink-0">
+        Quero este modelo
+      </a>
+    </div>
+  </section>
+
+  <footer class="text-center text-zinc-500 text-xs py-8 border-t border-zinc-900">
+    © 2026 Barbearia Navalha de Ouro • Desenvolvido por WVM Lab
+  </footer>
+
+  <script>
+    function testarWhatsApp(textoBase) {
+      const input = document.getElementById("whats-teste");
+      const erro = document.getElementById("erro-whats-teste");
+      const numeroLimpo = input.value.replace(/\D/g, "");
+
+      if (numeroLimpo.length < 10) {
+        erro.classList.remove("hidden");
+        input.focus();
+        return;
+      }
+
+      erro.classList.add("hidden");
+      const numeroComDDI = numeroLimpo.startsWith("55") ? numeroLimpo : "55" + numeroLimpo;
+      const url = `https://wa.me/${numeroComDDI}?text=${encodeURIComponent(textoBase)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+  </script>
+</body>
+</html>

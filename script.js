@@ -44,10 +44,12 @@ form.addEventListener("submit", (evento) => {
     return;
   }
 
-  const seuNumero = "5541999809260";
-  const mensagem = `Olá, WVM Lab! Me chamo ${nome}, sou da empresa/comércio *${empresa}* (WhatsApp: ${whatsapp}). Li os termos no site (até 3 dias / 50% entrada) e quero contratar minha página.`;
+const seuNumero = "5541999809260";
+  const parametrosUrl = new URLSearchParams(window.location.search);
+  const modeloEscolhido = parametrosUrl.get("modelo");
+  const linhaModelo = modeloEscolhido ? `\nModelo escolhido: *${modeloEscolhido}*` : "";
+  const mensagem = `Olá, WVM Lab! Me chamo ${nome}, sou da empresa/comércio *${empresa}* (WhatsApp: ${whatsapp}).${linhaModelo} Li os termos no site (até 3 dias / 50% entrada) e quero contratar minha página.`;
   const url = "https://wa.me/" + seuNumero + "?text=" + encodeURIComponent(mensagem);
-
 
 retorno.textContent = "Abrindo seu WhatsApp...";
 retorno.style.color = "#16a34a";

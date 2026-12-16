@@ -4,17 +4,87 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Descrição objetiva do negócio para aparecer no Google." />
-  <title>WVM Lab | Sites, Landing Pages & Software</title>
+  <title>WVM Lab | Sites, Landing Pages &amp; Software</title>
 
   <link rel="stylesheet" href="style.css" />
+
+  <style>
+    /* Grade responsiva com assimetria elegante no desktop para os quadros de exemplo */
+    .exemplos-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .exemplos-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .exemplos-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      /* Destaque assimétrico no 4º quadro (Clínica & Estética) */
+      .exemplos-grid .card-exemplo-destaque {
+        grid-column: span 2;
+      }
+    }
+
+    /* Animação de navegação, hover e foco nos quadros de exemplo */
+    .card-exemplo {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition:
+        transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.35s ease,
+        box-shadow 0.35s ease;
+    }
+
+    .card-exemplo:hover,
+    .card-exemplo:focus-within {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 34px -14px rgba(0, 0, 0, 0.45);
+    }
+
+    .card-exemplo .card-icone {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
+    }
+
+    .card-exemplo:hover .card-icone,
+    .card-exemplo:focus-within .card-icone {
+      transform: translateX(4px) scale(1.04);
+    }
+
+    .card-exemplo .card-acoes a {
+      transition: transform 0.25s ease, opacity 0.25s ease, filter 0.25s ease;
+    }
+
+    .card-exemplo:hover .card-acoes a:hover,
+    .card-exemplo .card-acoes a:focus-visible {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .card-exemplo,
+      .card-exemplo .card-icone,
+      .card-exemplo .card-acoes a {
+        transition: none;
+      }
+    }
+  </style>
 </head>
 <body>
   <header class="topo">
     <div class="container nav-flex">
-     <a href="#" class="logo">
-  <img src="img/logo-topo.png" alt="WVM Lab">
-</a>
-
+      <a href="#" class="logo">
+        <img src="img/logo-topo.png" alt="WVM Lab" />
+      </a>
 
       <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu">
         <span></span>
@@ -24,6 +94,7 @@
 
       <nav class="menu" id="menu">
         <a href="#solucoes">Soluções</a>
+        <a href="#exemplos">Exemplos</a>
         <a href="#diferenciais">Diferenciais</a>
         <a href="#contato" class="btn btn-outline">Falar Agora</a>
       </nav>
@@ -46,7 +117,7 @@
       </div>
     </section>
 
-     <section id="solucoes" class="secao">
+    <section id="solucoes" class="secao">
       <div class="container">
         <div class="secao-header revelar">
           <h2>O que fazemos pelo seu negócio</h2>
@@ -70,18 +141,18 @@
             <div class="card-icone">03</div>
             <h3>Direto para o seu WhatsApp</h3>
             <p>Botões estratégicos e formulário inteligente que levam o cliente interessado direto para o seu atendimento sem enrolação.</p>
-          </div>          <div class="card revelar">
+          </div>
+
+          <div class="card revelar">
             <div class="card-icone">04</div>
             <h3>Domínio Próprio ou Gratuito</h3>
             <p>Publicamos gratuitamente em link seguro pronto para divulgar. Se desejar endereço <strong>.com.br</strong> exclusivo, auxiliamos no registro oficial (taxa anual paga pelo cliente direto no Registro.br).</p>
           </div>
-
         </div>
       </div>
     </section>
 
-
-     <section id="diferenciais" class="secao secao-alt">
+    <section id="diferenciais" class="secao secao-alt">
       <div class="container grid-duplo">
         <div class="revelar">
           <span class="subtitulo">POR QUE ESCOLHER A WVM LAB</span>
@@ -98,9 +169,93 @@
       </div>
     </section>
 
+    <section id="exemplos" class="secao secao-alt">
+      <div class="container">
+        <div class="secao-header revelar">
+          <h2>Exemplos Práticos de Páginas</h2>
+          <p>Veja na prática a diferença entre o modelo simples (mais direto) e o modelo completo (mais seções e animações).</p>
+        </div>
+
+        <div class="exemplos-filtros revelar" role="group" aria-label="Filtrar modelos por categoria">
+          <button type="button" class="filtro-btn ativo" data-filtro="todos">Todos (4)</button>
+          <button type="button" class="filtro-btn" data-filtro="agendamento">Agendamento &amp; Serviços</button>
+          <button type="button" class="filtro-btn" data-filtro="varejo-saude">Vitrine &amp; Saúde</button>
+        </div>
+
+        <div class="exemplos-grid">
+          <!-- NICHO 1: BARBEARIA -->
+          <article class="card card-exemplo revelar" data-categoria="agendamento">
+            <div>
+              <div class="card-icone">01</div>
+              <h3>Barbearia</h3>
+              <p>Foco em agendamento rápido no WhatsApp, serviços claros e apresentação do espaço.</p>
+            </div>
+            <div class="card-acoes">
+              <a href="modelos/barbearia-express.html" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">
+                Modelo Simples
+              </a>
+              <a href="modelos/barbearia-pro.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                Modelo Completo
+              </a>
+            </div>
+          </article>
+
+          <!-- NICHO 2: ESTÉTICA AUTOMOTIVA -->
+          <article class="card card-exemplo revelar" data-categoria="agendamento">
+            <div>
+              <div class="card-icone">02</div>
+              <h3>Estética Automotiva</h3>
+              <p>Ideal para destacar serviços, pacotes de cuidado, galeria e pedido de orçamento.</p>
+            </div>
+            <div class="card-acoes">
+              <a href="modelos/automotiva-express.html" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">
+                Modelo Simples
+              </a>
+              <a href="modelos/automotiva-pro.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                Modelo Completo
+              </a>
+            </div>
+          </article>
+
+          <!-- NICHO 3: PRODUTOS / LOJA -->
+          <article class="card card-exemplo revelar" data-categoria="varejo-saude">
+            <div>
+              <div class="card-icone">03</div>
+              <h3>Loja &amp; Produtos</h3>
+              <p>Ideal para vitrine de produtos, catálogo visual, cores da marca e pedido direto no WhatsApp.</p>
+            </div>
+            <div class="card-acoes">
+              <a href="modelos/produtos-simples.html" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">
+                Modelo Simples
+              </a>
+              <a href="modelos/produtos-pro.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                Modelo Completo
+              </a>
+            </div>
+          </article>
+
+          <!-- NICHO 4: CLÍNICA & ESTÉTICA -->
+          <article class="card card-exemplo revelar" data-categoria="varejo-saude">
+            <div>
+              <div class="card-icone">04</div>
+              <h3>Clínica &amp; Estética</h3>
+              <p>Ideal para atendimento com hora marcada, protocolos, galeria ampliável e agendamento no WhatsApp.</p>
+            </div>
+            <div class="card-acoes">
+              <a href="modelos/clinica-simples.html" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">
+                Modelo Simples
+              </a>
+              <a href="modelos/clinica-pro.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                Modelo Completo
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
 
     <section id="contato" class="secao container">
-          <div class="box-contato revelar">
+      <div class="box-contato revelar">
         <h2>Vamos tirar seu projeto do papel?</h2>
         <p>Preencha seu nome ou empresa abaixo para iniciar o atendimento direto no WhatsApp.</p>
         <div class="resumo-contrato">
@@ -108,8 +263,8 @@
           <div>✨ <strong>Ajustes:</strong> Até 2 rodadas incluídas</div>
           <div>💳 <strong>Pagamento:</strong> 50% entrada + 50% na entrega</div>
           <div>
-            📩 <strong>Envio de fotos, textos e preços:</strong><br>
-            <a href="mailto:contato.wvmlab&#64;gmail.com.">contato.wvmlab&#64;gmail.com</a>
+            📩 <strong>Envio de fotos, textos e preços:</strong><br />
+            <a href="mailto:contato.wvmlab@gmail.com">contato.wvmlab@gmail.com</a>
             <button type="button" id="btn-copiar-email" class="btn-copiar">Copiar</button>
           </div>
         </div>
@@ -123,17 +278,14 @@
 
         <p id="mensagem-retorno" class="retorno"></p>
       </div>
-
-
     </section>
   </main>
 
-<footer class="rodape">
-  <img src="img/logo-rodape.png" alt="WVM Lab" class="logo-rodape">
-  <p>© 2026 WVM Lab. Todos os direitos reservados.</p>
-</footer>
-
+  <footer class="rodape">
+    <img src="img/logo-rodape.png" alt="WVM Lab" class="logo-rodape" />
+    <p>© 2026 WVM Lab. Todos os direitos reservados.</p>
+  </footer>
 
   <script src="script.js"></script>
 </body>
-</html> 
+</html>

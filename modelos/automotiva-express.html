@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apex Detailing | Orçamento Rápido</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-neutral-950 text-neutral-100 font-sans antialiased">
+
+  <div class="bg-red-600 text-white text-xs font-bold text-center py-2 px-4">
+    MODELO EXPRESS - Demonstração WVM Lab
+  </div>
+
+  <!-- HERO + FOTO 1 -->
+  <header class="max-w-5xl mx-auto px-6 py-16 grid md:grid-cols-2 gap-10 items-center">
+    <div>
+      <span class="inline-block bg-red-600/15 text-red-400 border border-red-600/30 text-xs font-bold px-3 py-1 rounded-full mb-4">
+        ESTÉTICA AUTOMOTIVA
+      </span>
+      <h1 class="text-4xl md:text-5xl font-extrabold leading-tight mb-4">
+        Seu carro limpo, protegido e com brilho renovado.
+      </h1>
+      <p class="text-neutral-400 text-lg mb-8">
+        Lavagem detalhada, polimento e higienização interna com agendamento rápido pelo WhatsApp.
+      </p>
+
+      <!-- SIMULADOR INTERATIVO DE WHATSAPP (ESTÉTICA AUTOMOTIVA) -->
+      <div class="bg-neutral-900/90 border border-red-500/40 rounded-2xl p-5 text-left shadow-lg">
+        <span class="inline-block text-xs font-bold uppercase tracking-wider text-red-400 mb-1">
+          ⚡ Teste ao vivo no seu WhatsApp
+        </span>
+        <p class="text-sm text-neutral-300 mb-3">
+          Digite <strong>seu próprio número</strong> abaixo para simular como você receberá os pedidos de orçamento dos seus clientes:
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input
+            type="tel"
+            id="whats-teste"
+            placeholder="(41) 99999-9999"
+            maxlength="15"
+            oninput="this.value = this.value.replace(/\D/g,'').replace(/^(\d{2})(\d)/g,'($1) $2').replace(/(\d)(\d{4})$/,'$1-$2')"
+            class="flex-1 bg-neutral-950 border border-neutral-700 focus:border-red-500 rounded-xl px-4 py-3 text-white text-sm outline-none transition"
+          />
+          <button
+            type="button"
+            onclick="testarWhatsApp('Olá! Gostaria de solicitar um orçamento de estética automotiva para o meu veículo.')"
+            class="group relative overflow-hidden bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-neutral-950 font-extrabold text-sm px-5 py-3 rounded-xl transition-all duration-200 shadow-[0_0_20px_rgba(16,185,129,0.35)] hover:shadow-[0_0_28px_rgba(16,185,129,0.6)] cursor-pointer shrink-0"
+          >
+            <span class="relative z-10 flex items-center justify-center gap-1.5">
+              Simular Mensagem →
+            </span>
+          </button>
+        </div>
+        <p id="erro-whats-teste" class="text-xs text-red-400 mt-2 hidden">
+          Informe um número com DDD para testar no seu WhatsApp.
+        </p>
+      </div>
+    </div>
+
+    <div class="rounded-2xl overflow-hidden border border-neutral-800">
+      <img
+        src="https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=800&q=80"
+        alt="Carro com pintura brilhando"
+        class="w-full h-80 object-cover"
+      />
+    </div>
+  </header>
+
+  <!-- SERVIÇOS EM TEXTO DIRETO -->
+  <section class="bg-neutral-900/70 border-y border-neutral-800 py-14 px-6">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-2xl md:text-3xl font-bold mb-6">Principais Serviços</h2>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div class="bg-neutral-950 p-5 rounded-xl border border-neutral-800">
+          <h3 class="font-bold text-lg text-red-400">Lavagem Detalhada</h3>
+          <p class="text-neutral-400 text-sm mt-1">Limpeza externa cuidadosa, rodas, caixas e aspiração interna.</p>
+        </div>
+        <div class="bg-neutral-950 p-5 rounded-xl border border-neutral-800">
+          <h3 class="font-bold text-lg text-red-400">Higienização Interna</h3>
+          <p class="text-neutral-400 text-sm mt-1">Remoção de manchas e odores em bancos, carpetes, teto e plásticos.</p>
+        </div>
+        <div class="bg-neutral-950 p-5 rounded-xl border border-neutral-800">
+          <h3 class="font-bold text-lg text-red-400">Polimento &amp; Brilho</h3>
+          <p class="text-neutral-400 text-sm mt-1">Realce do brilho da pintura e redução de marcas superficiais.</p>
+        </div>
+        <div class="bg-neutral-950 p-5 rounded-xl border border-neutral-800">
+          <h3 class="font-bold text-lg text-red-400">Vitrificação de Pintura</h3>
+          <p class="text-neutral-400 text-sm mt-1">Camada protetora de maior durabilidade contra sol e sujeira.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA PARA ESCOLHER ESTE MODELO E IR PARA CONTRATAÇÃO -->
+  <section class="max-w-4xl mx-auto px-6 py-12">
+    <div class="bg-neutral-900 border border-neutral-800 rounded-2xl p-6 md:p-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <p class="text-xs uppercase tracking-wider text-red-400 font-bold mb-1">Gostou desta estrutura?</p>
+        <h3 class="text-xl font-bold text-white">Adapte este modelo para o seu negócio</h3>
+        <p class="text-neutral-400 text-sm">Envie seu nome, comércio, fotos e textos para começarmos.</p>
+      </div>
+      <a href="../index.html?modelo=Est%C3%A9tica%20Automotiva%20(Modelo%20Simples)#contato"
+         class="w-full sm:w-auto text-center bg-red-600 hover:bg-red-500 text-white font-extrabold px-6 py-3.5 rounded-xl transition-colors shrink-0">
+        Quero este modelo
+      </a>
+    </div>
+  </section>
+
+  <footer class="text-center text-neutral-500 text-xs py-8 border-t border-neutral-900">
+    © 2026 Apex Detailing • Desenvolvido por WVM Lab
+  </footer>
+
+  <script>
+    function testarWhatsApp(textoBase) {
+      const input = document.getElementById("whats-teste");
+      const erro = document.getElementById("erro-whats-teste");
+      const numeroLimpo = input.value.replace(/\D/g, "");
+
+      if (numeroLimpo.length < 10) {
+        erro.classList.remove("hidden");
+        input.focus();
+        return;
+      }
+
+      erro.classList.add("hidden");
+      const numeroComDDI = numeroLimpo.startsWith("55") ? numeroLimpo : "55" + numeroLimpo;
+      const url = `https://wa.me/${numeroComDDI}?text=${encodeURIComponent(textoBase)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <!-- ==================== CSS ==================== -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clínica Harmonia | Agendamento Simples</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .card-servico {
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .card-servico:hover {
+      transform: translateY(-4px);
+      border-color: rgba(251, 113, 133, 0.5);
+    }
+  </style>
+</head>
+
+<body class="bg-stone-950 text-stone-100 font-sans antialiased">
+  <!-- ==================== HTML ==================== -->
+
+  <div class="bg-rose-400 text-stone-950 text-xs font-extrabold text-center py-2 px-4">
+    MODELO SIMPLES — Clínica &amp; Estética (Demonstração WVM Lab)
+  </div>
+
+  <!-- HERO + SIMULADOR -->
+  <header id="simulador" class="max-w-5xl mx-auto px-6 py-14 grid md:grid-cols-2 gap-10 items-center">
+    <div>
+      <span class="inline-block bg-rose-500/15 text-rose-300 border border-rose-500/30 text-xs font-bold px-3 py-1 rounded-full mb-4">
+        CLÍNICA HARMONIA • ATENDIMENTO COM HORA MARCADA
+      </span>
+      <h1 class="text-4xl md:text-5xl font-extrabold leading-tight mb-4">
+        Cuidado próximo, ambiente tranquilo e agendamento pelo WhatsApp.
+      </h1>
+      <p class="text-stone-400 text-base md:text-lg mb-6">
+        Modelo simples e bem estruturado para clínicas, estética, saúde e bem-estar. Teste abaixo como o paciente solicita horário:
+      </p>
+
+      <!-- SIMULADOR INTERATIVO DE WHATSAPP -->
+      <div class="bg-stone-900 border border-rose-500/40 rounded-2xl p-5">
+        <span class="block text-xs font-bold uppercase tracking-wider text-rose-300 mb-1">
+          ⚡ Teste ao vivo no seu WhatsApp
+        </span>
+        <p class="text-xs sm:text-sm text-stone-300 mb-3">
+          Digite <strong>seu próprio número</strong> para simular como você receberá as solicitações de atendimento:
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input
+            type="tel"
+            id="whats-teste"
+            placeholder="(41) 99999-9999"
+            maxlength="15"
+            oninput="this.value = this.value.replace(/\D/g,'').replace(/^(\d{2})(\d)/g,'($1) $2').replace(/(\d)(\d{4})$/,'$1-$2')"
+            class="flex-1 bg-stone-950 border border-stone-700 focus:border-rose-400 rounded-xl px-4 py-3 text-white text-sm outline-none"
+          />
+          <button
+            type="button"
+            onclick="testarWhatsApp('Olá! Gostaria de agendar uma avaliação na Clínica Harmonia.')"
+            class="bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-stone-950 font-extrabold text-sm px-5 py-3 rounded-xl transition cursor-pointer shrink-0"
+          >
+            Simular Horário →
+          </button>
+        </div>
+        <p id="erro-whats-teste" class="text-xs text-rose-400 mt-2 hidden">
+          Informe um número com DDD para testar no seu WhatsApp.
+        </p>
+      </div>
+    </div>
+
+    <div class="rounded-2xl overflow-hidden border border-stone-800 bg-stone-900">
+      <img
+        src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=80"
+        alt="Recepção e ambiente da Clínica Harmonia"
+        class="w-full h-80 object-cover"
+      />
+    </div>
+  </header>
+
+  <!-- ATENDIMENTOS -->
+  <section class="bg-stone-900/60 border-y border-stone-800 py-14 px-6">
+    <div class="max-w-5xl mx-auto">
+      <h2 class="text-2xl md:text-3xl font-bold mb-6">Principais Atendimentos</h2>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div class="card-servico bg-stone-950 p-5 rounded-xl border border-stone-800">
+          <h3 class="font-bold text-rose-300">Avaliação Inicial</h3>
+          <p class="text-stone-400 text-sm mt-1">Atendimento individualizado para entender sua necessidade e indicar o plano ideal.</p>
+        </div>
+        <div class="card-servico bg-stone-950 p-5 rounded-xl border border-stone-800">
+          <h3 class="font-bold text-rose-300">Protocolos Faciais &amp; Corporais</h3>
+          <p class="text-stone-400 text-sm mt-1">Sessões planejadas com foco em resultado natural e segurança.</p>
+        </div>
+        <div class="card-servico bg-stone-950 p-5 rounded-xl border border-stone-800">
+          <h3 class="font-bold text-rose-300">Cuidado &amp; Manutenção</h3>
+          <p class="text-stone-400 text-sm mt-1">Acompanhamento contínuo e orientações claras para cada etapa.</p>
+        </div>
+        <div class="card-servico bg-stone-950 p-5 rounded-xl border border-stone-800">
+          <h3 class="font-bold text-rose-300">Agendamento Rápido</h3>
+          <p class="text-stone-400 text-sm mt-1">Confirmação simples pelo WhatsApp, sem burocracia.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REDES SOCIAIS & CTA -->
+  <section class="max-w-5xl mx-auto px-6 py-12 space-y-6">
+    <div class="flex flex-wrap items-center justify-between gap-4 bg-stone-900/50 border border-stone-800 rounded-2xl p-5">
+      <span class="text-sm text-stone-300 font-semibold">Redes sociais e contato da clínica:</span>
+      <div class="flex flex-wrap gap-3 text-xs font-bold">
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer"
+           class="px-3.5 py-2 rounded-lg bg-stone-950 border border-stone-700 hover:border-rose-400">
+          Instagram
+        </a>
+        <a href="mailto:contato@clinicaharmonia.com.br"
+           class="px-3.5 py-2 rounded-lg bg-stone-950 border border-stone-700 hover:border-rose-400">
+          E-mail
+        </a>
+      </div>
+    </div>
+
+    <div class="bg-stone-900 border border-stone-800 rounded-2xl p-6 md:p-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <p class="text-xs uppercase tracking-wider text-rose-300 font-bold mb-1">Gostou desta estrutura?</p>
+        <h3 class="text-xl font-bold text-white">Adapte este modelo para o seu negócio</h3>
+        <p class="text-stone-400 text-sm">Envie seu nome, clínica/serviço, fotos e textos para começarmos.</p>
+      </div>
+      <a href="../index.html?modelo=Cl%C3%ADnica%20%26%20Est%C3%A9tica%20(Modelo%20Simples)#contato"
+         class="w-full sm:w-auto text-center bg-rose-400 hover:bg-rose-300 text-stone-950 font-extrabold px-6 py-3.5 rounded-xl transition shrink-0">
+        Quero este modelo
+      </a>
+    </div>
+  </section>
+
+  <footer class="text-center text-stone-500 text-xs py-8 border-t border-stone-900">
+    © 2026 Clínica Harmonia • Desenvolvido por WVM Lab
+  </footer>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    function testarWhatsApp(textoBase) {
+      const input = document.getElementById("whats-teste");
+      const erro = document.getElementById("erro-whats-teste");
+      const numeroLimpo = input.value.replace(/\D/g, "");
+
+      if (numeroLimpo.length < 10) {
+        erro.classList.remove("hidden");
+        input.scrollIntoView({ behavior: "smooth", block: "center" });
+        setTimeout(() => input.focus(), 200);
+        return;
+      }
+
+      erro.classList.add("hidden");
+      const numeroComDDI = numeroLimpo.startsWith("55") ? numeroLimpo : "55" + numeroLimpo;
+      const url = `https://wa.me/${numeroComDDI}?text=${encodeURIComponent(textoBase)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+  </script>
+</body>
+</html>

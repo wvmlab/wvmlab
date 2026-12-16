@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <!-- ==================== CSS & ESTILO PREMIUM CLARO ==================== -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clínica Harmonia Pro | Cuidado &amp; Estética Premium</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    body {
+      font-family: "Plus Jakarta Sans", sans-serif;
+    }
+    .fonte-editorial {
+      font-family: "Cormorant Garamond", serif;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.75s ease-out, transform 0.75s ease-out;
+    }
+    .reveal.ativo {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes movimentoSuave {
+      0% { transform: scale(1) translate3d(0, 0, 0); }
+      50% { transform: scale(1.05) translate3d(-0.8%, -0.8%, 0); }
+      100% { transform: scale(1) translate3d(0, 0, 0); }
+    }
+    .foto-premium {
+      animation: movimentoSuave 14s ease-in-out infinite;
+    }
+
+    .img-zoom {
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.6s ease;
+    }
+    .card-foto:hover .img-zoom {
+      transform: scale(1.08);
+      filter: brightness(1.03);
+    }
+
+    .brilho-sutil {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .brilho-sutil:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -8px rgba(16, 185, 129, 0.45);
+    }
+    .brilho-sutil::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+      transform: skewX(-22deg);
+      animation: brilhoClinica 3.8s infinite;
+    }
+    @keyframes brilhoClinica {
+      0% { left: -100%; }
+      40%, 100% { left: 150%; }
+    }
+  </style>
+</head>
+
+<body class="bg-stone-50 text-stone-800 antialiased selection:bg-rose-200 selection:text-stone-900">
+  <!-- ==================== HTML ==================== -->
+
+  <div class="bg-rose-900 text-rose-50 text-xs font-bold text-center py-2 px-4 tracking-wide">
+    MODELO PRO PREMIUM — Visual Claro + 7 Fotos + Simulador + Protocolos + FAQ • WVM Lab
+  </div>
+
+  <!-- TOPO -->
+  <nav class="sticky top-0 z-40 bg-stone-50/90 backdrop-blur-md border-b border-stone-200">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="#" class="fonte-editorial text-2xl font-bold tracking-wide text-stone-900">
+        Clínica <span class="text-rose-800">Harmonia</span>
+      </a>
+      <div class="hidden md:flex gap-7 text-sm font-medium text-stone-600">
+        <a href="#protocolos" class="hover:text-rose-800 transition">Protocolos</a>
+        <a href="#galeria" class="hover:text-rose-800 transition">Espaço &amp; Galeria</a>
+        <a href="#faq" class="hover:text-rose-800 transition">Dúvidas</a>
+      </div>
+      <a href="#simulador" class="bg-rose-800 hover:bg-rose-700 text-white font-bold text-xs px-4 py-2.5 rounded-lg transition">
+        Simular Consulta
+      </a>
+    </div>
+  </nav>
+
+  <!-- HERO + SIMULADOR + FOTO 1 -->
+  <header id="simulador" class="max-w-6xl mx-auto px-6 py-14 md:py-20 grid md:grid-cols-2 gap-12 items-center">
+    <div class="reveal">
+      <span class="inline-block bg-rose-100 text-rose-900 border border-rose-200 text-xs font-bold px-3.5 py-1 rounded-full mb-4">
+        EXPERIÊNCIA PREMIUM • CUIDADO PERSONALIZADO
+      </span>
+
+      <h1 class="fonte-editorial text-5xl md:text-7xl font-bold leading-none text-stone-900 mb-4">
+        Sofisticação, acolhimento e <span class="text-rose-800 italic">resultados naturais.</span>
+      </h1>
+
+      <p class="text-stone-600 text-base md:text-lg mb-6 leading-relaxed">
+        Apresente sua clínica ou espaço de estética com leveza, confiança e clareza. Teste abaixo como o pedido de horário chega no WhatsApp.
+      </p>
+
+      <!-- SIMULADOR INTERATIVO -->
+      <div class="bg-white border border-rose-200 rounded-2xl p-5 shadow-md">
+        <span class="block text-xs font-bold uppercase tracking-wider text-rose-800 mb-1">
+          ⚡ Simulador ao vivo no seu WhatsApp
+        </span>
+        <p class="text-xs sm:text-sm text-stone-600 mb-3">
+          Digite <strong>seu próprio número</strong> abaixo para testar como você receberá os agendamentos dos pacientes:
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input
+            type="tel"
+            id="whats-teste"
+            placeholder="(41) 99999-9999"
+            maxlength="15"
+            oninput="this.value = this.value.replace(/\D/g,'').replace(/^(\d{2})(\d)/g,'($1) $2').replace(/(\d)(\d{4})$/,'$1-$2')"
+            class="flex-1 bg-stone-50 border border-stone-300 focus:border-rose-700 rounded-xl px-4 py-3 text-stone-900 text-sm outline-none transition"
+          />
+          <button
+            type="button"
+            onclick="testarWhatsApp('Olá! Gostaria de agendar uma avaliação premium na Clínica Harmonia.')"
+            class="brilho-sutil bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm px-5 py-3 rounded-xl cursor-pointer shrink-0"
+          >
+            Simular Horário →
+          </button>
+        </div>
+
+        <p id="status-simulador" class="text-xs text-stone-500 mt-2">
+          Clique em qualquer protocolo abaixo para testar o envio daquela mensagem no seu número.
+        </p>
+        <p id="erro-whats-teste" class="text-xs text-rose-700 font-semibold mt-1.5 hidden">
+          Informe um número com DDD para testar no seu WhatsApp.
+        </p>
+      </div>
+    </div>
+
+    <!-- FOTO 1 (HERO) -->
+    <div onclick="abrirLightbox(this)"
+         data-legenda="Atendimento estético e cuidado facial — Acompanhamento individual e ambiente reservado"
+         class="reveal card-foto cursor-pointer rounded-3xl overflow-hidden border border-stone-200 shadow-xl relative bg-stone-200">
+      <img
+        src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=900&q=80"
+        alt="Atendimento estético e cuidado facial"
+        class="foto-premium img-zoom w-full h-[430px] object-cover"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-stone-950/65 via-transparent to-transparent"></div>
+      <div class="absolute bottom-5 left-5 right-5 bg-white/95 backdrop-blur-md border border-stone-200 rounded-2xl p-4 shadow-sm flex items-center justify-between gap-3">
+        <div>
+          <p class="text-xs font-bold text-rose-800 uppercase">Padrão Harmonia</p>
+          <p class="text-sm text-stone-800 font-semibold">Acompanhamento individual e ambiente reservado</p>
+        </div>
+        <span class="text-xs font-bold text-stone-500 shrink-0">Ampliar +</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- PROTOCOLOS -->
+  <section id="protocolos" class="bg-stone-100 border-y border-stone-200 py-16 px-6 reveal">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-rose-800">Cuidado Sob Medida</span>
+        <h2 class="fonte-editorial text-5xl font-bold text-stone-900 mt-1">Protocolos em Destaque</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-white border border-stone-200 rounded-2xl p-6 flex flex-col justify-between shadow-sm">
+          <div>
+            <span class="text-xs font-bold text-rose-800">DIAGNÓSTICO</span>
+            <h3 class="fonte-editorial text-3xl font-bold text-stone-900 mt-1 mb-2">Consulta &amp; Avaliação</h3>
+            <p class="text-stone-600 text-sm mb-6">Mapeamento completo das necessidades e definição de um plano seguro.</p>
+          </div>
+          <button type="button" onclick="testarWhatsApp('Olá! Quero simular o agendamento de *Consulta & Avaliação*.')"
+                  class="w-full bg-stone-100 hover:bg-rose-800 hover:text-white text-stone-900 font-bold text-sm py-3 rounded-xl border border-stone-300 hover:border-rose-800 transition cursor-pointer">
+            Simular este protocolo
+          </button>
+        </div>
+
+        <div class="bg-white border-2 border-rose-800 rounded-2xl p-6 flex flex-col justify-between relative shadow-lg">
+          <span class="absolute -top-3 right-5 bg-rose-800 text-white text-xs font-extrabold px-3 py-0.5 rounded-full">
+            MAIS PROCURADO
+          </span>
+          <div>
+            <span class="text-xs font-bold text-rose-800">RENOVAÇÃO</span>
+            <h3 class="fonte-editorial text-3xl font-bold text-stone-900 mt-1 mb-2">Protocolo Glow Completo</h3>
+            <p class="text-stone-600 text-sm mb-6">Combinação de técnicas para revitalização, viço e cuidado contínuo.</p>
+          </div>
+          <button type="button" onclick="testarWhatsApp('Olá! Quero simular o agendamento do *Protocolo Glow Completo*.')"
+                  class="brilho-sutil w-full bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm py-3.5 rounded-xl cursor-pointer">
+            Simular este protocolo
+          </button>
+        </div>
+
+        <div class="bg-white border border-stone-200 rounded-2xl p-6 flex flex-col justify-between shadow-sm">
+          <div>
+            <span class="text-xs font-bold text-rose-800">MANUTENÇÃO</span>
+            <h3 class="fonte-editorial text-3xl font-bold text-stone-900 mt-1 mb-2">Sessão Essencial</h3>
+            <p class="text-stone-600 text-sm mb-6">Cuidado periódico para manter a pele saudável e bem cuidada.</p>
+          </div>
+          <button type="button" onclick="testarWhatsApp('Olá! Quero simular o agendamento de *Sessão Essencial*.')"
+                  class="w-full bg-stone-100 hover:bg-rose-800 hover:text-white text-stone-900 font-bold text-sm py-3 rounded-xl border border-stone-300 hover:border-rose-800 transition cursor-pointer">
+            Simular este protocolo
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERIA DE FOTOS MODERNA (FOTOS 2 A 7 = 6 FOTOS + 1 DO HERO = 7 FOTOS) -->
+  <section id="galeria" class="max-w-6xl mx-auto px-6 py-16 reveal">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-rose-800">Espaço &amp; Atmosfera</span>
+        <h2 class="fonte-editorial text-5xl font-bold text-stone-900 mt-1">Composição Visual</h2>
+      </div>
+      <p class="text-stone-600 text-sm max-w-md">
+        Clique em qualquer imagem para ampliar e conferir os detalhes do espaço e dos cuidados.
+      </p>
+    </div>
+
+    <!-- grade assimétrica moderna (bento editorial) -->
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+      <!-- FOTO 2: Destaque vertical à esquerda -->
+      <div onclick="abrirLightbox(this)"
+           data-legenda="01 • Recepção — Ambiente calmo e iluminado"
+           class="card-foto cursor-pointer md:col-span-5 md:row-span-2 rounded-3xl overflow-hidden border border-stone-200 bg-white shadow-sm min-h-[280px] md:min-h-[456px] relative group">
+        <img
+          src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=900&q=80"
+          alt="Recepção iluminada da clínica"
+          class="img-zoom w-full h-full object-cover"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-stone-950/75 via-transparent to-transparent flex items-end p-5">
+          <div class="bg-white/90 backdrop-blur-sm text-stone-900 px-3.5 py-2 rounded-2xl shadow-sm">
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-rose-800">01 • Recepção</p>
+            <p class="text-xs font-bold">Ambiente calmo e iluminado</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- FOTO 3: Card horizontal largo no topo direito -->
+      <div onclick="abrirLightbox(this)"
+           data-legenda="02 • Bem-Estar & Pausa — Momento tranquilo antes e depois do atendimento"
+           class="card-foto cursor-pointer md:col-span-7 rounded-3xl overflow-hidden border border-stone-200 bg-white shadow-sm h-56 relative group">
+        <img
+          src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=900&q=80"
+          alt="Momento de relaxamento"
+          class="img-zoom w-full h-full object-cover"
+        />
+        <div class="absolute inset-0 bg-gradient-to-r from-stone-950/65 via-transparent to-transparent flex items-end p-4">
+          <span class="bg-stone-950/75 text-white text-xs font-semibold px-3 py-1.5 rounded-full">
+            02 • Bem-Estar &amp; Pausa
+          </span>
+        </div>
+      </div>
+
+      <!-- FOTOS 4, 5, 6 e 7: Faixa inferior em 4 colunas compactas -->
+      <div class="md:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <div onclick="abrirLightbox(this)"
+             data-legenda="03 • Pele & Viço — Cuidados faciais com foco em luminosidade"
+             class="card-foto cursor-pointer rounded-2xl overflow-hidden border border-stone-200 bg-white shadow-sm h-52 relative group">
+          <img
+            src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&w=700&q=80"
+            alt="Cuidados faciais"
+            class="img-zoom w-full h-full object-cover"
+          />
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-stone-950/80 to-transparent p-3">
+            <p class="text-[11px] font-bold text-white">03 • Pele &amp; Viço</p>
+          </div>
+        </div>
+
+        <div onclick="abrirLightbox(this)"
+             data-legenda="04 • Protocolos — Procedimentos planejados com precisão"
+             class="card-foto cursor-pointer rounded-2xl overflow-hidden border border-stone-200 bg-white shadow-sm h-52 relative group">
+          <img
+            src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=700&q=80"
+            alt="Protocolos estéticos"
+            class="img-zoom w-full h-full object-cover"
+          />
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-stone-950/80 to-transparent p-3">
+            <p class="text-[11px] font-bold text-white">04 • Protocolos</p>
+          </div>
+        </div>
+
+        <div onclick="abrirLightbox(this)"
+             data-legenda="05 • Fórmulas — Produtos selecionados para cuidado seguro"
+             class="card-foto cursor-pointer rounded-2xl overflow-hidden border border-stone-200 bg-white shadow-sm h-52 relative group">
+          <img
+            src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=700&q=80"
+            alt="Produtos selecionados"
+            class="img-zoom w-full h-full object-cover"
+          />
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-stone-950/80 to-transparent p-3">
+            <p class="text-[11px] font-bold text-white">05 • Fórmulas</p>
+          </div>
+        </div>
+
+        <div onclick="abrirLightbox(this)"
+             data-legenda="06 • Naturalidade — Resultados harmônicos que valorizam o rosto"
+             class="card-foto cursor-pointer rounded-2xl overflow-hidden border border-stone-200 bg-white shadow-sm h-52 relative group">
+          <img
+            src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=700&q=80"
+            alt="Confiança e naturalidade"
+            class="img-zoom w-full h-full object-cover"
+          />
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-stone-950/80 to-transparent p-3">
+            <p class="text-[11px] font-bold text-white">06 • Naturalidade</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ, REDES SOCIAIS & CTA -->
+  <section id="faq" class="max-w-5xl mx-auto px-6 pb-16 space-y-10 reveal">
+    <div class="space-y-3">
+      <h2 class="fonte-editorial text-4xl font-bold text-stone-900 text-center mb-6">Dúvidas Frequentes</h2>
+      <details class="bg-white border border-stone-200 rounded-xl p-5 cursor-pointer shadow-sm">
+        <summary class="font-bold text-sm text-stone-900">Como funciona o agendamento pelo WhatsApp?</summary>
+        <p class="text-stone-600 text-sm mt-2 leading-relaxed">O paciente escolhe o protocolo, envia a mensagem com os dados iniciais e a equipe confirma o melhor horário.</p>
+      </details>
+      <details class="bg-white border border-stone-200 rounded-xl p-5 cursor-pointer shadow-sm">
+        <summary class="font-bold text-sm text-stone-900">Posso incluir redes sociais, e-mail e endereço no site final?</summary>
+        <p class="text-stone-600 text-sm mt-2 leading-relaxed">Sim, o site do cliente vai com WhatsApp, Instagram, e-mail e localização configurados.</p>
+      </details>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-between gap-4 bg-stone-100 border border-stone-200 rounded-2xl p-5">
+      <span class="text-sm text-stone-700 font-semibold">Redes sociais e contato da clínica:</span>
+      <div class="flex flex-wrap gap-3 text-xs font-bold">
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer"
+           class="px-4 py-2 rounded-lg bg-white border border-stone-300 hover:border-rose-800 text-stone-800">
+          Instagram
+        </a>
+        <a href="mailto:contato@clinicaharmonia.com.br"
+           class="px-4 py-2 rounded-lg bg-white border border-stone-300 hover:border-rose-800 text-stone-800">
+          E-mail
+        </a>
+      </div>
+    </div>
+
+    <div class="bg-stone-900 text-white border border-stone-800 rounded-2xl p-6 md:p-8 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-lg">
+      <div>
+        <p class="text-xs uppercase tracking-wider text-rose-300 font-bold mb-1">Gostou desta estrutura?</p>
+        <h3 class="text-xl font-bold text-white">Adapte este modelo para o seu negócio</h3>
+        <p class="text-stone-300 text-sm">Personalizamos identidade, serviços, WhatsApp e redes sociais para a sua clínica.</p>
+      </div>
+      <a href="../index.html?modelo=Cl%C3%ADnica%20%26%20Est%C3%A9tica%20(Modelo%20Completo)#contato"
+         class="brilho-sutil w-full sm:w-auto text-center bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold px-6 py-3.5 rounded-xl shrink-0">
+        Quero este modelo
+      </a>
+    </div>
+  </section>
+
+  <footer class="text-center text-stone-500 text-xs py-8 border-t border-stone-200 bg-white">
+    © 2026 Clínica Harmonia Pro • Desenvolvido por WVM Lab
+  </footer>
+
+  <!-- ==================== PASSO 1: LIGHTBOX PARA AMPLIAR FOTOS ==================== -->
+  <div id="lightbox-foto"
+       onclick="fecharLightbox(event)"
+       class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-950/85 backdrop-blur-sm p-4 sm:p-8">
+    <div class="relative max-w-4xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl border border-stone-200">
+      <button type="button"
+              onclick="fecharLightboxDireto()"
+              aria-label="Fechar imagem"
+              class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-stone-900/80 hover:bg-stone-900 text-white font-bold flex items-center justify-center cursor-pointer transition">
+        ✕
+      </button>
+
+      <img id="lightbox-img"
+           src=""
+           alt=""
+           class="w-full max-h-[75vh] object-cover bg-stone-100" />
+
+      <div class="p-4 sm:px-6 flex items-center justify-between gap-4 bg-white border-t border-stone-100">
+        <p id="lightbox-legenda" class="text-sm font-semibold text-stone-800"></p>
+        <span class="text-xs text-stone-400 hidden sm:inline">Pressione ESC para fechar</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    const reveals = document.querySelectorAll(".reveal");
+    function mostrarElementos() {
+      const altura = window.innerHeight || document.documentElement.clientHeight;
+      reveals.forEach((el) => {
+        if (el.getBoundingClientRect().top < altura * 0.95) {
+          el.classList.add("ativo");
+        }
+      });
+    }
+    window.addEventListener("load", mostrarElementos);
+    window.addEventListener("scroll", mostrarElementos, { passive: true });
+    setTimeout(mostrarElementos, 200);
+
+    function testarWhatsApp(textoBase) {
+      const input = document.getElementById("whats-teste");
+      const erro = document.getElementById("erro-whats-teste");
+      const status = document.getElementById("status-simulador");
+      const numeroLimpo = input.value.replace(/\D/g, "");
+
+      if (numeroLimpo.length < 10) {
+        erro.classList.remove("hidden");
+        input.scrollIntoView({ behavior: "smooth", block: "center" });
+        setTimeout(() => input.focus(), 250);
+        return;
+      }
+
+      erro.classList.add("hidden");
+      const numeroComDDI = numeroLimpo.startsWith("55") ? numeroLimpo : "55" + numeroLimpo;
+      const url = `https://wa.me/${numeroComDDI}?text=${encodeURIComponent(textoBase)}`;
+      if (status) {
+        status.textContent = `Simulação enviada para ${input.value}: "${textoBase}"`;
+      }
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    // ==================== PASSO 2: LÓGICA DO LIGHTBOX ====================
+    function abrirLightbox(elemento) {
+      const imgOrigem = elemento.tagName === "IMG" ? elemento : elemento.querySelector("img");
+      if (!imgOrigem) return;
+
+      const modal = document.getElementById("lightbox-foto");
+      const imgDestino = document.getElementById("lightbox-img");
+      const legendaDestino = document.getElementById("lightbox-legenda");
+
+      imgDestino.src = imgOrigem.src;
+      imgDestino.alt = imgOrigem.alt || "Imagem ampliada";
+      legendaDestino.textContent = elemento.getAttribute("data-legenda") || imgOrigem.alt || "";
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.classList.add("overflow-hidden");
+    }
+
+    function fecharLightboxDireto() {
+      const modal = document.getElementById("lightbox-foto");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.classList.remove("overflow-hidden");
+    }
+
+    function fecharLightbox(event) {
+      if (event.target.id === "lightbox-foto") {
+        fecharLightboxDireto();
+      }
+    }
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        fecharLightboxDireto();
+      }
+    });
+  </script>
+</body>
+</html>
