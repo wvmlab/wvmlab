@@ -91,7 +91,7 @@ if (form) {
       return;
     }
 
-    const seuNumero = "5541999809260";
+    const seuNumero = "5541985211280"; // Substitua pelo seu número do WhatsApp (com DDI e DDD, sem espaços ou símbolos)
     const linhaModelo = modeloEscolhido ? `\nModelo escolhido: *${modeloEscolhido}*` : "";
     const mensagem = `Olá, WVM Lab! Me chamo ${nome}, sou da empresa/comércio *${empresa}* (WhatsApp: ${whatsapp}).${linhaModelo} Li os termos no site (até 3 dias / 50% entrada) e quero contratar minha página.`;
     const url = "https://wa.me/" + seuNumero + "?text=" + encodeURIComponent(mensagem);
