@@ -7,7 +7,7 @@
   --cor-destaque: #34d399;          /* Verde claro para degradê */
   --cor-fundo: #0b0e0d;             /* Fundo principal (preto/cinza bem escuro) */
   --cor-superficie: #141917;        /* Fundo dos cartões (cinza chumbo) */
-  --cor-escura: #f8fafc;            /* Títulos agora ficam brancos para ler no escuro */
+  --cor-escura: #f8fafc;            /* Títulos claros para leitura no escuro */
   --cor-texto: #e2e8f0;             /* Texto principal claro */
   --cor-texto-suave: #94a3b8;       /* Subtítulos em cinza médio */
   --cor-borda: #1e2623;             /* Bordas sutis em cinza-esverdeado */
@@ -15,9 +15,7 @@
   --sombra-card: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
 }
 
-
-
-* {
+*, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -33,6 +31,28 @@ body {
   color: var(--cor-texto);
   background-color: var(--cor-fundo);
   overflow-x: hidden;
+}
+
+/* =========================================================
+   FADE AMBIENTAL NO FUNDO DA PÁGINA & TRANSIÇÕES
+   ========================================================= */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(900px circle at 12% 8%, rgba(16, 185, 129, 0.11), transparent 55%),
+    radial-gradient(780px circle at 88% 36%, rgba(52, 211, 153, 0.07), transparent 58%),
+    radial-gradient(840px circle at 25% 82%, rgba(5, 150, 105, 0.10), transparent 60%);
+}
+
+header.topo,
+main,
+footer.rodape {
+  position: relative;
+  z-index: 1;
 }
 
 .container {
@@ -54,8 +74,6 @@ body {
   border-bottom: 1px solid var(--cor-borda);
 }
 
-
-
 .nav-flex {
   display: flex;
   justify-content: space-between;
@@ -64,6 +82,8 @@ body {
 }
 
 .logo {
+  display: flex;
+  align-items: center;
   font-size: 1.4rem;
   font-weight: 800;
   color: var(--cor-escura);
@@ -74,12 +94,8 @@ body {
 .logo span {
   color: var(--cor-primaria);
 }
-  /* Controla a logo do cabeçalho (topo) */
-.logo {
-  display: flex;
-  align-items: center;
-}
 
+/* Controla a logo do cabeçalho (topo) */
 .logo img {
   height: clamp(58px, 7vw, 80px);
   max-width: none;
@@ -114,10 +130,6 @@ body {
   mix-blend-mode: lighten;
   filter: brightness(0.95) contrast(1.25);
 }
-
-
-
-
 
 .menu {
   display: flex;
@@ -187,11 +199,10 @@ body {
 }
 
 .btn-primary:hover {
-  background-position: right center; /* Faz o degradê deslizar suavemente */
+  background-position: right center;
   transform: translateY(-3px);
-  box-shadow: 0 14px 30px -4px rgba(16, 185, 129, 0.75); /* Brilho verde intenso */
+  box-shadow: 0 14px 30px -4px rgba(16, 185, 129, 0.75);
 }
-
 
 /* Efeito de reflexo passando no botão */
 .btn-glow::after {
@@ -266,6 +277,17 @@ body {
   z-index: 1;
 }
 
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 96px;
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(to top, var(--cor-fundo), transparent);
+}
 
 .badge {
   display: inline-block;
@@ -305,6 +327,8 @@ body {
    SEÇÕES, CARDS E GRID RESPONSIVO
    ========================================================= */
 .secao {
+  position: relative;
+  overflow: hidden;
   padding: 80px 20px;
 }
 
@@ -312,6 +336,41 @@ body {
   background: var(--cor-superficie);
   border-top: 1px solid var(--cor-borda);
   border-bottom: 1px solid var(--cor-borda);
+}
+
+.secao::before,
+.secao::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 56px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.secao::before {
+  top: 0;
+  background: linear-gradient(to bottom, var(--cor-fundo), transparent);
+}
+
+.secao::after {
+  bottom: 0;
+  background: linear-gradient(to top, var(--cor-fundo), transparent);
+}
+
+.secao-alt::before {
+  background: linear-gradient(to bottom, var(--cor-superficie), transparent);
+}
+
+.secao-alt::after {
+  background: linear-gradient(to top, var(--cor-superficie), transparent);
+}
+
+.secao > .container,
+.secao-alt > .container {
+  position: relative;
+  z-index: 1;
 }
 
 .secao-header {
@@ -332,7 +391,7 @@ body {
 
 .grid-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 24px;
 }
 
@@ -357,7 +416,7 @@ body {
   width: 42px;
   height: 42px;
   border-radius: 10px;
-  background: rgba(37, 99, 235, 0.1);
+  background: rgba(16, 185, 129, 0.12);
   color: var(--cor-primaria);
   font-weight: 800;
   margin-bottom: 18px;
@@ -437,6 +496,7 @@ body {
   color: var(--cor-texto-suave);
   margin-bottom: 24px;
 }
+
 .resumo-contrato {
   background: rgba(16, 185, 129, 0.06);
   border: 1px solid rgba(16, 185, 129, 0.25);
@@ -465,6 +525,7 @@ body {
   color: var(--cor-destaque);
   border-bottom-style: solid;
 }
+
 .btn-copiar {
   background: rgba(16, 185, 129, 0.15);
   color: var(--cor-primaria);
@@ -482,9 +543,6 @@ body {
   background: var(--cor-primaria);
   color: #052e16;
 }
-
-
-
 
 form {
   display: flex;
@@ -518,7 +576,6 @@ input:focus {
   box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
 }
 
-
 .retorno {
   margin-top: 14px;
   font-weight: 600;
@@ -549,9 +606,6 @@ input:focus {
 /* =========================================================
    AJUSTES PARA CELULAR (RESPONSIVIDADE MOBILE)
    ========================================================= */
-/* =========================================================
-   AJUSTES PARA CELULAR (RESPONSIVIDADE MOBILE)
-   ========================================================= */
 @media (max-width: 768px) {
   .menu-toggle {
     display: flex;
@@ -574,14 +628,14 @@ input:focus {
   }
 
   .grid-cards {
-    grid-template-columns: 1fr; /* Garante 1 card por linha perfeito no celular */
+    grid-template-columns: 1fr;
   }
 
   .hero {
     padding: 68px 0;
   }
 
-   .hero-acoes .btn {
+  .hero-acoes .btn {
     width: 100%;
   }
 
@@ -589,6 +643,7 @@ input:focus {
     padding: 32px 18px;
   }
 }
+
 /* =========================================================
    BOTÕES DOS EXEMPLOS DENTRO DOS CARDS
    ========================================================= */
@@ -603,6 +658,7 @@ input:focus {
   padding: 9px 16px;
   font-size: 0.9rem;
 }
+
 /* =========================================================
    FUNDO SUTIL E ATALHO DE CONTRATAÇÃO NA SEÇÃO EXEMPLOS
    ========================================================= */
@@ -633,25 +689,6 @@ input:focus {
   color: var(--cor-texto-suave);
   font-size: 0.98rem;
 }
-/* Grade 2x2 simétrica no desktop e 1 coluna no mobile */
-.exemplos-grid {
-  display: grid !important;
-  grid-template-columns: 1fr !important;
-  gap: 1.5rem !important;
-}
-
-@media (min-width: 768px) {
-  .exemplos-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  }
-}
-
-/* Garante que nenhum card ocupe 2 colunas ou fique solto */
-.exemplos-grid .card-exemplo,
-.exemplos-grid .card-exemplo-destaque {
-  grid-column: span 1 !important;
-}
-
 
 /* Barra de filtros dinâmica */
 .exemplos-filtros {
@@ -683,36 +720,17 @@ input:focus {
 }
 
 /* Animação suave de navegação e hover nos cards */
-.card-exemplo {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  transition:
-    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.3s ease,
-    box-shadow 0.3s ease;
-}
-
 .card-exemplo.escondido {
   display: none;
 }
 
 .card-exemplo:hover,
 .card-exemplo:focus-within {
-  transform: translateY(-5px);
   border-color: rgba(16, 185, 129, 0.55);
-  box-shadow: 0 16px 30px -14px rgba(0, 0, 0, 0.55);
-}
-
-.card-exemplo .card-icone {
-  transition: transform 0.3s ease;
-}
-
-.card-exemplo:hover .card-icone {
-  transform: scale(1.06) translateX(3px);
 }
 
 @media (prefers-reduced-motion: reduce) {
+  body::before,
   .filtro-btn,
   .card-exemplo,
   .card-exemplo .card-icone {

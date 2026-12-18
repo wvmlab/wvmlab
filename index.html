@@ -3,12 +3,112 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Descrição objetiva do negócio para aparecer no Google." />
+  <meta name="description" content="WVM Lab — Sites, landing pages e software sob medida, rápidos, responsivos e focados em conversão direta no WhatsApp." />
   <title>WVM Lab | Sites, Landing Pages &amp; Software</title>
 
   <link rel="stylesheet" href="style.css" />
 
   <style>
+    /* Barra de progresso de leitura no topo */
+    .leitura-progresso {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 200;
+      background: linear-gradient(90deg, var(--cor-primaria), var(--cor-destaque));
+      transition: width 0.12s linear;
+    }
+
+    /* Destaque sutil do link ativo na navegação */
+    .menu a:not(.btn).ativo-nav {
+      color: var(--cor-destaque);
+      position: relative;
+    }
+
+    .menu a:not(.btn).ativo-nav::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -6px;
+      height: 2px;
+      border-radius: 999px;
+      background: var(--cor-primaria);
+    }
+
+    /* Trilha didática em 3 passos */
+    .trilha-passos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .passo-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: var(--raio);
+      background: rgba(16, 185, 129, 0.06);
+      border: 1px solid rgba(16, 185, 129, 0.22);
+      font-size: 0.9rem;
+      color: var(--cor-texto);
+      text-align: left;
+    }
+
+    .passo-num {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.82rem;
+      background: var(--cor-primaria);
+      color: #052e16;
+    }
+
+    /* Selo do modelo selecionado no formulário */
+    .modelo-selecionado-box {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      border-radius: var(--raio);
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      font-size: 0.9rem;
+      text-align: left;
+    }
+
+    .modelo-selecionado-box.ativo {
+      display: flex;
+    }
+
+    .btn-limpar-modelo {
+      flex-shrink: 0;
+      background: transparent;
+      color: var(--cor-destaque);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      border-radius: 8px;
+      padding: 5px 11px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-limpar-modelo:hover {
+      background: var(--cor-primaria);
+      color: #052e16;
+    }
+
     /* Grade responsiva com assimetria elegante no desktop para os quadros de exemplo */
     .exemplos-grid {
       display: grid;
@@ -27,7 +127,7 @@
         grid-template-columns: repeat(3, minmax(0, 1fr));
       }
 
-      /* Destaque assimétrico no 4º quadro (Clínica & Estética) */
+      /* Destaque assimétrico no 5º quadro (Academia) para fechar a grade de 3 colunas */
       .exemplos-grid .card-exemplo-destaque {
         grid-column: span 2;
       }
@@ -70,29 +170,38 @@
       filter: brightness(1.08);
     }
 
+    :is(a, button, input):focus-visible {
+      outline: 2px solid var(--cor-destaque);
+      outline-offset: 2px;
+    }
+
     @media (prefers-reduced-motion: reduce) {
+      .leitura-progresso,
       .card-exemplo,
       .card-exemplo .card-icone,
-      .card-exemplo .card-acoes a {
+      .card-exemplo .card-acoes a,
+      .btn-limpar-modelo {
         transition: none;
       }
     }
   </style>
 </head>
 <body>
+  <div class="leitura-progresso" id="leitura-progresso" aria-hidden="true"></div>
+
   <header class="topo">
     <div class="container nav-flex">
       <a href="#" class="logo">
         <img src="img/logo-topo.png" alt="WVM Lab" />
       </a>
 
-      <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu">
+      <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
         <span></span>
         <span></span>
         <span></span>
       </button>
 
-      <nav class="menu" id="menu">
+      <nav class="menu" id="menu" aria-label="Navegação principal">
         <a href="#solucoes">Soluções</a>
         <a href="#exemplos">Exemplos</a>
         <a href="#diferenciais">Diferenciais</a>
@@ -112,7 +221,7 @@
         </p>
         <div class="hero-acoes revelar">
           <a href="#contato" class="btn btn-primary btn-glow">Solicitar Orçamento</a>
-          <a href="#solucoes" class="btn btn-ghost">Ver Como Funciona</a>
+          <a href="#exemplos" class="btn btn-ghost">Ver Exemplos Práticos</a>
         </div>
       </div>
     </section>
@@ -176,11 +285,26 @@
           <p>Veja na prática a diferença entre o modelo simples (mais direto) e o modelo completo (mais seções e animações).</p>
         </div>
 
-        <!--<div class="exemplos-filtros revelar" role="group" aria-label="Filtrar modelos por categoria">
-          <button type="button" class="filtro-btn ativo" data-filtro="todos">Todos (4)</button>
+        <div class="trilha-passos revelar" aria-label="Como escolher seu modelo">
+          <div class="passo-item">
+            <span class="passo-num">1</span>
+            <span>Abra o <strong>Modelo Simples</strong> ou <strong>Completo</strong> do seu nicho</span>
+          </div>
+          <div class="passo-item">
+            <span class="passo-num">2</span>
+            <span>Teste o layout, a galeria e o simulador de WhatsApp</span>
+          </div>
+          <div class="passo-item">
+            <span class="passo-num">3</span>
+            <span>Clique em <strong>Quero este modelo</strong> para enviar</span>
+          </div>
+        </div>
+
+        <div class="exemplos-filtros revelar" role="group" aria-label="Filtrar modelos por categoria">
+          <button type="button" class="filtro-btn ativo" data-filtro="todos">Todos (5)</button>
           <button type="button" class="filtro-btn" data-filtro="agendamento">Agendamento &amp; Serviços</button>
           <button type="button" class="filtro-btn" data-filtro="varejo-saude">Vitrine &amp; Saúde</button>
-        </div>-->
+        </div>
 
         <div class="exemplos-grid">
           <!-- NICHO 1: BARBEARIA -->
@@ -250,6 +374,23 @@
               </a>
             </div>
           </article>
+
+          <!-- NICHO 5: ACADEMIA -->
+          <article class="card card-exemplo card-exemplo-destaque revelar" data-categoria="agendamento">
+            <div>
+              <div class="card-icone">05</div>
+              <h3>Academia</h3>
+              <p>Foco em aula experimental, planos diretos, galeria ampliável, mapa na página e simulador de WhatsApp.</p>
+            </div>
+            <div class="card-acoes">
+              <a href="modelos/academia-express.html" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">
+                Modelo Simples
+              </a>
+              <a href="modelos/academia-completo.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                Modelo Completo
+              </a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -267,6 +408,11 @@
             <a href="mailto:contato.wvmlab@gmail.com">contato.wvmlab@gmail.com</a>
             <button type="button" id="btn-copiar-email" class="btn-copiar">Copiar</button>
           </div>
+        </div>
+
+        <div class="modelo-selecionado-box" id="modelo-selecionado-box" role="status" aria-live="polite">
+          <span id="modelo-selecionado-texto"></span>
+          <button type="button" class="btn-limpar-modelo" id="btn-limpar-modelo">Trocar</button>
         </div>
 
         <form id="form-lead">

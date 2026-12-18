@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IronForge Gym — LP Simples</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: "Space Grotesk", system-ui, sans-serif; }
+    .font-display { font-family: "Barlow Condensed", "Space Grotesk", sans-serif; letter-spacing: -0.01em; }
+    .iron-lb { opacity: 0; transition: opacity 0.25s ease; }
+    .iron-lb.is-open { opacity: 1; }
+  </style>
+</head>
+<body class="bg-zinc-950 text-zinc-100 antialiased pb-24 sm:pb-8">
+  <header class="sticky top-0 z-30 border-b border-zinc-900 bg-zinc-950/95 backdrop-blur">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+      <a href="#topo" class="flex items-center gap-2.5 min-w-0">
+        <span class="w-9 h-9 shrink-0 rounded-lg bg-lime-400 text-zinc-950 flex items-center justify-center">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M3 10h2v4H3v-4zm16 0h2v4h-2v-4zM6 8h2v8H6V8zm10 0h2v8h-2V8zm-7 3h6v2H9v-2z"/>
+          </svg>
+        </span>
+        <span class="font-display font-extrabold tracking-tight text-lg sm:text-xl truncate">
+          IronForge <span class="text-lime-400">Gym</span>
+        </span>
+      </a>
+      <div class="flex items-center gap-2">
+        <a href="#planos" class="hidden sm:inline-flex px-3.5 py-2 rounded-lg border border-zinc-800 text-xs font-semibold text-zinc-200 hover:border-lime-400 transition-colors">
+          Planos
+        </a>
+        <a href="#teste-wpp" class="px-4 py-2 rounded-lg bg-lime-400 text-zinc-950 text-xs sm:text-sm font-extrabold hover:bg-lime-300 transition-colors">
+          Testar WhatsApp
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="topo">
+    <section class="border-b border-zinc-900">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-14 grid md:grid-cols-2 gap-8 items-center">
+        <div class="space-y-4">
+          <p class="inline-flex items-center gap-2 text-xs uppercase tracking-wider text-lime-400 font-bold">
+            Sítio Cercado • Musculação &amp; Funcional
+          </p>
+          <h1 class="font-display text-4xl sm:text-6xl font-extrabold leading-[1.02]">
+            Treino sério, sem fila e perto de você.
+          </h1>
+          <p class="text-zinc-400 text-sm sm:text-base leading-relaxed">
+            Estrutura completa, acompanhamento no salão e planos diretos para manter constância sem complicação.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-3 pt-1">
+            <a data-wa-cta href="#teste-wpp" class="text-center px-5 py-3.5 rounded-xl bg-lime-400 text-zinc-950 font-extrabold text-sm hover:bg-lime-300 transition-colors">
+              Garantir aula experimental
+            </a>
+            <a href="#localizacao" class="text-center px-5 py-3.5 rounded-xl border border-zinc-800 text-zinc-200 font-semibold text-sm hover:border-lime-400 transition-colors">
+              Ver localização
+            </a>
+          </div>
+          <p class="text-xs text-zinc-500">Seg a Sáb • Resposta rápida no WhatsApp</p>
+        </div>
+
+        <button
+          type="button"
+          data-lb-src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1600&q=85"
+          data-lb-caption="Área principal de musculação — IronForge Gym"
+          class="group relative rounded-2xl overflow-hidden border border-zinc-800 aspect-[4/3] w-full text-left cursor-zoom-in"
+        >
+          <img
+            src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=80"
+            alt="Área de musculação da IronForge Gym"
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          />
+          <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-md bg-zinc-950/85 text-[11px] font-semibold text-zinc-100 border border-zinc-700">
+            Toque para ampliar
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <section class="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
+      <div class="mb-5">
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold">Conheça o espaço</h2>
+        <p class="text-xs sm:text-sm text-zinc-400">Clique em qualquer foto para ver em tela cheia.</p>
+      </div>
+      <div class="grid sm:grid-cols-3 gap-4">
+        <button type="button" data-lb-src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1600&q=85" data-lb-caption="Musculação completa" class="group rounded-xl overflow-hidden border border-zinc-800 bg-zinc-900 text-left cursor-zoom-in">
+          <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=900&q=80" alt="Musculação completa" class="w-full h-44 object-cover group-hover:scale-105 transition-transform duration-300" />
+          <p class="p-3 text-xs font-semibold text-zinc-200">Musculação completa</p>
+        </button>
+        <button type="button" data-lb-src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1600&q=85" data-lb-caption="Pesos livres e força" class="group rounded-xl overflow-hidden border border-zinc-800 bg-zinc-900 text-left cursor-zoom-in">
+          <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=80" alt="Pesos livres e força" class="w-full h-44 object-cover group-hover:scale-105 transition-transform duration-300" />
+          <p class="p-3 text-xs font-semibold text-zinc-200">Pesos livres e força</p>
+        </button>
+        <button type="button" data-lb-src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=1600&q=85" data-lb-caption="Acompanhamento diário" class="group rounded-xl overflow-hidden border border-zinc-800 bg-zinc-900 text-left cursor-zoom-in">
+          <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=900&q=80" alt="Acompanhamento diário" class="w-full h-44 object-cover group-hover:scale-105 transition-transform duration-300" />
+          <p class="p-3 text-xs font-semibold text-zinc-200">Acompanhamento diário</p>
+        </button>
+      </div>
+    </section>
+
+    <section id="planos" class="max-w-5xl mx-auto px-4 sm:px-6 pb-10">
+      <h2 class="font-display text-2xl sm:text-3xl font-extrabold mb-5">Planos</h2>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-6 flex flex-col justify-between gap-5">
+          <div>
+            <p class="text-xs uppercase text-zinc-400 font-bold">Mensal</p>
+            <p class="font-display text-4xl font-extrabold mt-1">R$ 109<span class="text-sm font-normal text-zinc-400">/mês</span></p>
+            <p class="text-sm text-zinc-400 mt-2">Acesso livre à musculação + avaliação inicial.</p>
+          </div>
+          <a data-wa-plan="Mensal (R$ 109)" href="#teste-wpp" class="text-center py-2.5 rounded-xl border border-zinc-700 hover:border-lime-400 text-sm font-bold transition-colors">
+            Escolher Mensal
+          </a>
+        </div>
+        <div class="rounded-2xl border border-lime-400/70 bg-zinc-900 p-6 flex flex-col justify-between gap-5">
+          <div>
+            <p class="text-xs uppercase text-lime-400 font-bold">Recorrente (Mais escolhido)</p>
+            <p class="font-display text-4xl font-extrabold mt-1">R$ 89<span class="text-sm font-normal text-zinc-400">/mês</span></p>
+            <p class="text-sm text-zinc-300 mt-2">Acesso livre + ajuste de ficha a cada 4 semanas.</p>
+          </div>
+          <a data-wa-plan="Recorrente (R$ 89)" href="#teste-wpp" class="text-center py-2.5 rounded-xl bg-lime-400 text-zinc-950 text-sm font-extrabold hover:bg-lime-300 transition-colors">
+            Escolher Recorrente
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="teste-wpp" class="max-w-5xl mx-auto px-4 sm:px-6 pb-10">
+      <div class="rounded-2xl border border-zinc-800 bg-zinc-900/80 p-5 sm:p-6 space-y-3">
+        <p class="text-xs uppercase tracking-wider text-lime-400 font-bold">Simulador ao vivo no WhatsApp</p>
+        <h2 class="font-display text-2xl font-extrabold">Teste como você recebe o lead do seu cliente</h2>
+        <p class="text-xs sm:text-sm text-zinc-400">
+          Digite o número da academia (com DDD) para disparar uma mensagem de teste simulando um aluno interessado.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+          <input id="iron-whats-teste" type="tel" placeholder="(41) 99999-0000" class="flex-1 rounded-xl bg-zinc-950 border border-zinc-800 px-4 py-3 text-sm outline-none focus:border-lime-400" />
+          <button type="button" data-wa-test="Olá! Vi a página da IronForge Gym e quero agendar uma aula experimental." class="px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-extrabold text-sm transition-colors">
+            Simular Mensagem
+          </button>
+        </div>
+        <p id="iron-erro-teste" class="hidden text-xs text-rose-400">Informe um número válido com DDD (mínimo 10 dígitos).</p>
+      </div>
+    </section>
+
+    <!-- Posição estratégica: pós-simulador / pré-footer -->
+    <section class="max-w-5xl mx-auto px-4 sm:px-6 pb-12">
+      <div class="rounded-2xl border border-lime-400/50 bg-zinc-900/90 p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-5 text-center sm:text-left">
+        <div class="space-y-1.5">
+          <p class="text-xs uppercase tracking-wider text-lime-400 font-bold">Modelo escolhido: Academia — LP Simples</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold">
+            Quer este modelo para a sua academia?
+          </h2>
+          <p class="text-xs sm:text-sm text-zinc-400 max-w-xl">
+            Ao clicar, você vai direto ao sistema de contratação da WVM Lab já identificando o modelo <strong class="text-zinc-200">Academia — LP Simples</strong>.
+          </p>
+        </div>
+        <a
+          href="../index.html?modelo=Academia%20%E2%80%94%20LP%20Simples&amp;msg=Ol%C3%A1!%20Quero%20contratar%20o%20modelo%20Academia%20%E2%80%94%20LP%20Simples%20da%20WVM%20Lab.#contato"
+          class="shrink-0 px-6 py-3.5 rounded-xl bg-lime-400 hover:bg-lime-300 text-zinc-950 font-extrabold text-sm transition-colors"
+        >
+          Quero este modelo
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="localizacao" class="bg-zinc-950 border-t border-zinc-900 py-10 px-4 sm:px-6 text-zinc-300">
+    <div
+      id="iron-meta"
+      class="max-w-5xl mx-auto space-y-6"
+      data-whatsapp=""
+      data-endereco="Rua Exemplo das Araucárias, 780 - Sítio Cercado, Curitiba - PR"
+      data-telefone="(41) 99999-0000"
+      data-email="contato@ironforge-exemplo.com.br"
+      data-instagram="https://instagram.com/"
+      data-facebook="https://facebook.com/"
+      data-tiktok="https://tiktok.com/"
+    >
+      <div class="grid md:grid-cols-2 gap-4 rounded-xl border border-zinc-800 bg-zinc-900/80 p-4 items-center">
+        <div class="space-y-2 text-sm">
+          <p class="text-xs uppercase tracking-wider text-lime-400 font-bold">Localização (exemplo)</p>
+          <p id="iron-addr" class="text-zinc-100 font-semibold"></p>
+          <p class="text-xs text-zinc-400">
+            Tel: <span id="iron-tel"></span> • E-mail: <span id="iron-mail"></span>
+          </p>
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <a id="iron-maps-link" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg bg-lime-400 text-zinc-950 text-xs font-extrabold hover:bg-lime-300 transition-colors">
+              Abrir no Google Maps
+            </a>
+            <button type="button" id="iron-copy-btn" class="px-3.5 py-2 rounded-lg border border-zinc-700 hover:border-lime-400 text-zinc-200 text-xs font-semibold transition-colors">
+              Copiar endereço
+            </button>
+            <span id="iron-copy-msg" class="text-xs text-lime-300"></span>
+          </div>
+        </div>
+        <div class="rounded-lg overflow-hidden border border-zinc-800 h-44 bg-zinc-950">
+          <iframe id="iron-maps-embed" title="Mapa da academia" class="w-full h-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+        <div class="flex items-center gap-3">
+          <a id="iron-ig" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="p-2 rounded-lg border border-zinc-800 hover:border-lime-400 hover:text-lime-400 transition-colors">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+          </a>
+          <a id="iron-fb" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="p-2 rounded-lg border border-zinc-800 hover:border-lime-400 hover:text-lime-400 transition-colors">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.6c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.5v3.2h2.8V22h3.2z"/></svg>
+          </a>
+          <a id="iron-tt" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="p-2 rounded-lg border border-zinc-800 hover:border-lime-400 hover:text-lime-400 transition-colors">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19.6 6.4a4.8 4.8 0 0 1-3-3.4V2h-3.2v13.6a2.9 2.9 0 1 1-2-2.8V9.5a6.1 6.1 0 1 0 5.2 6V8.5a8 8 0 0 0 4.7 1.5V6.8c-.6 0-1.2-.1-1.7-.4z"/></svg>
+          </a>
+        </div>
+        <p>© 2026 IronForge Gym • Modelo demonstrativo</p>
+      </div>
+    </div>
+  </footer>
+
+  <a
+    data-wa-cta
+    href="#teste-wpp"
+    aria-label="Falar no WhatsApp"
+    class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-extrabold text-xs sm:text-sm px-4 py-3 shadow-xl shadow-emerald-950/60 transition-transform hover:scale-105"
+  >
+    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M20.5 3.5A11 11 0 0 0 3.2 16.8L2 22l5.3-1.4A11 11 0 1 0 20.5 3.5zm-8.5 17a9 9 0 0 1-4.6-1.3l-.3-.2-3.1.8.8-3-.2-.3A9 9 0 1 1 12 20.5zm4.9-6.7c-.3-.1-1.6-.8-1.9-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-1 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.5-1.8-1.6-2.1-.2-.3 0-.4.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1 2.9 1.2 3.1c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.6-.7 1.9-1.3.2-.6.2-1.2.2-1.3-.1-.1-.3-.2-.6-.3z"/>
+    </svg>
+    <span>WhatsApp</span>
+  </a>
+
+  <div id="iron-lb" class="iron-lb fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4" role="dialog" aria-modal="true">
+    <div class="relative max-w-4xl w-full">
+      <button type="button" id="iron-lb-close" class="absolute -top-11 right-0 px-3 py-1.5 rounded-lg bg-zinc-900 text-zinc-100 text-xs font-bold border border-zinc-700 hover:border-lime-400">
+        Fechar (ESC)
+      </button>
+      <img id="iron-lb-img" src="" alt="" class="w-full max-h-[82vh] object-contain rounded-xl border border-zinc-800 bg-zinc-950" />
+      <p id="iron-lb-caption" class="text-center text-xs text-zinc-300 mt-3"></p>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const meta = document.getElementById("iron-meta");
+      const wa = (meta?.dataset.whatsapp || "").replace(/\D/g, "");
+      const addr = (meta?.dataset.endereco || "").trim();
+      const q = encodeURIComponent(addr);
+
+      if (wa.length >= 10) {
+        document.querySelectorAll("[data-wa-cta]").forEach((el) => {
+          el.setAttribute("target", "_blank");
+          el.setAttribute("rel", "noopener noreferrer");
+          el.href = `https://wa.me/${wa}?text=${encodeURIComponent("Olá! Quero agendar uma aula experimental na IronForge Gym.")}`;
+        });
+        document.querySelectorAll("[data-wa-plan]").forEach((el) => {
+          const plano = el.dataset.waPlan || "plano";
+          el.setAttribute("target", "_blank");
+          el.setAttribute("rel", "noopener noreferrer");
+          el.href = `https://wa.me/${wa}?text=${encodeURIComponent(`Olá! Tenho interesse no plano ${plano} da IronForge Gym.`)}`;
+        });
+      }
+
+      document.querySelectorAll("[data-wa-test]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const input = document.getElementById("iron-whats-teste");
+          const erro = document.getElementById("iron-erro-teste");
+          const limpo = (input?.value || "").replace(/\D/g, "");
+          if (limpo.length < 10) {
+            erro?.classList.remove("hidden");
+            input?.focus();
+            return;
+          }
+          erro?.classList.add("hidden");
+          const ddi = limpo.startsWith("55") ? limpo : `55${limpo}`;
+          const texto = btn.dataset.waTest || "Teste de recebimento de lead.";
+          window.open(`https://wa.me/${ddi}?text=${encodeURIComponent(texto)}`, "_blank", "noopener,noreferrer");
+        });
+      });
+
+      if (meta) {
+        const setText = (id, v) => { const n = document.getElementById(id); if (n) n.textContent = v; };
+        setText("iron-addr", addr);
+        setText("iron-tel", meta.dataset.telefone || "");
+        setText("iron-mail", meta.dataset.email || "");
+
+        const mapLink = document.getElementById("iron-maps-link");
+        if (mapLink) mapLink.href = `https://www.google.com/maps/search/?api=1&query=${q}`;
+        const embed = document.getElementById("iron-maps-embed");
+        if (embed && addr) embed.src = `https://maps.google.com/maps?q=${q}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
+
+        const bindSocial = (id, url) => {
+          const a = document.getElementById(id);
+          if (!a) return;
+          const clean = (url || "").trim();
+          if (!clean || clean.endsWith(".com/")) a.classList.add("opacity-40", "pointer-events-none");
+          else a.href = clean;
+        };
+        bindSocial("iron-ig", meta.dataset.instagram);
+        bindSocial("iron-fb", meta.dataset.facebook);
+        bindSocial("iron-tt", meta.dataset.tiktok);
+
+        const copyBtn = document.getElementById("iron-copy-btn");
+        const copyMsg = document.getElementById("iron-copy-msg");
+        copyBtn?.addEventListener("click", async () => {
+          try { await navigator.clipboard.writeText(addr); if (copyMsg) copyMsg.textContent = "Copiado"; }
+          catch { if (copyMsg) copyMsg.textContent = "Erro ao copiar"; }
+          setTimeout(() => { if (copyMsg) copyMsg.textContent = ""; }, 2000);
+        });
+      }
+
+      const lb = document.getElementById("iron-lb");
+      const lbImg = document.getElementById("iron-lb-img");
+      const lbCap = document.getElementById("iron-lb-caption");
+      const lbClose = document.getElementById("iron-lb-close");
+      const closeLb = () => {
+        if (!lb) return;
+        lb.classList.remove("is-open");
+        setTimeout(() => { lb.classList.add("hidden"); lb.classList.remove("flex"); if (lbImg) lbImg.src = ""; }, 250);
+      };
+      document.querySelectorAll("[data-lb-src]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (!lb || !lbImg) return;
+          lbImg.src = btn.dataset.lbSrc || "";
+          lbImg.alt = btn.dataset.lbCaption || "";
+          if (lbCap) lbCap.textContent = btn.dataset.lbCaption || "";
+          lb.classList.remove("hidden");
+          lb.classList.add("flex");
+          requestAnimationFrame(() => lb.classList.add("is-open"));
+        });
+      });
+      lbClose?.addEventListener("click", closeLb);
+      lb?.addEventListener("click", (e) => { if (e.target === lb) closeLb(); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLb(); });
+    })();
+  </script>
+</body>
+</html>
