@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brasa &amp; Sabor Delivery | Modelo Completo R$ 450 — WVM Lab</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Syne (títulos marcantes) e Inter (leitura) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Syne', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              bg: '#0d0d12',
+              card: '#15151f',
+              fire: '#ff5a1f',
+              amber: '#ffb703',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-dark: #0d0d12;
+      --fire: #ff5a1f;
+      --amber: #03ff89;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: #f4f4f5;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Background dinâmico com blobs de luz flutuantes */
+    .bg-mesh {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .blob {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(110px);
+      opacity: 0.24;
+      animation: floatBlob 18s ease-in-out infinite alternate;
+    }
+
+    .blob-1 {
+      width: 42vw;
+      height: 42vw;
+      max-width: 560px;
+      max-height: 560px;
+      background: radial-gradient(circle, #ff5a1f 0%, transparent 70%);
+      top: -120px;
+      left: -100px;
+      animation-duration: 16s;
+    }
+
+    .blob-2 {
+      width: 38vw;
+      height: 38vw;
+      max-width: 520px;
+      max-height: 520px;
+      background: radial-gradient(circle, #ffb703 0%, transparent 70%);
+      top: 35%;
+      right: -120px;
+      animation-duration: 21s;
+      animation-delay: -5s;
+    }
+
+    .blob-3 {
+      width: 34vw;
+      height: 34vw;
+      max-width: 460px;
+      max-height: 460px;
+      background: radial-gradient(circle, #e63946 0%, transparent 70%);
+      bottom: -100px;
+      left: 25%;
+      animation-duration: 24s;
+      animation-delay: -9s;
+    }
+
+    @keyframes floatBlob {
+      0% { transform: translate(0px, 0px) scale(1); }
+      50% { transform: translate(40px, -35px) scale(1.08); }
+      100% { transform: translate(-25px, 30px) scale(0.95); }
+    }
+
+    /* Textura sutil de grade */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse at center, black 40%, transparent 85%);
+    }
+
+    /* Shimmer animado nos títulos */
+    .text-shimmer {
+      background: linear-gradient(90deg, #ffb703 0%, #ff5a1f 35%, #fff3d6 50%, #ff5a1f 65%, #ffb703 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 5s linear infinite;
+    }
+
+    @keyframes shimmer {
+      to { background-position: 220% center; }
+    }
+
+    /* Botão pulsante do CTA principal */
+    .btn-pulse {
+      animation: pulseGlow 2.4s infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 90, 31, 0.55), 0 10px 30px -10px rgba(255, 90, 31, 0.65); }
+      50% { box-shadow: 0 0 0 12px rgba(255, 90, 31, 0), 0 14px 36px -8px rgba(255, 183, 3, 0.5); }
+    }
+
+    /* Reveal ao rolar */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Glass card refinado */
+    .glass-card {
+      background: rgba(21, 21, 31, 0.78);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .menu-card {
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 90, 31, 0.5);
+      box-shadow: 0 14px 32px -12px rgba(255, 90, 31, 0.28);
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-[#ff5a1f] selection:text-white">
+
+  <!-- Background dinâmico -->
+  <div class="bg-mesh">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+  <div class="bg-grid"></div>
+
+  <!-- Header Fixo -->
+  <header class="fixed top-0 inset-x-0 z-50 border-b border-white/10 bg-[#0d0d12]/80 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <!-- Logo -->
+      <a href="#topo" class="flex items-center gap-2.5 group">
+        <span class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#ff5a1f] to-[#ffb703] flex items-center justify-center text-xl shadow-lg shadow-[#ff5a1f]/30 group-hover:scale-105 transition">
+          🔥
+        </span>
+        <div class="leading-tight">
+          <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-white">Brasa &amp; Sabor</span>
+          <span class="block text-[10px] uppercase tracking-[0.2em] text-[#ffb703] font-semibold">Delivery Demo</span>
+        </div>
+      </a>
+
+      <!-- Navegação Desktop -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-300">
+        <a href="#cardapio" class="hover:text-[#ffb703] transition">Cardápio</a>
+        <a href="#simulador" class="hover:text-[#ffb703] transition">Simulador</a>
+        <a href="#beneficios" class="hover:text-[#ffb703] transition">Benefícios</a>
+      </nav>
+
+      <!-- CTA Header -->
+      <a href="#simulador" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#ff5a1f] to-[#ff7b00] px-4 py-2.5 text-sm font-bold text-white hover:brightness-110 transition shadow-lg shadow-[#ff5a1f]/25">
+        <span>Testar Pedido</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="topo" class="pt-24 sm:pt-32">
+
+    <!-- Hero Section -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 sm:pb-28">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7 reveal visible">
+          <div class="inline-flex items-center gap-2 rounded-full border border-[#ffb703]/40 bg-[#ffb703]/10 px-4 py-1.5 text-xs sm:text-sm font-semibold text-[#ffb703] mb-6">
+            <span class="w-2 h-2 rounded-full bg-[#ff5a1f] animate-ping"></span>
+            <span>Modelo Completo • R$ 450</span>
+          </div>
+
+          <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl leading-[1.08] tracking-tight text-white">
+            Mais pedidos direto no seu
+            <span class="text-shimmer block sm:inline">WhatsApp</span>,
+            sem taxa de marketplace.
+          </h1>
+
+          <p class="mt-6 text-base sm:text-lg text-zinc-300 max-w-2xl leading-relaxed">
+            Transforme visitantes em pedidos prontos em poucos cliques. Cardápio interativo, carrinho dinâmico e envio formatado direto para o seu WhatsApp — sem pagar comissão por venda.
+          </p>
+
+          <div class="mt-8 flex flex-col sm:flex-row gap-4">
+            <a href="#simulador" class="btn-pulse inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#ff5a1f] to-[#ffb703] px-7 py-4 text-base font-bold text-[#0d0d12] hover:brightness-110 transition">
+              <span>Testar no Meu WhatsApp</span>
+              <span>📲</span>
+            </a>
+            <a href="#cardapio" class="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/15 bg-white/5 px-7 py-4 text-base font-semibold text-white hover:bg-white/10 transition">
+              <span>Explorar Cardápio</span>
+              <span>🍔</span>
+            </a>
+          </div>
+
+          <div class="mt-10 grid grid-cols-3 gap-4 max-w-lg pt-8 border-t border-white/10">
+            <div>
+              <p class="font-display font-extrabold text-2xl sm:text-3xl text-white">0%</p>
+              <p class="text-xs sm:text-sm text-zinc-400">Comissão por pedido</p>
+            </div>
+            <div>
+              <p class="font-display font-extrabold text-2xl sm:text-3xl text-[#ffb703]">100%</p>
+              <p class="text-xs sm:text-sm text-zinc-400">Mobile &amp; Rápido</p>
+            </div>
+            <div>
+              <p class="font-display font-extrabold text-2xl sm:text-3xl text-[#ff5a1f]">R$ 450</p>
+              <p class="text-xs sm:text-sm text-zinc-400">Pagamento único</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card Visual Hero -->
+        <div class="lg:col-span-5 reveal visible">
+          <div class="relative rounded-3xl glass-card p-6 sm:p-8 shadow-2xl border border-white/10">
+            <div class="flex items-center justify-between mb-6">
+              <div class="flex items-center gap-3">
+                <span class="w-12 h-12 rounded-2xl bg-[#ff5a1f]/20 border border-[#ff5a1f]/40 flex items-center justify-center text-2xl">🍔</span>
+                <div>
+                  <p class="font-display font-bold text-white text-lg">Combo Brasa Duplo</p>
+                  <p class="text-xs text-zinc-400">Mais pedido da noite</p>
+                </div>
+              </div>
+              <span class="rounded-full bg-emerald-500/15 border border-emerald-500/30 px-3 py-1 text-xs font-semibold text-emerald-300">
+                Aberto agora
+              </span>
+            </div>
+
+            <div class="space-y-3 text-sm">
+              <div class="flex items-center justify-between rounded-xl bg-white/5 px-4 py-3 border border-white/5">
+                <span class="text-zinc-200">2x Smash Artesanal 160g</span>
+                <span class="font-semibold text-[#ffb703]">Incluso</span>
+              </div>
+              <div class="flex items-center justify-between rounded-xl bg-white/5 px-4 py-3 border border-white/5">
+                <span class="text-zinc-200">Batata Rústica + Cheddar</span>
+                <span class="font-semibold text-[#ffb703]">Incluso</span>
+              </div>
+              <div class="flex items-center justify-between rounded-xl bg-white/5 px-4 py-3 border border-white/5">
+                <span class="text-zinc-200">Refrigerante Lata 350ml</span>
+                <span class="font-semibold text-[#ffb703]">Incluso</span>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-white/10 flex items-center justify-between">
+              <div>
+                <p class="text-xs text-zinc-400">Valor promocional</p>
+                <p class="font-display font-extrabold text-3xl text-white">R$ 49,90</p>
+              </div>
+              <button type="button" onclick="quickAddHeroCombo()" class="rounded-xl bg-[#ff5a1f] hover:bg-[#ff6d38] px-5 py-3 text-sm font-bold text-white transition cursor-pointer">
+                + Adicionar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção de Cardápio Interativo -->
+    <section id="cardapio" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-white/10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#ff5a1f]">Cardápio Interativo</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2">Monte um pedido de exemplo</h2>
+          <p class="text-zinc-400 mt-2 max-w-xl">Clique em <strong class="text-white">+ Adicionar</strong> em qualquer item. Ele entra automaticamente no carrinho e no simulador de WhatsApp abaixo.</p>
+        </div>
+
+        <!-- Filtros de Categoria -->
+        <div class="flex flex-wrap gap-2" id="categoryTabs">
+          <button data-cat="todos" class="cat-btn rounded-xl px-4 py-2 text-sm font-semibold bg-[#ff5a1f] text-white transition cursor-pointer">Todos</button>
+          <button data-cat="burgers" class="cat-btn rounded-xl px-4 py-2 text-sm font-semibold bg-white/5 text-zinc-300 hover:bg-white/10 transition cursor-pointer">Burgers</button>
+          <button data-cat="combos" class="cat-btn rounded-xl px-4 py-2 text-sm font-semibold bg-white/5 text-zinc-300 hover:bg-white/10 transition cursor-pointer">Combos</button>
+          <button data-cat="bebidas" class="cat-btn rounded-xl px-4 py-2 text-sm font-semibold bg-white/5 text-zinc-300 hover:bg-white/10 transition cursor-pointer">Bebidas</button>
+        </div>
+      </div>
+
+      <!-- Grade de Produtos -->
+      <div id="menuGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+        <!-- Renderizado via JS -->
+      </div>
+
+      <!-- Resumo Rápido do Carrinho -->
+      <div class="mt-10 glass-card rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border border-[#ffb703]/25 reveal">
+        <div>
+          <p class="text-sm text-zinc-400">Carrinho da simulação</p>
+          <p class="font-display font-bold text-xl text-white">
+            <span id="cartCount">0</span> item(ns) • <span id="cartTotal" class="text-[#ffb703]">R$ 0,00</span>
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <button type="button" onclick="clearCart()" class="rounded-xl border border-white/15 px-4 py-2.5 text-sm font-semibold text-zinc-300 hover:bg-white/10 transition cursor-pointer">
+            Limpar
+          </button>
+          <a href="#simulador" class="rounded-xl bg-gradient-to-r from-[#ff5a1f] to-[#ffb703] px-5 py-2.5 text-sm font-bold text-[#0d0d12] hover:brightness-110 transition">
+            Ir para o Simulador ↓
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção Simulador Interativo de Pedido no Próprio WhatsApp -->
+    <section id="simulador" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-white/10">
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <span class="inline-flex items-center gap-2 rounded-full bg-[#ff5a1f]/15 border border-[#ff5a1f]/35 px-4 py-1 text-xs font-bold uppercase tracking-[0.15em] text-[#ffb703]">
+          Teste ao vivo agora
+        </span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-4">
+          Simule um pedido no <span class="text-shimmer">seu próprio WhatsApp</span>
+        </h2>
+        <p class="text-zinc-300 mt-3">
+          Digite seu número abaixo para ver exatamente como o pedido formatado chega no celular do seu delivery ou do seu cliente.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-start reveal">
+        <!-- Formulário do Simulador -->
+        <div class="lg:col-span-7 glass-card rounded-3xl p-6 sm:p-8 border border-white/10">
+          <form id="simForm" class="space-y-5" onsubmit="handleSimulateSubmit(event)">
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label for="phoneInput" class="block text-sm font-semibold text-zinc-200 mb-2">Seu número de WhatsApp (com DDD) *</label>
+                <input
+                  id="phoneInput"
+                  type="tel"
+                  inputmode="numeric"
+                  placeholder="(41) 99999-9999"
+                  maxlength="15"
+                  required
+                  class="w-full rounded-xl bg-[#0d0d12] border border-white/15 px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:border-[#ff5a1f] transition"
+                />
+              </div>
+              <div>
+                <label for="nameInput" class="block text-sm font-semibold text-zinc-200 mb-2">Seu nome / Nome da loja</label>
+                <input
+                  id="nameInput"
+                  type="text"
+                  placeholder="Ex: Burger do Will"
+                  class="w-full rounded-xl bg-[#0d0d12] border border-white/15 px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:border-[#ff5a1f] transition"
+                />
+              </div>
+            </div>
+
+            <!-- Produto customizado opcional -->
+            <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-4">
+              <p class="text-xs font-semibold uppercase tracking-wider text-[#ffb703] mb-3">Ou adicione um produto de teste personalizado</p>
+              <div class="grid sm:grid-cols-3 gap-3">
+                <input
+                  id="customItemName"
+                  type="text"
+                  placeholder="Ex: Pizza Calabresa G"
+                  class="sm:col-span-2 rounded-xl bg-[#0d0d12] border border-white/15 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-[#ffb703] transition"
+                />
+                <input
+                  id="customItemPrice"
+                  type="number"
+                  step="0.01"
+                  min="0"
+                  placeholder="Valor (ex: 55.00)"
+                  class="rounded-xl bg-[#0d0d12] border border-white/15 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-[#ffb703] transition"
+                />
+              </div>
+              <button type="button" onclick="addCustomItem()" class="mt-3 text-xs font-bold text-[#ffb703] hover:text-white transition cursor-pointer">
+                + Incluir produto personalizado no pedido
+              </button>
+            </div>
+
+            <!-- Pagamento -->
+            <div>
+              <label for="paymentSelect" class="block text-sm font-semibold text-zinc-200 mb-2">Forma de pagamento</label>
+              <select
+                id="paymentSelect"
+                class="w-full rounded-xl bg-[#0d0d12] border border-white/15 px-4 py-3 text-white focus:outline-none focus:border-[#ff5a1f] transition"
+              >
+                <option value="Pix">Pix</option>
+                <option value="Cartão na Entrega">Cartão na Entrega</option>
+                <option value="Dinheiro">Dinheiro</option>
+              </select>
+            </div>
+
+            <!-- Mensagem de erro inline (sem alert) -->
+            <p id="formFeedback" class="hidden text-sm font-medium text-amber-300 bg-amber-500/10 border border-amber-500/30 rounded-xl px-4 py-2.5"></p>
+
+            <button
+              type="submit"
+              class="btn-pulse w-full rounded-2xl bg-gradient-to-r from-[#25D366] to-[#1da851] hover:brightness-110 px-6 py-4 text-base font-extrabold text-[#07210f] transition flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <span>Simular Pedido no Meu WhatsApp</span>
+              <span>↗</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Prévia ao vivo no balão de WhatsApp -->
+        <div class="lg:col-span-5">
+          <div class="rounded-3xl border border-white/10 overflow-hidden shadow-2xl bg-[#0b141a]">
+            <!-- Barra superior estilo WhatsApp -->
+            <div class="bg-[#202c33] px-5 py-3.5 flex items-center gap-3 border-b border-white/5">
+              <div class="w-9 h-9 rounded-full bg-gradient-to-br from-[#ff5a1f] to-[#ffb703] flex items-center justify-center text-sm font-bold text-[#0d0d12]">
+                BS
+              </div>
+              <div class="leading-tight">
+                <p id="previewStoreName" class="text-sm font-semibold text-white">Brasa &amp; Sabor Delivery</p>
+                <p class="text-[11px] text-emerald-400">prévia da mensagem em tempo real</p>
+              </div>
+            </div>
+
+            <!-- Área de chat -->
+            <div class="p-5 min-h-[290px] flex flex-col justify-between bg-[radial-gradient(circle_at_top_left,_rgba(255,90,31,0.08),_transparent_45%)]">
+              <div class="self-end w-full max-w-[95%] rounded-2xl rounded-tr-sm bg-[#005c4b] px-4 py-3.5 text-sm text-zinc-100 shadow-lg">
+                <pre id="whatsappPreview" class="whitespace-pre-wrap font-sans leading-relaxed"></pre>
+                <div class="mt-2 text-right text-[10px] text-emerald-200/80">agora ✓✓</div>
+              </div>
+
+              <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-zinc-400">
+                <span>Link gerado automaticamente</span>
+                <a id="directWaLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden font-bold text-[#25D366] hover:underline">
+                  Abrir link wa.me ↗
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção de Diferenciais -->
+    <section id="beneficios" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-white/10">
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#ffb703]">Por que escolher este modelo</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2">Tudo que seu delivery precisa para vender mais</h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 reveal">
+        <div class="glass-card rounded-2xl p-6 hover:border-[#ff5a1f]/40 transition">
+          <div class="w-12 h-12 rounded-xl bg-[#ff5a1f]/15 flex items-center justify-center text-2xl mb-4">💸</div>
+          <h3 class="font-display font-bold text-lg text-white">Sem comissão por pedido</h3>
+          <p class="text-sm text-zinc-400 mt-2">Pare de perder até 27% por venda em aplicativos de terceiros. O lucro fica 100% com você.</p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 hover:border-[#ffb703]/40 transition">
+          <div class="w-12 h-12 rounded-xl bg-[#ffb703]/15 flex items-center justify-center text-2xl mb-4">📝</div>
+          <h3 class="font-display font-bold text-lg text-white">Cardápio editável</h3>
+          <p class="text-sm text-zinc-400 mt-2">Fácil de atualizar preços, sabores, combos e promoções em um único lugar organizado.</p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 hover:border-emerald-500/40 transition">
+          <div class="w-12 h-12 rounded-xl bg-emerald-500/15 flex items-center justify-center text-2xl mb-4">💬</div>
+          <h3 class="font-display font-bold text-lg text-white">Direto no WhatsApp</h3>
+          <p class="text-sm text-zinc-400 mt-2">O cliente monta o pedido e envia tudo mastigado com itens, total e forma de pagamento.</p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 hover:border-sky-500/40 transition">
+          <div class="w-12 h-12 rounded-xl bg-sky-500/15 flex items-center justify-center text-2xl mb-4">📱</div>
+          <h3 class="font-display font-bold text-lg text-white">Design responsivo</h3>
+          <p class="text-sm text-zinc-400 mt-2">Carregamento rápido e visual incrível tanto no celular quanto no computador.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção de Direcionamento próxima ao Footer (WVM Lab) -->
+    <!-- AJUSTE AQUI O CAMINHO RELATIVO PARA O index.html DA PÁGINA PRINCIPAL SE NECESSÁRIO -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 reveal">
+      <div class="rounded-3xl border border-[#ffb703]/30 bg-gradient-to-r from-[#ff5a1f]/15 via-[#15151f] to-[#ffb703]/15 p-8 sm:p-12 text-center shadow-2xl">
+        <span class="inline-block rounded-full bg-white/10 px-4 py-1 text-xs font-bold uppercase tracking-[0.2em] text-[#ffb703] mb-4">
+          WVM Lab • Catálogo de Modelos
+        </span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white max-w-2xl mx-auto">
+          Gostou deste modelo? Volte para a página principal da WVM Lab para ver outros exemplos e planos.
+        </h2>
+        <div class="mt-8">
+          <a href="../index.html" class="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-[#ff5a1f] to-[#ffb703] px-8 py-4 text-base font-extrabold text-[#0d0d12] hover:brightness-110 transition shadow-lg shadow-[#ff5a1f]/30">
+            <span>← Voltar para a WVM Lab</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 bg-[#09090d]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-zinc-400">
+      <p>© 2026 <span class="text-white font-semibold">Brasa &amp; Sabor Delivery</span> — Modelo Completo (R$ 350) desenvolvido por <span class="text-[#ffb703] font-semibold">WVM Lab</span>.</p>
+      <!-- AJUSTE AQUI O CAMINHO RELATIVO PARA O index.html DA PÁGINA PRINCIPAL -->
+      <a href="../index.html" class="text-zinc-300 hover:text-[#ffb703] font-medium transition">
+        Página Principal da WVM Lab →
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    // Catálogo de itens de demonstração
+    const MENU_ITEMS = [
+      { id: 'b1', cat: 'burgers', emoji: '🍔', name: 'Brasa Duplo Smash', desc: '2x blend 90g na brasa, cheddar cremoso, cebola caramelizada e pão brioche.', price: 32.90 },
+      { id: 'b2', cat: 'burgers', emoji: '🥓', name: 'Bacon Fire', desc: 'Hambúrguer 160g, bacon crocante, molho chipotle da casa e queijo prato.', price: 36.90 },
+      { id: 'c1', cat: 'combos', emoji: '🔥', name: 'Combo Brasa Duplo', desc: 'Brasa Duplo Smash + batata rústica com cheddar + refrigerante lata 450ml.', price: 49.90 },
+      { id: 'c2', cat: 'combos', emoji: '🍟', name: 'Combo Casal', desc: '2 burgers artesanais + porção grande de fritas + 2 refrigerantes lata.', price: 89.90 },
+      { id: 'd1', cat: 'bebidas', emoji: '🥤', name: 'Refrigerante Lata 450ml', desc: 'Coca-Cola, Guaraná Antarctica ou Sprite bem gelado.', price: 7.00 },
+      { id: 'd2', cat: 'bebidas', emoji: '🍊', name: 'Suco Natural 500ml', desc: 'Laranja ou maracujá feito na hora, sem conservantes.', price: 11.90 },
+    ];
+
+    let currentCategory = 'todos';
+    let cart = [
+      // Já inicia com 1 item para a prévia ficar preenchida e atraente
+      { id: 'c1', name: 'Combo Brasa Duplo', price: 49.90, qty: 1 }
+    ];
+
+    const formatBRL = (val) => val.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+    // Renderiza os cards do cardápio
+    function renderMenu() {
+      const grid = document.getElementById('menuGrid');
+      const filtered = currentCategory === 'todos'
+        ? MENU_ITEMS
+        : MENU_ITEMS.filter(item => item.cat === currentCategory);
+
+      grid.innerHTML = filtered.map(item => `
+        <article class="menu-card glass-card rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#ff5a1f]/20 to-[#ffb703]/15 border border-white/10 flex items-center justify-center text-3xl mb-4">
+              ${item.emoji}
+            </div>
+            <h3 class="font-display font-bold text-xl text-white">${item.name}</h3>
+            <p class="text-sm text-zinc-400 mt-2 leading-relaxed">${item.desc}</p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between">
+            <span class="font-display font-extrabold text-xl text-[#ffb703]">${formatBRL(item.price)}</span>
+            <button
+              type="button"
+              onclick="addToCart('${item.id}')"
+              class="rounded-xl bg-[#ff5a1f] hover:bg-[#ff733f] px-4 py-2 text-sm font-bold text-white transition cursor-pointer"
+            >
+              + Adicionar
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function addToCart(id) {
+      const item = MENU_ITEMS.find(m => m.id === id);
+      if (!item) return;
+      const existing = cart.find(c => c.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id: item.id, name: item.name, price: item.price, qty: 1 });
+      }
+      updateUI();
+    }
+
+    function quickAddHeroCombo() {
+      addToCart('c1');
+      document.getElementById('simulador').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function addCustomItem() {
+      const nameEl = document.getElementById('customItemName');
+      const priceEl = document.getElementById('customItemPrice');
+      const name = nameEl.value.trim();
+      const price = parseFloat(priceEl.value);
+
+      if (!name || isNaN(price) || price <= 0) {
+        showFeedback('Informe o nome e um valor válido para o produto personalizado.');
+        return;
+      }
+
+      cart.push({ id: 'custom-' + Date.now(), name, price, qty: 1 });
+      nameEl.value = '';
+      priceEl.value = '';
+      hideFeedback();
+      updateUI();
+    }
+
+    function clearCart() {
+      cart = [];
+      updateUI();
+    }
+
+    function getCartTotal() {
+      return cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+    }
+
+    function getCartCount() {
+      return cart.reduce((sum, item) => sum + item.qty, 0);
+    }
+
+    function buildMessage() {
+      const storeOrName = document.getElementById('nameInput').value.trim() || 'Brasa & Sabor Delivery';
+      const payment = document.getElementById('paymentSelect').value;
+      const total = getCartTotal();
+
+      const itemsLines = cart.length > 0
+        ? cart.map(item => `• ${item.qty}x ${item.name} — ${formatBRL(item.price * item.qty)}`).join('\n')
+        : '• 1x Pedido de Teste — R$ 0,00';
+
+      return [
+        `🔥 *NOVO PEDIDO — ${storeOrName}*`,
+        ``,
+        `*Itens:*`,
+        itemsLines,
+        ``,
+        `*Total:* ${formatBRL(total)}`,
+        `*Pagamento:* ${payment}`,
+        ``,
+        `_Simulação gerada pelo Modelo Completo Delivery (WVM Lab)._`
+      ].join('\n');
+    }
+
+    function updateUI() {
+      document.getElementById('cartCount').textContent = getCartCount();
+      document.getElementById('cartTotal').textContent = formatBRL(getCartTotal());
+
+      const storeName = document.getElementById('nameInput').value.trim() || 'Brasa & Sabor Delivery';
+      document.getElementById('previewStoreName').textContent = storeName;
+      document.getElementById('whatsappPreview').textContent = buildMessage();
+    }
+
+    // Máscara simples de telefone brasileiro
+    const phoneInput = document.getElementById('phoneInput');
+    phoneInput.addEventListener('input', (e) => {
+      let v = e.target.value.replace(/\D/g, '').slice(0, 11);
+      if (v.length > 6) {
+        v = `(${v.slice(0, 2)}) ${v.slice(2, 7)}-${v.slice(7)}`;
+      } else if (v.length > 2) {
+        v = `(${v.slice(0, 2)}) ${v.slice(2)}`;
+      } else if (v.length > 0) {
+        v = `(${v}`;
+      }
+      e.target.value = v;
+    });
+
+    document.getElementById('nameInput').addEventListener('input', updateUI);
+    document.getElementById('paymentSelect').addEventListener('change', updateUI);
+
+    // Filtros de categoria
+    document.querySelectorAll('.cat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentCategory = btn.dataset.cat;
+        document.querySelectorAll('.cat-btn').forEach(b => {
+          b.className = 'cat-btn rounded-xl px-4 py-2 text-sm font-semibold bg-white/5 text-zinc-300 hover:bg-white/10 transition cursor-pointer';
+        });
+        btn.className = 'cat-btn rounded-xl px-4 py-2 text-sm font-semibold bg-[#ff5a1f] text-white transition cursor-pointer';
+        renderMenu();
+      });
+    });
+
+    function showFeedback(msg) {
+      const el = document.getElementById('formFeedback');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    }
+
+    function hideFeedback() {
+      document.getElementById('formFeedback').classList.add('hidden');
+    }
+
+    // Envio do simulador para wa.me/55{numero}?text={mensagem}
+    function handleSimulateSubmit(event) {
+      event.preventDefault();
+      hideFeedback();
+
+      const digits = phoneInput.value.replace(/\D/g, '');
+      if (digits.length < 10 || digits.length > 11) {
+        showFeedback('Digite um número de WhatsApp válido com DDD (10 ou 11 dígitos).');
+        return;
+      }
+
+      const message = buildMessage();
+      const url = `https://wa.me/55${digits}?text=${encodeURIComponent(message)}`;
+
+      const linkEl = document.getElementById('directWaLink');
+      linkEl.href = url;
+      linkEl.classList.remove('hidden');
+
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    // Animação de reveal ao rolar a página
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Inicialização
+    renderMenu();
+    updateUI();
+  </script>
+</body>
+</html>

@@ -109,7 +109,7 @@
       color: #052e16;
     }
 
-    /* Grade responsiva com assimetria elegante no desktop para os quadros de exemplo */
+    /* Grade responsiva simétrica (3 colunas x 2 linhas no desktop) */
     .exemplos-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -125,11 +125,6 @@
     @media (min-width: 1024px) {
       .exemplos-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-
-      /* Destaque assimétrico no 5º quadro (Academia) para fechar a grade de 3 colunas */
-      .exemplos-grid .card-exemplo-destaque {
-        grid-column: span 2;
       }
     }
 
@@ -301,7 +296,7 @@
         </div>
 
         <div class="exemplos-filtros revelar" role="group" aria-label="Filtrar modelos por categoria">
-          <button type="button" class="filtro-btn ativo" data-filtro="todos">Todos (5)</button>
+          <button type="button" class="filtro-btn ativo" data-filtro="todos">Todos (6)</button>
           <button type="button" class="filtro-btn" data-filtro="agendamento">Agendamento &amp; Serviços</button>
           <button type="button" class="filtro-btn" data-filtro="varejo-saude">Vitrine &amp; Saúde</button>
         </div>
@@ -376,7 +371,7 @@
           </article>
 
           <!-- NICHO 5: ACADEMIA -->
-          <article class="card card-exemplo card-exemplo-destaque revelar" data-categoria="agendamento">
+          <article class="card card-exemplo revelar" data-categoria="agendamento">
             <div>
               <div class="card-icone">05</div>
               <h3>Academia</h3>
@@ -387,6 +382,20 @@
                 Modelo Simples
               </a>
               <a href="modelos/academia-completo.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                Modelo Completo
+              </a>
+            </div>
+          </article>
+
+          <!-- NICHO 6: DELIVERY PRO -->
+          <article class="card card-exemplo revelar" data-categoria="varejo-saude">
+            <div>
+              <div class="card-icone">06</div>
+              <h3>Delivery Pro</h3>
+              <p>Cardápio interativo com filtros, carrinho dinâmico e simulador de pedido direto para o WhatsApp.</p>
+            </div>
+            <div class="card-acoes">
+              <a href="modelos/delivery-pro.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
                 Modelo Completo
               </a>
             </div>
