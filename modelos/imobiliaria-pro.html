@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aura Prime Imóveis | Modelo Pro R$ 450 — WVM Lab</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --gold: #d4af37; --ink: #090b0f; --parallax-y: 0px; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--ink); color: #f8fafc; overflow-x: hidden; }
+    .font-display { font-family: 'Cormorant Garamond', serif; }
+
+    .hero-bg-wrap { transform: translate3d(0, var(--parallax-y), 0); will-change: transform; }
+    .hero-zoom { animation: kenBurns 18s ease-in-out infinite alternate; will-change: transform; }
+    @keyframes kenBurns {
+      from { transform: scale(1.02) translate3d(0, 0, 0); }
+      to   { transform: scale(1.13) translate3d(-2.5%, -1.5%, 0); }
+    }
+    .hero-light-sweep {
+      background: radial-gradient(circle at 20% 25%, rgba(212, 175, 55, 0.22), transparent 45%),
+                  linear-gradient(115deg, transparent 30%, rgba(255, 243, 196, 0.08) 50%, transparent 70%);
+      background-size: 200% 200%;
+      animation: bgSweep 12s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+    @keyframes bgSweep {
+      0%   { background-position: 0% 20%; opacity: 0.65; }
+      100% { background-position: 100% 80%; opacity: 1; }
+    }
+
+    .photo-card img.slide-img {
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+    }
+    .photo-card:hover img.slide-img { transform: scale(1.05); }
+
+    .gold-shimmer {
+      background: linear-gradient(90deg, #f3e5ab 0%, #d4af37 45%, #fff3c4 55%, #b8860b 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 6s linear infinite;
+    }
+    @keyframes shimmer { to { background-position: 220% center; } }
+
+    /* Lightbox tela cheia no mobile + fade da mesma imagem no fundo */
+    #mobileLightbox { opacity: 0; transition: opacity 0.3s ease; }
+    #mobileLightbox.is-open { opacity: 1; }
+    #lightboxBackdropImg { opacity: 0; transform: scale(1.08); transition: opacity 0.45s ease, transform 0.75s ease; }
+    #mobileLightbox.is-open #lightboxBackdropImg { opacity: 0.45; transform: scale(1.02); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-bg-wrap, .hero-zoom, .hero-light-sweep, .gold-shimmer, #mobileLightbox, #lightboxBackdropImg {
+        animation: none; transition: none; transform: none;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased" data-wvm-model="Imobiliária Pro (R$ 450)">
+  <!-- Barra WVM Lab -->
+  <div class="fixed top-0 inset-x-0 z-[60] bg-amber-500/95 text-slate-950 text-[11px] sm:text-xs font-semibold">
+    <div class="max-w-7xl mx-auto px-4 h-8 flex items-center justify-between gap-2">
+      <span class="truncate">Demo WVM Lab • Modelo Pro (R$ 450) — Conta e domínio 100% no nome do cliente</span>
+      <div class="flex items-center gap-3 shrink-0">
+        <a href="../index.html" class="underline hover:opacity-80">Portfólio</a>
+        <button type="button" data-wvm-hire="Imobiliária Pro (R$ 450)"
+                class="bg-slate-950 text-amber-300 px-2.5 py-0.5 rounded-full hover:bg-slate-800 transition cursor-pointer">
+          Contratar WVM Lab
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="fixed top-8 inset-x-0 z-50 bg-[#090b0f]/85 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#topo" class="font-display text-2xl font-bold tracking-wide text-white">
+        AURA <span class="text-[#d4af37]">PRIME</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-7 text-sm text-slate-300">
+        <a href="#imoveis" class="hover:text-[#d4af37] transition">Imóveis</a>
+        <a href="#simulador" class="hover:text-[#d4af37] transition">Simulador</a>
+        <a href="#contato" class="hover:text-[#d4af37] transition">Localização</a>
+      </nav>
+      <a href="#simulador" class="px-4 py-2 rounded-full bg-[#d4af37] text-slate-950 text-xs sm:text-sm font-bold hover:bg-[#e5c454] transition">
+        Simular Lead
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="topo" class="relative min-h-[85vh] flex items-end overflow-hidden pt-28">
+    <div class="hero-bg-wrap absolute inset-0">
+      <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80"
+           alt="Residência de alto padrão"
+           class="hero-zoom w-full h-full object-cover opacity-55" />
+    </div>
+    <div class="hero-light-sweep absolute inset-0"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-[#090b0f] via-[#090b0f]/55 to-transparent"></div>
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pb-16 md:pb-24 w-full">
+      <div class="max-w-2xl space-y-5">
+        <span class="inline-block text-xs uppercase tracking-[0.28em] text-[#d4af37] font-semibold">
+          Curadoria Imobiliária • Modelo Pro R$ 450
+        </span>
+        <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-bold leading-[1.02]">
+          Imóveis que elevam o seu <span class="gold-shimmer">padrão de morar</span>.
+        </h1>
+        <p class="text-slate-300 text-base sm:text-lg max-w-xl">
+          Carrossel de 4 fotos por imóvel, visualização imersiva em tela cheia no celular e captação direta no WhatsApp.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <button type="button" data-filter="all" class="filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-[#d4af37] text-slate-950 cursor-pointer">Todos</button>
+          <button type="button" data-filter="cobertura" class="filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-white/10 hover:bg-white/20 text-white transition cursor-pointer">Coberturas</button>
+          <button type="button" data-filter="casa" class="filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-white/10 hover:bg-white/20 text-white transition cursor-pointer">Casas</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfólio com Carrossel de 4 Fotos -->
+  <section id="imoveis" class="max-w-7xl mx-auto px-4 sm:px-6 py-16">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+      <div>
+        <p class="text-xs uppercase tracking-[0.25em] text-[#d4af37]">Portfólio Selecionado</p>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold mt-1">Destaques da Semana</h2>
+      </div>
+      <p class="text-xs sm:text-sm text-slate-400">Clique na foto para abrir em tela cheia com fade ao fundo.</p>
+    </div>
+
+    <div id="propertiesGrid" class="grid md:grid-cols-3 gap-7"></div>
+  </section>
+
+  <!-- Simulador Interativo -->
+  <section id="simulador" class="max-w-7xl mx-auto px-4 sm:px-6 py-16 border-t border-white/10">
+    <div class="grid lg:grid-cols-12 gap-8 items-start">
+      <div class="lg:col-span-7 rounded-3xl border border-white/10 bg-white/[0.04] p-6 sm:p-8 space-y-4">
+        <p class="text-xs uppercase tracking-[0.22em] text-[#d4af37] font-semibold">Simulador ao vivo • WVM Lab</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold">Simule um lead no seu próprio WhatsApp</h2>
+        <form id="imoSimForm" class="space-y-4">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="imoPhone" class="block text-sm text-slate-300 mb-1">Seu WhatsApp (com DDD) *</label>
+              <input id="imoPhone" type="tel" inputmode="numeric" maxlength="15" placeholder="(41) 99999-9999" required
+                     class="w-full rounded-xl bg-[#090b0f] border border-white/15 px-4 py-3 text-sm text-white focus:outline-none focus:border-[#d4af37]" />
+            </div>
+            <div>
+              <label for="imoBrand" class="block text-sm text-slate-300 mb-1">Nome da imobiliária</label>
+              <input id="imoBrand" type="text" placeholder="Aura Prime Imóveis"
+                     class="w-full rounded-xl bg-[#090b0f] border border-white/15 px-4 py-3 text-sm text-white focus:outline-none focus:border-[#d4af37]" />
+            </div>
+          </div>
+          <div>
+            <label for="imoProperty" class="block text-sm text-slate-300 mb-1">Imóvel de exemplo</label>
+            <select id="imoProperty" class="w-full rounded-xl bg-[#090b0f] border border-white/15 px-4 py-3 text-sm text-white focus:outline-none focus:border-[#d4af37]">
+              <option value="Residencial Vista Verde (R$ 1.890.000)">Residencial Vista Verde (R$ 1.890.000)</option>
+              <option value="Reserva do Bosque (R$ 2.450.000)">Reserva do Bosque (R$ 2.450.000)</option>
+              <option value="Edifício Horizon (R$ 1.520.000)">Edifício Horizon (R$ 1.520.000)</option>
+            </select>
+          </div>
+          <p id="imoFeedback" class="hidden text-sm text-amber-300 bg-amber-500/10 border border-amber-500/30 rounded-xl px-4 py-2.5"></p>
+          <div class="flex flex-col sm:flex-row gap-3 pt-1">
+            <button type="submit" class="flex-1 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold py-3.5 px-6 text-sm transition cursor-pointer">
+              Simular no Meu WhatsApp ↗
+            </button>
+            <button type="button" data-wvm-hire="Imobiliária Pro (R$ 450)"
+                    class="rounded-2xl bg-[#d4af37] hover:bg-[#e5c454] text-slate-950 font-extrabold py-3.5 px-6 text-sm transition cursor-pointer">
+              Contratar na WVM Lab
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="lg:col-span-5 rounded-3xl border border-white/10 overflow-hidden bg-[#0b141a]">
+        <div class="bg-[#202c33] px-5 py-3.5 flex items-center justify-between text-xs">
+          <span id="imoPreviewTitle" class="font-semibold text-white">Aura Prime Imóveis</span>
+          <span class="text-emerald-400">prévia em tempo real</span>
+        </div>
+        <div class="p-5 min-h-[240px] flex flex-col justify-between">
+          <div class="rounded-2xl rounded-tr-sm bg-[#005c4b] p-4 text-sm text-zinc-100">
+            <pre id="imoPreview" class="whitespace-pre-wrap font-sans leading-relaxed"></pre>
+          </div>
+          <a id="imoDirectLink" href="#" target="_blank" rel="noopener noreferrer"
+             class="hidden mt-4 text-xs font-bold text-emerald-400 hover:underline self-end">
+            Abrir link wa.me ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Localização + Redes Sociais + Direcionamento WVM Lab -->
+  <section id="contato" class="max-w-7xl mx-auto px-4 sm:px-6 pb-16 space-y-8">
+    <div class="grid lg:grid-cols-12 gap-6 items-stretch">
+      <!-- Localização (Google Maps) -->
+      <div class="lg:col-span-7 rounded-3xl border border-white/10 bg-white/[0.04] p-6 sm:p-8 flex flex-col justify-between gap-5">
+        <div class="space-y-2">
+          <p class="text-xs uppercase tracking-[0.22em] text-[#d4af37] font-semibold">Localização</p>
+          <h3 class="font-display text-2xl sm:text-3xl font-bold text-white">Espaço Aura Prime — Batel</h3>
+          <!-- ENDEREÇO FICTÍCIO: troque com Ctrl+H -->
+          <p class="text-sm text-slate-300">Av. das Araucárias, 1240 — Conj. 802 • Curitiba - PR, 80420-000</p>
+          <p class="text-xs text-slate-400">Atendimento privativo de segunda a sábado, das 9h às 19h.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <!-- LINK GOOGLE MAPS: substitua pela URL oficial do cliente -->
+          <a href="https://www.google.com/maps/search/?api=1&query=Av.+das+Araucarias,+1240,+Curitiba,+PR"
+             target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#d4af37] hover:bg-[#e5c454] text-slate-950 text-sm font-bold transition">
+            <span>📍 Abrir no Google Maps</span>
+            <span>↗</span>
+          </a>
+          <span class="text-xs text-slate-400">Rota direta no celular</span>
+        </div>
+      </div>
+
+      <!-- Redes Sociais Prontas para Endereçar -->
+      <div class="lg:col-span-5 rounded-3xl border border-white/10 bg-white/[0.04] p-6 sm:p-8 flex flex-col justify-between gap-5">
+        <div class="space-y-2">
+          <p class="text-xs uppercase tracking-[0.22em] text-[#d4af37] font-semibold">Canais Digitais</p>
+          <h3 class="font-display text-2xl sm:text-3xl font-bold text-white">Redes Sociais</h3>
+          <p class="text-xs sm:text-sm text-slate-400">Links prontos para endereçar com o perfil do cliente.</p>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <!-- SOCIAL_INSTAGRAM_URL -->
+          <a href="#LINK_INSTAGRAM" target="_blank" rel="noopener noreferrer"
+             class="wvm-social-link flex items-center gap-2.5 rounded-2xl border border-white/10 bg-white/[0.03] hover:border-[#d4af37]/60 hover:bg-white/[0.07] px-4 py-3 text-sm font-medium text-slate-200 transition">
+            <svg class="w-4 h-4 text-[#d4af37] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/>
+            </svg>
+            <span>Instagram</span>
+          </a>
+          <!-- SOCIAL_YOUTUBE_URL -->
+          <a href="#LINK_YOUTUBE" target="_blank" rel="noopener noreferrer"
+             class="wvm-social-link flex items-center gap-2.5 rounded-2xl border border-white/10 bg-white/[0.03] hover:border-[#d4af37]/60 hover:bg-white/[0.07] px-4 py-3 text-sm font-medium text-slate-200 transition">
+            <svg class="w-4 h-4 text-[#d4af37] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M23 12s0-3.8-.5-5.6a3 3 0 0 0-2.1-2.1C18.6 3.8 12 3.8 12 3.8s-6.6 0-8.4.5A3 3 0 0 0 1.5 6.4C1 8.2 1 12 1 12s0 3.8.5 5.6a3 3 0 0 0 2.1 2.1c1.8.5 8.4.5 8.4.5s6.6 0 8.4-.5a3 3 0 0 0 2.1-2.1C23 15.8 23 12 23 12ZM10 15.5v-7l6 3.5-6 3.5Z"/>
+            </svg>
+            <span>YouTube</span>
+          </a>
+          <!-- SOCIAL_TIKTOK_URL -->
+          <a href="#LINK_TIKTOK" target="_blank" rel="noopener noreferrer"
+             class="wvm-social-link flex items-center gap-2.5 rounded-2xl border border-white/10 bg-white/[0.03] hover:border-[#d4af37]/60 hover:bg-white/[0.07] px-4 py-3 text-sm font-medium text-slate-200 transition">
+            <svg class="w-4 h-4 text-[#d4af37] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M19.6 6.4a4.8 4.8 0 0 1-3-3.4h-3.2v12.8a2.8 2.8 0 1 1-2-2.7V9.9a6 6 0 1 0 5.2 5.9V9.3a8 8 0 0 0 4.6 1.5V7.6c-.6 0-1.1-.5-1.6-1.2Z"/>
+            </svg>
+            <span>TikTok</span>
+          </a>
+          <!-- SOCIAL_LINKEDIN_URL -->
+          <a href="#LINK_LINKEDIN" target="_blank" rel="noopener noreferrer"
+             class="wvm-social-link flex items-center gap-2.5 rounded-2xl border border-white/10 bg-white/[0.03] hover:border-[#d4af37]/60 hover:bg-white/[0.07] px-4 py-3 text-sm font-medium text-slate-200 transition">
+            <svg class="w-4 h-4 text-[#d4af37] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M6.9 8.5H3.6V20h3.3V8.5ZM5.2 3.8a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8ZM20.4 13c0-3.1-1.7-4.8-4.3-4.8-1.9 0-2.9 1-3.4 1.8V8.5H10.5c0 .9 0 11.5 0 11.5h3.2v-6.4c0-.3 0-.7.1-.9.3-.7.9-1.4 2-1.4 1.4 0 2 1.1 2 2.7V20h3.3V13Z"/>
+            </svg>
+            <span>LinkedIn</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Direcionamento WVM Lab -->
+    <div class="rounded-3xl border border-[#d4af37]/35 bg-gradient-to-r from-white/[0.06] via-[#d4af37]/10 to-white/[0.04] p-6 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div class="space-y-1.5">
+        <p class="text-xs uppercase tracking-[0.22em] text-[#d4af37] font-semibold">WVM Lab • Contratação Direta</p>
+        <h3 class="font-display text-2xl sm:text-4xl font-bold text-white">Quer este modelo com a marca da sua imobiliária?</h3>
+        <p class="text-sm text-slate-300 max-w-2xl">
+          Entrega em até 3 dias úteis, até 2 rodadas de ajustes, 50% entrada + 50% na entrega e hospedagem na Vercel no seu e-mail.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3 shrink-0">
+        <button type="button" data-wvm-hire="Imobiliária Pro (R$ 450)"
+                class="px-6 py-3.5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-extrabold transition cursor-pointer">
+          Contratar este modelo
+        </button>
+        <a href="../index.html"
+           class="px-6 py-3.5 rounded-full border border-white/20 text-white text-sm font-semibold hover:border-[#d4af37] transition">
+          Ver outros modelos
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 py-8 px-4 text-sm text-slate-400">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p>© 2026 Aura Prime Imóveis — Modelo Pro (R$ 450) por <span class="text-[#d4af37] font-semibold">WVM Lab</span>.</p>
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="https://www.google.com/maps/search/?api=1&query=Av.+das+Araucarias,+1240,+Curitiba,+PR" target="_blank" rel="noopener noreferrer" class="hover:text-[#d4af37] transition">Google Maps</a>
+        <button type="button" data-wvm-hire="Imobiliária Pro (R$ 450)" class="text-emerald-400 hover:underline cursor-pointer">Contratar modelo</button>
+        <a href="../index.html" class="hover:text-[#d4af37] transition">← Página Principal</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Responsivo (Tela cheia no celular + fade da imagem no fundo) -->
+  <div id="mobileLightbox" class="fixed inset-0 z-[110] hidden items-center justify-center sm:p-6 bg-[#05070a]/90" role="dialog" aria-modal="true" aria-label="Visualização ampliada do imóvel">
+    <img id="lightboxBackdropImg" src="" alt="" aria-hidden="true"
+         class="pointer-events-none fixed inset-0 w-full h-full object-cover blur-2xl saturate-150 brightness-75" />
+    <div class="pointer-events-none fixed inset-0 bg-gradient-to-b from-black/60 via-black/35 to-black/80"></div>
+
+    <div class="relative z-10 w-full h-full sm:w-auto sm:h-auto flex items-center justify-center sm:gap-4">
+      <button type="button" id="lbPrev" aria-label="Foto anterior"
+              class="hidden sm:flex w-12 h-12 rounded-full bg-black/65 hover:bg-black/90 border border-white/20 text-white text-2xl items-center justify-center cursor-pointer">‹</button>
+
+      <div class="relative w-full h-full sm:w-[440px] sm:h-[82vh] sm:rounded-3xl overflow-hidden border border-white/15 bg-black shadow-2xl flex flex-col">
+        <img id="lbMainImg" src="" alt="" class="w-full h-full object-cover transition-opacity duration-300" />
+        <div class="absolute inset-x-0 top-0 p-4 bg-gradient-to-b from-black/80 to-transparent flex items-center justify-between">
+          <span id="lbCounter" class="text-xs font-bold tracking-wider text-amber-300 bg-black/50 px-3 py-1 rounded-full">1 / 4</span>
+          <div class="flex items-center gap-2">
+            <button type="button" id="lbMobilePrev" aria-label="Foto anterior" class="sm:hidden w-9 h-9 rounded-full bg-black/65 text-white text-lg flex items-center justify-center cursor-pointer">‹</button>
+            <button type="button" id="lbMobileNext" aria-label="Próxima foto" class="sm:hidden w-9 h-9 rounded-full bg-black/65 text-white text-lg flex items-center justify-center cursor-pointer">›</button>
+            <button type="button" id="lbClose" aria-label="Fechar visualização" class="w-9 h-9 rounded-full bg-black/65 hover:bg-black/90 text-white text-sm flex items-center justify-center cursor-pointer">✕</button>
+          </div>
+        </div>
+        <div class="absolute inset-x-0 bottom-0 p-5 pt-14 bg-gradient-to-t from-black/95 via-black/70 to-transparent space-y-3">
+          <div>
+            <p id="lbTitle" class="font-display text-2xl font-bold text-white leading-tight"></p>
+            <p id="lbCaption" class="text-xs sm:text-sm text-slate-300"></p>
+          </div>
+          <div class="flex items-center justify-between gap-3">
+            <span id="lbPrice" class="text-base font-bold text-[#d4af37]"></span>
+            <button type="button" id="lbSimulateBtn" class="px-4 py-2 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold cursor-pointer">
+              Usar no simulador
+            </button>
+          </div>
+          <div id="lbDots" class="flex justify-center gap-1.5 pt-1"></div>
+        </div>
+      </div>
+
+      <button type="button" id="lbNext" aria-label="Próxima foto"
+              class="hidden sm:flex w-12 h-12 rounded-full bg-black/65 hover:bg-black/90 border border-white/20 text-white text-2xl items-center justify-center cursor-pointer">›</button>
+    </div>
+  </div>
+
+  <!-- Modal Padrão de Contratação WVM Lab -->
+  <div id="wvmHireModal" class="fixed inset-0 z-[120] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="wvmModalTitle">
+    <div class="relative w-full max-w-lg rounded-3xl border border-emerald-500/25 bg-[#07110d] text-slate-100 p-6 sm:p-8 shadow-2xl">
+      <button type="button" id="wvmCloseModal" aria-label="Fechar" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-slate-200 flex items-center justify-center cursor-pointer">✕</button>
+      <div class="text-center space-y-1.5 mb-5">
+        <h2 id="wvmModalTitle" class="text-2xl sm:text-3xl font-bold text-white">Vamos tirar seu projeto do papel?</h2>
+        <p class="text-xs sm:text-sm text-slate-300">Preencha seu nome ou empresa abaixo para iniciar o atendimento direto no WhatsApp.</p>
+        <p id="wvmSelectedModelBadge" class="inline-block text-xs font-semibold text-emerald-300 bg-emerald-500/15 border border-emerald-500/30 rounded-full px-3 py-1">Modelo selecionado: Imobiliária Pro (R$ 450)</p>
+      </div>
+      <div class="rounded-2xl border border-emerald-500/25 bg-emerald-950/35 p-4 text-xs sm:text-sm space-y-1.5 mb-5">
+        <p>⚡ <strong class="text-white">Prazo:</strong> Até 3 dias úteis</p>
+        <p>✨ <strong class="text-white">Ajustes:</strong> Até 2 rodadas incluídas</p>
+        <p>💳 <strong class="text-white">Pagamento:</strong> 50% entrada + 50% na entrega</p>
+        <div class="flex flex-wrap items-center gap-2 pt-0.5">
+          <span>📩 <strong class="text-white">Envio de fotos, textos e preços:</strong></span>
+          <a href="mailto:contato.wvmlab@gmail.com" class="text-emerald-400 underline">contato.wvmlab@gmail.com</a>
+          <button type="button" id="wvmCopyEmailBtn" class="px-2 py-0.5 rounded bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-200 text-xs font-semibold cursor-pointer">Copiar</button>
+        </div>
+      </div>
+      <form id="wvmHireForm" class="space-y-3">
+        <input type="text" id="wvmClientName" required placeholder="Seu nome" class="w-full rounded-xl bg-[#040907] border border-white/15 px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400" />
+        <input type="text" id="wvmCompanyName" required placeholder="Nome da empresa ou produto" class="w-full rounded-xl bg-[#040907] border border-white/15 px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400" />
+        <input type="tel" id="wvmClientPhone" required placeholder="Seu WhatsApp (com DDD)" class="w-full rounded-xl bg-[#040907] border border-white/15 px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400" />
+        <p id="wvmHireFeedback" class="hidden text-xs text-amber-300 bg-amber-500/10 border border-amber-500/30 rounded-xl px-3 py-2"></p>
+        <button type="submit" class="w-full mt-2 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-400 hover:brightness-110 text-slate-950 font-extrabold py-3.5 text-sm shadow-lg shadow-emerald-500/25 transition cursor-pointer">Iniciar Contratação no WhatsApp</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const WVM_COMMERCIAL_WA = '5541985211280';
+    const WVM_EMAIL = 'contato.wvmlab@gmail.com';
+
+    const PROPERTIES = [
+      {
+        id: 'vista-verde', category: 'cobertura', tag: 'Cobertura Duplex', area: '240 m²',
+        title: 'Residencial Vista Verde', price: 'R$ 1.890.000', simValue: 'Residencial Vista Verde (R$ 1.890.000)',
+        photos: [
+          { src: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80', caption: 'Living integrado com pé-direito duplo' },
+          { src: 'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1200&q=80', caption: 'Terraço gourmet com vista panorâmica' },
+          { src: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80', caption: 'Suíte master com iluminação cênica' },
+          { src: 'https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1200&q=80', caption: 'Cozinha ilha em quartzo' }
+        ]
+      },
+      {
+        id: 'reserva-bosque', category: 'casa', tag: 'Casa em Condomínio', area: '380 m²',
+        title: 'Reserva do Bosque', price: 'R$ 2.450.000', simValue: 'Reserva do Bosque (R$ 2.450.000)',
+        photos: [
+          { src: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80', caption: 'Fachada contemporânea em condomínio fechado' },
+          { src: 'https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1200&q=80', caption: 'Área externa e piscina aquecida' },
+          { src: 'https://images.unsplash.com/photo-1600573472591-ee6b68d14c68?auto=format&fit=crop&w=1200&q=80', caption: 'Sala de jantar para 10 lugares' },
+          { src: 'https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1200&q=80', caption: 'Dormitório amplo com varanda' }
+        ]
+      },
+      {
+        id: 'edificio-horizon', category: 'cobertura', tag: 'Penthouse', area: '195 m²',
+        title: 'Edifício Horizon', price: 'R$ 1.520.000', simValue: 'Edifício Horizon (R$ 1.520.000)',
+        photos: [
+          { src: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80', caption: 'Vista iluminada ao entardecer' },
+          { src: 'https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1200&q=80', caption: 'Varanda envidraçada de alto padrão' },
+          { src: 'https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=1200&q=80', caption: 'Banheiro em mármore e metais pretos' },
+          { src: 'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1200&q=80', caption: 'Estar privativo com automação' }
+        ]
+      }
+    ];
+
+    const state = Object.fromEntries(PROPERTIES.map((p) => [p.id, 0]));
+    let activeFilter = 'all';
+    const gridEl = document.getElementById('propertiesGrid');
+
+    const phoneEl = document.getElementById('imoPhone');
+    const brandEl = document.getElementById('imoBrand');
+    const propEl = document.getElementById('imoProperty');
+    const previewEl = document.getElementById('imoPreview');
+    const titleEl = document.getElementById('imoPreviewTitle');
+    const feedbackEl = document.getElementById('imoFeedback');
+    const directLinkEl = document.getElementById('imoDirectLink');
+
+    const buildMsg = () => [
+      `🏡 *NOVO LEAD — ${brandEl.value.trim() || 'Aura Prime Imóveis'}*`,
+      ``,
+      `*Imóvel:* ${propEl.value}`,
+      `*Interesse:* Agendar visita / condições`,
+      ``,
+      `_Simulação gerada pelo Modelo Pro Imobiliária (WVM Lab)._`
+    ].join('\n');
+
+    function syncPreview() {
+      titleEl.textContent = brandEl.value.trim() || 'Aura Prime Imóveis';
+      previewEl.textContent = buildMsg();
+    }
+
+    function applyFilter(filter) {
+      activeFilter = filter;
+      document.querySelectorAll('.filter-btn').forEach((b) => {
+        const active = b.dataset.filter === filter;
+        b.className = active
+          ? 'filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-[#d4af37] text-slate-950 cursor-pointer'
+          : 'filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-white/10 hover:bg-white/20 text-white transition cursor-pointer';
+      });
+      document.querySelectorAll('.property-card').forEach((card) => {
+        card.classList.toggle('hidden', filter !== 'all' && card.dataset.category !== filter);
+      });
+    }
+
+    function renderProperties() {
+      gridEl.innerHTML = PROPERTIES.map((prop) => {
+        const photoIdx = state[prop.id];
+        const photo = prop.photos[photoIdx];
+        const dots = prop.photos.map((_, i) =>
+          `<button type="button" data-dot="${prop.id}:${i}" aria-label="Foto ${i + 1}" class="h-1.5 rounded-full transition-all cursor-pointer ${i === photoIdx ? 'w-5 bg-[#d4af37]' : 'w-1.5 bg-white/40 hover:bg-white/70'}"></button>`
+        ).join('');
+
+        return `
+          <article data-id="${prop.id}" data-category="${prop.category}" class="property-card photo-card rounded-2xl overflow-hidden bg-white/[0.04] border border-white/10">
+            <div class="relative overflow-hidden h-64 group">
+              <img src="${photo.src}" alt="${prop.title} — ${photo.caption}" data-open-lb="${prop.id}"
+                   class="slide-img w-full h-full object-cover cursor-zoom-in" />
+              <span class="pointer-events-none absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/65 backdrop-blur text-[11px] font-semibold text-amber-300 border border-white/10">
+                ${photoIdx + 1} / ${prop.photos.length} • Ampliar
+              </span>
+              <button type="button" data-slide="${prop.id}:-1" aria-label="Foto anterior"
+                      class="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 hover:bg-black/85 text-white flex items-center justify-center opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition cursor-pointer">‹</button>
+              <button type="button" data-slide="${prop.id}:1" aria-label="Próxima foto"
+                      class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 hover:bg-black/85 text-white flex items-center justify-center opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition cursor-pointer">›</button>
+              <div class="absolute bottom-3 inset-x-0 flex justify-center gap-1.5">${dots}</div>
+            </div>
+            <div class="p-6 space-y-2">
+              <div class="flex justify-between text-xs text-[#d4af37] uppercase tracking-wider"><span>${prop.tag}</span><span>${prop.area}</span></div>
+              <h3 class="font-display text-2xl font-bold">${prop.title}</h3>
+              <p class="text-xs text-slate-400">${photo.caption}</p>
+              <p class="text-lg font-bold text-white pt-1">${prop.price}</p>
+            </div>
+          </article>
+        `;
+      }).join('');
+      applyFilter(activeFilter);
+    }
+
+    renderProperties();
+
+    // Lightbox
+    const lb = document.getElementById('mobileLightbox');
+    const lbBackdrop = document.getElementById('lightboxBackdropImg');
+    const lbMain = document.getElementById('lbMainImg');
+    const lbCounter = document.getElementById('lbCounter');
+    const lbTitle = document.getElementById('lbTitle');
+    const lbCaption = document.getElementById('lbCaption');
+    const lbPrice = document.getElementById('lbPrice');
+    const lbDots = document.getElementById('lbDots');
+    let activePropId = null;
+
+    function syncLightbox() {
+      const prop = PROPERTIES.find((p) => p.id === activePropId);
+      if (!prop) return;
+      const idx = state[prop.id];
+      const photo = prop.photos[idx];
+
+      lbBackdrop.style.opacity = '0';
+      lbMain.style.opacity = '0.35';
+      requestAnimationFrame(() => {
+        lbBackdrop.src = photo.src;
+        lbMain.src = photo.src;
+        lbMain.alt = `${prop.title} — ${photo.caption}`;
+        lbCounter.textContent = `${idx + 1} / ${prop.photos.length}`;
+        lbTitle.textContent = prop.title;
+        lbCaption.textContent = photo.caption;
+        lbPrice.textContent = prop.price;
+        lbDots.innerHTML = prop.photos.map((_, i) =>
+          `<button type="button" data-lb-dot="${i}" class="h-1.5 rounded-full transition-all cursor-pointer ${i === idx ? 'w-5 bg-[#d4af37]' : 'w-1.5 bg-white/35'}"></button>`
+        ).join('');
+        requestAnimationFrame(() => { lbBackdrop.style.opacity = '0.45'; lbMain.style.opacity = '1'; });
+      });
+    }
+
+    function openLightbox(propId) {
+      activePropId = propId;
+      syncLightbox();
+      lb.classList.remove('hidden'); lb.classList.add('flex');
+      requestAnimationFrame(() => lb.classList.add('is-open'));
+    }
+
+    function closeLightbox() {
+      lb.classList.remove('is-open');
+      setTimeout(() => { lb.classList.add('hidden'); lb.classList.remove('flex'); }, 280);
+    }
+
+    function stepPhoto(propId, delta) {
+      const prop = PROPERTIES.find((p) => p.id === propId);
+      if (!prop) return;
+      const len = prop.photos.length;
+      state[propId] = (state[propId] + delta + len) % len;
+      renderProperties();
+      if (activePropId === propId && !lb.classList.contains('hidden')) syncLightbox();
+    }
+
+    gridEl.addEventListener('click', (e) => {
+      const slideBtn = e.target.closest('[data-slide]');
+      if (slideBtn) { const [id, delta] = slideBtn.dataset.slide.split(':'); return stepPhoto(id, Number(delta)); }
+      const dotBtn = e.target.closest('[data-dot]');
+      if (dotBtn) { const [id, idx] = dotBtn.dataset.dot.split(':'); state[id] = Number(idx); renderProperties(); return; }
+      const openTarget = e.target.closest('[data-open-lb]');
+      if (openTarget) openLightbox(openTarget.dataset.openLb);
+    });
+
+    ['lbPrev', 'lbMobilePrev'].forEach((id) => document.getElementById(id).addEventListener('click', () => activePropId && stepPhoto(activePropId, -1)));
+    ['lbNext', 'lbMobileNext'].forEach((id) => document.getElementById(id).addEventListener('click', () => activePropId && stepPhoto(activePropId, 1)));
+    document.getElementById('lbClose').addEventListener('click', closeLightbox);
+    lb.addEventListener('click', (e) => { if (e.target === lb) closeLightbox(); });
+    lbDots.addEventListener('click', (e) => {
+      const dot = e.target.closest('[data-lb-dot]');
+      if (!dot || !activePropId) return;
+      state[activePropId] = Number(dot.dataset.lbDot);
+      renderProperties(); syncLightbox();
+    });
+    document.getElementById('lbSimulateBtn').addEventListener('click', () => {
+      const prop = PROPERTIES.find((p) => p.id === activePropId);
+      if (prop) { propEl.value = prop.simValue; syncPreview(); }
+      closeLightbox();
+      document.getElementById('simulador').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (lb.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft' && activePropId) stepPhoto(activePropId, -1);
+      if (e.key === 'ArrowRight' && activePropId) stepPhoto(activePropId, 1);
+    });
+
+    document.querySelectorAll('.filter-btn').forEach((btn) => btn.addEventListener('click', () => applyFilter(btn.dataset.filter)));
+
+    // Parallax Hero
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!prefersReduced) {
+      let ticking = false;
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          requestAnimationFrame(() => {
+            document.documentElement.style.setProperty('--parallax-y', `${Math.min(window.scrollY * 0.18, 120)}px`);
+            ticking = false;
+          });
+          ticking = true;
+        }
+      }, { passive: true });
+    }
+
+    // Simulador
+    phoneEl.addEventListener('input', (e) => {
+      let v = e.target.value.replace(/\D/g, '').slice(0, 11);
+      if (v.length > 6) v = `(${v.slice(0, 2)}) ${v.slice(2, 7)}-${v.slice(7)}`;
+      else if (v.length > 2) v = `(${v.slice(0, 2)}) ${v.slice(2)}`;
+      else if (v.length > 0) v = `(${v}`;
+      e.target.value = v;
+    });
+    brandEl.addEventListener('input', syncPreview);
+    propEl.addEventListener('change', syncPreview);
+
+    document.getElementById('imoSimForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      let digits = phoneEl.value.replace(/\D/g, '');
+      if (digits.length === 10 || digits.length === 11) digits = '55' + digits;
+      if (digits.length < 12) {
+        feedbackEl.textContent = 'Informe um número válido com DDD (ex: 41 99999-9999).';
+        feedbackEl.classList.remove('hidden'); phoneEl.focus(); return;
+      }
+      feedbackEl.classList.add('hidden');
+      const url = `https://wa.me/${digits}?text=${encodeURIComponent(buildMsg())}`;
+      directLinkEl.href = url; directLinkEl.classList.remove('hidden');
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
+    syncPreview();
+
+    // Modal WVM Lab
+    (() => {
+      const modal = document.getElementById('wvmHireModal');
+      const closeBtn = document.getElementById('wvmCloseModal');
+      const badge = document.getElementById('wvmSelectedModelBadge');
+      const copyBtn = document.getElementById('wvmCopyEmailBtn');
+      const form = document.getElementById('wvmHireForm');
+      const feedback = document.getElementById('wvmHireFeedback');
+      let activeModel = document.body.dataset.wvmModel || 'Imobiliária Pro (R$ 450)';
+
+      const openModal = (model) => {
+        activeModel = model || activeModel;
+        badge.textContent = `Modelo selecionado: ${activeModel}`;
+        modal.classList.remove('hidden'); modal.classList.add('flex');
+        document.getElementById('wvmClientName').focus();
+      };
+      const closeModal = () => { modal.classList.add('hidden'); modal.classList.remove('flex'); feedback.classList.add('hidden'); };
+
+      document.querySelectorAll('[data-wvm-hire]').forEach((el) => el.addEventListener('click', (e) => { e.preventDefault(); openModal(el.dataset.wvmHire); }));
+      closeBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal(); });
+
+      copyBtn.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(WVM_EMAIL); copyBtn.textContent = 'Copiado!'; setTimeout(() => { copyBtn.textContent = 'Copiar'; }, 1800); }
+        catch { copyBtn.textContent = WVM_EMAIL; }
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('wvmClientName').value.trim();
+        const company = document.getElementById('wvmCompanyName').value.trim();
+        const digits = document.getElementById('wvmClientPhone').value.replace(/\D/g, '');
+        if (digits.length < 10) { feedback.textContent = 'Informe seu WhatsApp com DDD.'; feedback.classList.remove('hidden'); return; }
+        feedback.classList.add('hidden');
+        const msg = [`Olá Will! Quero contratar pela *WVM Lab*.`, `• *Modelo:* ${activeModel}`, `• *Nome:* ${name}`, `• *Empresa/Produto:* ${company}`, `• *WhatsApp:* ${digits}`].join('\n');
+        window.open(`https://wa.me/${WVM_COMMERCIAL_WA}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -14,7 +14,6 @@ if (btnMenu && menu) {
     btnMenu.setAttribute("aria-expanded", String(aberto));
   });
 
-  // Fecha o menu mobile ao clicar em qualquer link
   menu.querySelectorAll("a").forEach((link) => {
     link.addEventListener("click", fecharMenuMobile);
   });
@@ -39,7 +38,7 @@ const observador = new IntersectionObserver(
 
 document.querySelectorAll(".revelar").forEach((el) => observador.observe(el));
 
-// 3. Modelo escolhido via URL + selo interativo no formulário
+// 3. Modelo escolhido via URL ou cards + selo interativo no formulário
 const form = document.getElementById("form-lead");
 const retorno = document.getElementById("mensagem-retorno");
 const parametrosUrl = new URLSearchParams(window.location.search);
@@ -49,22 +48,33 @@ const caixaModelo = document.getElementById("modelo-selecionado-box");
 const textoModelo = document.getElementById("modelo-selecionado-texto");
 const btnLimparModelo = document.getElementById("btn-limpar-modelo");
 
-function renderizarModeloEscolhido() {
+function renderizarModeloEscolhido(mensagemExtra = "") {
   if (!caixaModelo || !textoModelo) return;
   if (modeloEscolhido) {
     textoModelo.innerHTML = `Modelo escolhido: <strong>${modeloEscolhido}</strong>`;
     caixaModelo.classList.add("ativo");
-    if (retorno && !retorno.textContent) {
-      retorno.textContent = `Modelo selecionado: ${modeloEscolhido}. Preencha seus dados abaixo para enviar.`;
+    caixaModelo.dataset.modeloSelecionado = modeloEscolhido;
+    if (retorno) {
+      retorno.textContent = mensagemExtra || `Modelo selecionado: ${modeloEscolhido}. Preencha seus dados abaixo para enviar.`;
       retorno.style.color = "#34d399";
     }
   } else {
     caixaModelo.classList.remove("ativo");
+    delete caixaModelo.dataset.modeloSelecionado;
     textoModelo.textContent = "";
   }
 }
 
 renderizarModeloEscolhido();
+
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest(".btn-selecionar-modelo");
+  if (!btn) return;
+  modeloEscolhido = (btn.dataset.modelo || "").trim();
+  renderizarModeloEscolhido(`Modelo selecionado: ${modeloEscolhido}. Preencha seus dados para enviar.`);
+  document.getElementById("contato")?.scrollIntoView({ behavior: "smooth" });
+  document.getElementById("nome")?.focus({ preventScroll: true });
+});
 
 btnLimparModelo?.addEventListener("click", () => {
   modeloEscolhido = "";
@@ -86,22 +96,24 @@ if (form) {
     if (nome.length < 2 || empresa.length < 2 || whatsapp.length < 8) {
       if (retorno) {
         retorno.textContent = "Por favor, informe seu nome, empresa e um WhatsApp válido.";
-        retorno.style.color = "#dc2626";
+        retorno.style.color = "#fca5a5";
       }
       return;
     }
 
-    const seuNumero = "5541985211280"; // Substitua pelo seu número do WhatsApp (com DDI e DDD, sem espaços ou símbolos)
+    const seuNumero = "5541985211280";
     const linhaModelo = modeloEscolhido ? `\nModelo escolhido: *${modeloEscolhido}*` : "";
     const mensagem = `Olá, WVM Lab! Me chamo ${nome}, sou da empresa/comércio *${empresa}* (WhatsApp: ${whatsapp}).${linhaModelo} Li os termos no site (até 3 dias / 50% entrada) e quero contratar minha página.`;
     const url = "https://wa.me/" + seuNumero + "?text=" + encodeURIComponent(mensagem);
 
     if (retorno) {
       retorno.textContent = "Abrindo seu WhatsApp...";
-      retorno.style.color = "#16a34a";
+      retorno.style.color = "#34d399";
     }
     window.open(url, "_blank", "noopener,noreferrer");
     form.reset();
+    modeloEscolhido = "";
+    renderizarModeloEscolhido();
   });
 }
 
@@ -150,7 +162,7 @@ botoesFiltro.forEach((btn) => {
   });
 });
 
-// 7. Malha tech interativa no Hero (nós + conexões + reatividade ao cursor)
+// 7. Malha tech interativa no Hero (pausa fora da tela para economizar GPU)
 const canvas = document.getElementById("ondas-dna");
 const heroSection = canvas?.closest(".hero");
 
@@ -160,10 +172,12 @@ if (canvas && heroSection) {
   let largura = 0;
   let altura = 0;
   let pontos = [];
+  let heroVisivel = true;
+  let rafId = null;
   const ponteiro = { x: -9999, y: -9999, ativo: false };
 
   function criarGrade() {
-    const espacamento = largura < 640 ? 68 : 56;
+    const espacamento = largura < 640 ? 72 : 58;
     const cols = Math.ceil(largura / espacamento) + 1;
     const rows = Math.ceil(altura / espacamento) + 1;
     pontos = [];
@@ -172,13 +186,7 @@ if (canvas && heroSection) {
       for (let c = 0; c < cols; c++) {
         const baseX = c * espacamento;
         const baseY = r * espacamento;
-        pontos.push({
-          x: baseX,
-          y: baseY,
-          baseX,
-          baseY,
-          fase: (c + r) * 0.45,
-        });
+        pontos.push({ x: baseX, y: baseY, baseX, baseY, fase: (c + r) * 0.45 });
       }
     }
   }
@@ -210,6 +218,11 @@ if (canvas && heroSection) {
   let tempo = 0;
 
   function desenharMalha() {
+    if (!heroVisivel) {
+      rafId = null;
+      return;
+    }
+
     ctx.clearRect(0, 0, largura, altura);
     if (!reduzirMovimento) tempo += 0.018;
 
@@ -269,9 +282,17 @@ if (canvas && heroSection) {
     }
 
     if (!reduzirMovimento) {
-      requestAnimationFrame(desenharMalha);
+      rafId = requestAnimationFrame(desenharMalha);
     }
   }
+
+  const obsHero = new IntersectionObserver((entries) => {
+    heroVisivel = entries[0]?.isIntersecting ?? true;
+    if (heroVisivel && !reduzirMovimento && !rafId) {
+      rafId = requestAnimationFrame(desenharMalha);
+    }
+  }, { threshold: 0.02 });
+  obsHero.observe(heroSection);
 
   desenharMalha();
 }
@@ -280,9 +301,13 @@ if (canvas && heroSection) {
 const btnCopiar = document.getElementById("btn-copiar-email");
 
 if (btnCopiar) {
-  btnCopiar.addEventListener("click", () => {
-    navigator.clipboard.writeText("contato.wvmlab@gmail.com");
-    btnCopiar.textContent = "Copiado!";
+  btnCopiar.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText("contato.wvmlab@gmail.com");
+      btnCopiar.textContent = "Copiado!";
+    } catch {
+      btnCopiar.textContent = "contato.wvmlab@gmail.com";
+    }
     setTimeout(() => {
       btnCopiar.textContent = "Copiar";
     }, 2000);

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Apex Detailing | Estética Automotiva Premium</title>
+  <title>Apex Detailing | Estética Automotiva Premium — WVM Lab</title>
   <script src="https://cdn.tailwindcss.com"></script>
 
   <style>
@@ -15,6 +15,65 @@
     .reveal.ativo {
       opacity: 1;
       transform: translateY(0);
+    }
+
+    /* Fundo animado imersivo de estúdio automotivo (tela cheia) */
+    .bg-studio-fx {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 16% 14%, rgba(220, 38, 38, 0.16), transparent 46%),
+        radial-gradient(circle at 84% 26%, rgba(56, 189, 248, 0.13), transparent 50%),
+        radial-gradient(circle at 52% 92%, rgba(16, 185, 129, 0.07), transparent 58%);
+    }
+
+    .bg-studio-grid {
+      position: absolute;
+      inset: -12%;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 64px 64px;
+      transform: skewY(-4deg);
+      animation: studioDrift 26s ease-in-out infinite alternate;
+      -webkit-mask-image: radial-gradient(ellipse at 50% 38%, #000 18%, transparent 84%);
+      mask-image: radial-gradient(ellipse at 50% 38%, #000 18%, transparent 84%);
+    }
+
+    .bg-studio-streak {
+      position: absolute;
+      top: -30%;
+      left: -45%;
+      width: 58%;
+      height: 160%;
+      background: linear-gradient(
+        105deg,
+        transparent 34%,
+        rgba(56, 189, 248, 0.055) 48%,
+        rgba(255, 255, 255, 0.06) 50%,
+        transparent 63%
+      );
+      animation: studioSweep 12s ease-in-out infinite;
+    }
+
+    .bg-studio-drops {
+      position: absolute;
+      inset: 0;
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.35) 68%, transparent 100%);
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.35) 68%, transparent 100%);
+    }
+
+    @keyframes studioDrift {
+      from { transform: skewY(-4deg) translate3d(0, 0, 0); }
+      to   { transform: skewY(-4deg) translate3d(-26px, 20px, 0); }
+    }
+
+    @keyframes studioSweep {
+      0%, 100% { transform: translateX(-18%); opacity: 0.3; }
+      50%      { transform: translateX(245%); opacity: 0.9; }
     }
 
     /* Brilho passando nos botões principais */
@@ -84,25 +143,15 @@
 
     /* Gotas de água / hidrorrepelência animadas */
     @keyframes gotaAgua {
-      0% {
-        transform: translateY(-12px) scale(0.9);
-        opacity: 0;
-      }
-      25% {
-        opacity: 0.75;
-      }
-      85% {
-        opacity: 0.55;
-      }
-      100% {
-        transform: translateY(140px) scale(1.05);
-        opacity: 0;
-      }
+      0% { transform: translateY(-14px) scale(0.9); opacity: 0; }
+      22% { opacity: 0.72; }
+      85% { opacity: 0.45; }
+      100% { transform: translateY(110vh) scale(1.05); opacity: 0; }
     }
     .gota {
       position: absolute;
       border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
-      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.8), rgba(56, 189, 248, 0.25) 60%, rgba(56, 189, 248, 0.05));
+      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.82), rgba(56, 189, 248, 0.25) 60%, rgba(56, 189, 248, 0.05));
       border: 1px solid rgba(186, 230, 253, 0.35);
       pointer-events: none;
       animation: gotaAgua linear infinite;
@@ -117,44 +166,68 @@
     .wpp-pulse {
       animation: pulsoWhatsapp 2.2s infinite;
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bg-studio-grid,
+      .bg-studio-streak,
+      .gota,
+      .btn-brilho::after,
+      .foto-animada,
+      .wpp-pulse {
+        animation: none;
+      }
+    }
   </style>
 </head>
-<body class="bg-neutral-950 text-neutral-100 font-sans antialiased selection:bg-red-600 selection:text-white">
+<body class="bg-neutral-950 text-neutral-100 font-sans antialiased selection:bg-red-600 selection:text-white" data-wvm-model="Estética Automotiva (Modelo Completo)">
 
-  <div class="bg-gradient-to-r from-red-700 via-red-600 to-red-700 text-white text-xs font-extrabold text-center py-2 px-4 tracking-wide">
-    MODELO PRO — Simulador Interativo + Efeito Água &amp; Verniz + Galeria + Pacotes + FAQ • WVM Lab
+  <!-- FUNDO ANIMADO IMERSIVO -->
+  <div class="bg-studio-fx" aria-hidden="true">
+    <div class="bg-studio-grid"></div>
+    <div class="bg-studio-streak"></div>
+    <div class="bg-studio-drops">
+      <span class="gota w-2 h-3 left-[8%] -top-4" style="animation-duration: 9.5s; animation-delay: 0s;"></span>
+      <span class="gota w-2.5 h-3.5 left-[22%] -top-6" style="animation-duration: 11.2s; animation-delay: 2.1s;"></span>
+      <span class="gota w-2 h-3 left-[41%] -top-4" style="animation-duration: 10.4s; animation-delay: 4.3s;"></span>
+      <span class="gota w-3 h-4 left-[63%] -top-8" style="animation-duration: 12.4s; animation-delay: 1.4s;"></span>
+      <span class="gota w-2 h-3 left-[79%] -top-4" style="animation-duration: 9.8s; animation-delay: 5.2s;"></span>
+      <span class="gota w-2.5 h-3.5 left-[92%] -top-6" style="animation-duration: 11.6s; animation-delay: 3.1s;"></span>
+    </div>
+  </div>
+
+  <div class="relative z-10 bg-gradient-to-r from-red-700 via-red-600 to-red-700 text-white text-xs font-extrabold text-center py-2 px-4 tracking-wide">
+    MODELO PRO — Fundo Imersivo + Simulador Interativo + Lightbox + Mapa &amp; Redes + Modal WVM Lab
   </div>
 
   <!-- NAVEGAÇÃO -->
   <nav class="sticky top-0 z-40 bg-neutral-950/85 backdrop-blur-md border-b border-neutral-900">
-    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
       <a href="#" class="font-extrabold text-lg tracking-wider text-white">
         APEX <span class="text-red-500">DETAILING</span>
       </a>
-      <div class="hidden md:flex gap-7 text-sm text-neutral-300">
+      <div class="hidden md:flex gap-6 text-sm text-neutral-300">
         <a href="#servicos" class="hover:text-red-400 transition-colors">Serviços</a>
         <a href="#pacotes" class="hover:text-red-400 transition-colors">Pacotes</a>
         <a href="#resultados" class="hover:text-red-400 transition-colors">Resultados</a>
+        <a href="#localizacao" class="hover:text-red-400 transition-colors">Localização</a>
         <a href="#faq" class="hover:text-red-400 transition-colors">Dúvidas</a>
       </div>
-      <a href="#simulador" data-wpp="Olá! Vim pelo site e quero solicitar um orçamento para meu veículo."
-         class="bg-red-600 hover:bg-red-500 text-white font-bold text-xs px-4 py-2.5 rounded-lg transition-transform hover:scale-105">
-        Testar Orçamento
-      </a>
+      <div class="flex items-center gap-2">
+        <a href="#simulador" class="hidden sm:inline-flex text-neutral-200 hover:text-red-400 font-semibold text-xs px-3 py-2 transition">
+          Simular
+        </a>
+        <button type="button" data-wvm-hire="Estética Automotiva (Modelo Completo)"
+                class="bg-red-600 hover:bg-red-500 text-white font-bold text-xs px-4 py-2.5 rounded-lg transition-transform hover:scale-105 cursor-pointer">
+          Contratar WVM Lab
+        </button>
+      </div>
     </div>
   </nav>
 
-  <!-- HERO + SIMULADOR + GOTAS DE ÁGUA -->
-  <header id="simulador" class="relative overflow-hidden">
-    <!-- Luzes sutis de estúdio automotivo + gotas d'água animadas -->
+  <!-- HERO + SIMULADOR -->
+  <header id="simulador" class="relative z-10 overflow-hidden">
     <div class="absolute -top-24 -left-24 w-96 h-96 bg-red-600/15 rounded-full blur-3xl pointer-events-none"></div>
     <div class="absolute top-10 right-10 w-80 h-80 bg-sky-500/10 rounded-full blur-3xl pointer-events-none"></div>
-
-    <span class="gota w-2.5 h-3.5 left-[12%] top-6" style="animation-duration: 4.5s; animation-delay: 0s;"></span>
-    <span class="gota w-2 h-3 left-[28%] top-12" style="animation-duration: 5.2s; animation-delay: 1.3s;"></span>
-    <span class="gota w-3 h-4 left-[48%] top-4" style="animation-duration: 4.8s; animation-delay: 2.1s;"></span>
-    <span class="gota w-2 h-3 left-[76%] top-10" style="animation-duration: 5.5s; animation-delay: 0.8s;"></span>
-    <span class="gota w-2.5 h-3.5 left-[90%] top-6" style="animation-duration: 4.2s; animation-delay: 1.9s;"></span>
 
     <div class="max-w-6xl mx-auto px-6 py-16 md:py-24 grid md:grid-cols-2 gap-12 items-center relative z-10">
       <div class="reveal">
@@ -171,14 +244,25 @@
           Lavagem técnica com snow foam, polimento e vitrificação cerâmica. Teste abaixo como o pedido de orçamento do seu cliente chega direto no seu WhatsApp.
         </p>
 
-        <!-- SIMULADOR INTERATIVO DE WHATSAPP (ESTÉTICA AUTOMOTIVA PRO) -->
-        <div class="bg-neutral-900/95 border border-red-500/40 rounded-2xl p-5 text-left shadow-xl mb-6">
-          <span class="inline-block text-xs font-bold uppercase tracking-wider text-red-400 mb-1">
+        <!-- SIMULADOR INTERATIVO DE WHATSAPP -->
+        <div class="bg-neutral-900/95 border border-red-500/40 rounded-2xl p-5 text-left shadow-xl mb-6 space-y-3">
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-red-400">
             ⚡ Simulador ao vivo no seu WhatsApp
           </span>
-          <p class="text-sm text-neutral-300 mb-3">
-            Digite <strong>seu próprio número</strong> abaixo para simular como você receberá os pedidos de orçamento dos seus clientes:
+          <p class="text-sm text-neutral-300">
+            Digite <strong>seu próprio número</strong>, studio e porte para simular o orçamento chegando no seu WhatsApp:
           </p>
+
+          <div class="grid sm:grid-cols-2 gap-2">
+            <input type="text" id="studio-teste" placeholder="Nome do studio (opcional)"
+                   class="bg-neutral-950 border border-neutral-700 focus:border-red-500 rounded-xl px-4 py-2.5 text-white text-sm outline-none transition" />
+            <select id="porte-teste"
+                    class="bg-neutral-950 border border-neutral-700 focus:border-red-500 rounded-xl px-4 py-2.5 text-white text-sm outline-none transition">
+              <option value="Hatch / Sedan">Porte: Hatch / Sedan</option>
+              <option value="SUV / Crossover">Porte: SUV / Crossover</option>
+              <option value="Picape / Esportivo">Porte: Picape / Esportivo</option>
+            </select>
+          </div>
 
           <div class="flex flex-col sm:flex-row gap-2">
             <input
@@ -191,17 +275,17 @@
             />
             <button
               type="button"
-              onclick="testarWhatsApp('Olá! Gostaria de solicitar um orçamento de estética automotiva para o meu veículo.')"
+              onclick="testarWhatsApp('Solicitar orçamento de estética automotiva')"
               class="btn-brilho active:scale-95 bg-emerald-500 hover:bg-emerald-400 text-neutral-950 font-extrabold text-sm px-5 py-3 rounded-xl transition-all duration-200 shadow-[0_0_20px_rgba(16,185,129,0.35)] hover:shadow-[0_0_28px_rgba(16,185,129,0.6)] cursor-pointer shrink-0"
             >
               Simular Mensagem →
             </button>
           </div>
 
-          <p id="status-simulador" class="text-xs text-neutral-400 mt-2">
-            Ou escolha um dos pacotes abaixo para simular a mensagem daquele serviço no seu número.
+          <p id="status-simulador" class="text-xs text-neutral-400">
+            Ou clique em qualquer pacote abaixo para simular a mensagem daquele serviço no seu número.
           </p>
-          <p id="erro-whats-teste" class="text-xs text-red-400 mt-1.5 hidden">
+          <p id="erro-whats-teste" class="text-xs text-red-400 hidden">
             Informe seu número com DDD para testar como a mensagem chega no seu WhatsApp.
           </p>
         </div>
@@ -211,12 +295,16 @@
              class="inline-flex items-center justify-center border border-neutral-700 hover:border-red-500/50 hover:bg-neutral-900 text-neutral-200 font-semibold px-6 py-3.5 rounded-xl transition-all">
             Ver Pacotes &amp; Serviços
           </a>
+          <button type="button" data-wvm-hire="Estética Automotiva (Modelo Completo)"
+                  class="inline-flex items-center justify-center bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold px-6 py-3.5 rounded-xl transition-all cursor-pointer">
+            Contratar este Modelo
+          </button>
         </div>
       </div>
 
       <!-- FOTO PRINCIPAL COM REFLEXO DE VERNIZ -->
-      <div class="reveal card-foto reflexo-verniz rounded-3xl overflow-hidden border border-neutral-800 shadow-2xl relative group">
-        <!-- TROQUE O SRC ABAIXO POR UMA FOTO REAL DE CARRO NACIONAL DO SEU PORTFÓLIO SE DESEJAR -->
+      <div class="reveal card-foto reflexo-verniz rounded-3xl overflow-hidden border border-neutral-800 shadow-2xl relative group cursor-zoom-in"
+           data-lightbox="0">
         <img
           src="https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=900&q=80"
           alt="Carro com pintura espelhada e proteção cerâmica"
@@ -229,7 +317,7 @@
             <p class="text-sm text-neutral-200 font-medium">A água escorre sem manchar o verniz</p>
           </div>
           <span class="text-xs font-extrabold bg-red-600/20 text-red-400 border border-red-500/30 px-3 py-1 rounded-full">
-            Brilho Espelhado
+            Ampliar foto
           </span>
         </div>
       </div>
@@ -244,7 +332,7 @@
   </header>
 
   <!-- NÚMEROS -->
-  <section class="border-b border-neutral-900 bg-neutral-900/70 py-10 px-6 reveal">
+  <section class="relative z-10 border-b border-neutral-900 bg-neutral-900/75 backdrop-blur-sm py-10 px-6 reveal">
     <div class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
       <div>
         <p class="text-3xl font-extrabold text-red-500">+1.200</p>
@@ -266,7 +354,7 @@
   </section>
 
   <!-- SERVIÇOS -->
-  <section id="servicos" class="max-w-6xl mx-auto px-6 py-20 reveal">
+  <section id="servicos" class="relative z-10 max-w-6xl mx-auto px-6 py-20 reveal">
     <div class="text-center max-w-2xl mx-auto mb-12">
       <span class="text-xs font-bold uppercase tracking-widest text-red-400">Cuidado Técnico</span>
       <h2 class="text-3xl md:text-4xl font-extrabold mt-1 mb-3">Especialidades Automotivas</h2>
@@ -274,25 +362,25 @@
     </div>
 
     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-      <div class="bg-neutral-900 border border-neutral-800 hover:border-sky-500/40 p-6 rounded-2xl transition-all duration-300 hover:-translate-y-1.5">
+      <div class="bg-neutral-900/90 backdrop-blur-sm border border-neutral-800 hover:border-sky-500/40 p-6 rounded-2xl transition-all duration-300 hover:-translate-y-1.5">
         <span class="text-xs font-bold text-sky-400">01 • ÁGUA &amp; ESPUMA</span>
         <h3 class="font-bold text-lg text-white mt-1 mb-2">Lavagem Técnica</h3>
         <p class="text-neutral-400 text-sm">Pré-lavagem com snow foam, pincéis macios de detalhamento e limpeza profunda de caixas de roda.</p>
       </div>
 
-      <div class="bg-neutral-900 border border-neutral-800 hover:border-red-500/40 p-6 rounded-2xl transition-all duration-300 hover:-translate-y-1.5">
+      <div class="bg-neutral-900/90 backdrop-blur-sm border border-neutral-800 hover:border-red-500/40 p-6 rounded-2xl transition-all duration-300 hover:-translate-y-1.5">
         <span class="text-xs font-bold text-red-400">02 • CORTE &amp; REFINO</span>
         <h3 class="font-bold text-lg text-white mt-1 mb-2">Polimento Técnico</h3>
         <p class="text-neutral-400 text-sm">Remoção de hologramas, marcas de lavagem e micro-riscos restaurando o brilho profundo da pintura.</p>
       </div>
 
-      <div class="bg-neutral-900 border border-neutral-800 hover:border-sky-500/40 p-6 rounded-2xl transition-all duration-300 hover:-translate-y-1.5">
+      <div class="bg-neutral-900/90 backdrop-blur-sm border border-neutral-800 hover:border-sky-500/40 p-6 rounded-2xl transition-all duration-300 hover:-translate-y-1.5">
         <span class="text-xs font-bold text-sky-400">03 • HIDRORREPELÊNCIA</span>
         <h3 class="font-bold text-lg text-white mt-1 mb-2">Vitrificação 9H</h3>
         <p class="text-neutral-400 text-sm">Coating cerâmico que repele água, lama, seiva e raios UV facilitando as próximas lavagens.</p>
       </div>
 
-      <div class="bg-neutral-900 border border-neutral-800 hover:border-red-500/40 p-6 rounded-2xl transition-all duration-300 hover:-translate-y-1.5">
+      <div class="bg-neutral-900/90 backdrop-blur-sm border border-neutral-800 hover:border-red-500/40 p-6 rounded-2xl transition-all duration-300 hover:-translate-y-1.5">
         <span class="text-xs font-bold text-red-400">04 • CABINE ZERO</span>
         <h3 class="font-bold text-lg text-white mt-1 mb-2">Higienização Interna</h3>
         <p class="text-neutral-400 text-sm">Extração profunda de bancos, teto, carpetes, dutos de ar e hidratação de bancos em couro.</p>
@@ -301,7 +389,7 @@
   </section>
 
   <!-- PACOTES -->
-  <section id="pacotes" class="bg-neutral-900/60 border-y border-neutral-900 py-20 px-6 reveal">
+  <section id="pacotes" class="relative z-10 bg-neutral-900/65 backdrop-blur-sm border-y border-neutral-900 py-20 px-6 reveal">
     <div class="max-w-6xl mx-auto">
       <div class="text-center max-w-2xl mx-auto mb-12">
         <h2 class="text-3xl md:text-4xl font-extrabold mb-3">Pacotes Recomendados</h2>
@@ -309,7 +397,7 @@
       </div>
 
       <div class="grid md:grid-cols-3 gap-6">
-        <div class="bg-neutral-950 border border-neutral-800 hover:border-red-500/40 p-7 rounded-2xl flex flex-col justify-between transition-all duration-300 hover:-translate-y-2">
+        <div class="bg-neutral-950/95 border border-neutral-800 hover:border-red-500/40 p-7 rounded-2xl flex flex-col justify-between transition-all duration-300 hover:-translate-y-2">
           <div>
             <span class="text-xs font-bold text-sky-400">MANUTENÇÃO</span>
             <h3 class="text-xl font-bold mt-1 mb-4">Detalhamento Express</h3>
@@ -321,14 +409,14 @@
           </div>
           <div>
             <p class="text-xs text-neutral-500 mb-3">Ideal para manutenção quinzenal</p>
-            <a href="#simulador" data-wpp="Olá! Quero simular um orçamento para o pacote Detalhamento Express."
+            <a href="#simulador" data-wpp="Orçamento para o pacote Detalhamento Express"
                class="block text-center bg-neutral-900 hover:bg-red-600 text-white font-bold py-3 rounded-xl border border-neutral-800 hover:border-red-600 transition-colors">
               Simular Orçamento
             </a>
           </div>
         </div>
 
-        <div class="bg-neutral-950 border-2 border-red-600 p-7 rounded-2xl relative flex flex-col justify-between shadow-xl shadow-red-600/10 transition-all duration-300 hover:-translate-y-2">
+        <div class="bg-neutral-950/95 border-2 border-red-600 p-7 rounded-2xl relative flex flex-col justify-between shadow-xl shadow-red-600/10 transition-all duration-300 hover:-translate-y-2">
           <span class="absolute -top-3.5 right-5 bg-red-600 text-white text-xs font-extrabold px-3 py-1 rounded-full">
             MAIS PROCURADO
           </span>
@@ -343,14 +431,14 @@
           </div>
           <div>
             <p class="text-xs text-neutral-500 mb-3">Entrega no mesmo dia ou em 24h</p>
-            <a href="#simulador" data-wpp="Olá! Quero simular um orçamento para o Combo Brilho & Interior."
+            <a href="#simulador" data-wpp="Orçamento para o Combo Brilho & Interior"
                class="btn-brilho block text-center bg-red-600 text-white font-extrabold py-3.5 rounded-xl">
               Simular Combo Brilho
             </a>
           </div>
         </div>
 
-        <div class="bg-neutral-950 border border-neutral-800 hover:border-red-500/40 p-7 rounded-2xl flex flex-col justify-between transition-all duration-300 hover:-translate-y-2">
+        <div class="bg-neutral-950/95 border border-neutral-800 hover:border-red-500/40 p-7 rounded-2xl flex flex-col justify-between transition-all duration-300 hover:-translate-y-2">
           <div>
             <span class="text-xs font-bold text-sky-400">MÁXIMA PROTEÇÃO</span>
             <h3 class="text-xl font-bold mt-1 mb-4">Vitrificação 9H</h3>
@@ -362,7 +450,7 @@
           </div>
           <div>
             <p class="text-xs text-neutral-500 mb-3">Proteção de longa duração</p>
-            <a href="#simulador" data-wpp="Olá! Quero simular um orçamento para Vitrificação 9H."
+            <a href="#simulador" data-wpp="Orçamento para Vitrificação 9H"
                class="block text-center bg-neutral-900 hover:bg-red-600 text-white font-bold py-3 rounded-xl border border-neutral-800 hover:border-red-600 transition-colors">
               Simular Vitrificação
             </a>
@@ -372,176 +460,216 @@
     </div>
   </section>
 
-  <!-- GALERIA DE RESULTADOS (6 FOTOS COM REFLEXO E ZOOM) -->
-  <section id="resultados" class="max-w-6xl mx-auto px-6 py-20 reveal">
+  <!-- GALERIA DE RESULTADOS -->
+  <section id="resultados" class="relative z-10 max-w-6xl mx-auto px-6 py-20 reveal">
     <div class="flex flex-col md:flex-row md:items-end justify-between mb-10">
       <div>
         <span class="text-xs font-bold uppercase tracking-widest text-sky-400">Padrão de Entrega</span>
         <h2 class="text-3xl md:text-4xl font-extrabold mt-1">Brilho &amp; Acabamento Real</h2>
       </div>
-      <p class="text-neutral-400 text-sm mt-2 md:mt-0">Passe o mouse ou toque nas fotos para ver o efeito de reflexo na pintura.</p>
+      <p class="text-neutral-400 text-sm mt-2 md:mt-0">Clique nas fotos para ampliar ou passe o mouse para ver o reflexo.</p>
     </div>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
-      <div class="card-foto reflexo-verniz rounded-2xl overflow-hidden border border-neutral-800 h-64 relative group">
-        <img
-          src="https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?auto=format&fit=crop&w=800&q=80"
-          alt="Polimento técnico automotivo"
-          class="img-zoom foto-animada w-full h-full object-cover"
-        />
+      <div class="card-foto reflexo-verniz rounded-2xl overflow-hidden border border-neutral-800 h-64 relative group cursor-zoom-in" data-lightbox="1">
+        <img src="https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?auto=format&fit=crop&w=800&q=80" alt="Polimento técnico automotivo" class="img-zoom foto-animada w-full h-full object-cover" />
         <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent flex items-end p-4">
-          <div>
-            <span class="text-[11px] font-bold uppercase text-red-400">Correção de Verniz</span>
-            <p class="text-sm font-bold text-white">Polimento Técnico Espelhado</p>
-          </div>
+          <div><span class="text-[11px] font-bold uppercase text-red-400">Correção de Verniz</span><p class="text-sm font-bold text-white">Polimento Técnico Espelhado</p></div>
         </div>
       </div>
 
-      <div class="card-foto reflexo-verniz rounded-2xl overflow-hidden border border-neutral-800 h-64 relative group">
-        <img
-          src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=800&q=80"
-          alt="Higienização interna detalhada"
-          class="img-zoom w-full h-full object-cover"
-        />
+      <div class="card-foto reflexo-verniz rounded-2xl overflow-hidden border border-neutral-800 h-64 relative group cursor-zoom-in" data-lightbox="2">
+        <img src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=800&q=80" alt="Higienização interna detalhada" class="img-zoom w-full h-full object-cover" />
         <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent flex items-end p-4">
-          <div>
-            <span class="text-[11px] font-bold uppercase text-sky-400">Cabine Renovada</span>
-            <p class="text-sm font-bold text-white">Higienização &amp; Hidratação</p>
-          </div>
+          <div><span class="text-[11px] font-bold uppercase text-sky-400">Cabine Renovada</span><p class="text-sm font-bold text-white">Higienização &amp; Hidratação</p></div>
         </div>
       </div>
 
-      <div class="card-foto reflexo-verniz rounded-2xl overflow-hidden border border-neutral-800 h-64 relative group">
-        <img
-          src="https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=800&q=80"
-          alt="Vitrificação cerâmica automotiva"
-          class="img-zoom foto-animada w-full h-full object-cover"
-        />
+      <div class="card-foto reflexo-verniz rounded-2xl overflow-hidden border border-neutral-800 h-64 relative group cursor-zoom-in" data-lightbox="0">
+        <img src="https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=800&q=80" alt="Vitrificação cerâmica automotiva" class="img-zoom foto-animada w-full h-full object-cover" />
         <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent flex items-end p-4">
-          <div>
-            <span class="text-[11px] font-bold uppercase text-sky-400">Repelência a Água</span>
-            <p class="text-sm font-bold text-white">Vitrificação Cerâmica 9H</p>
-          </div>
+          <div><span class="text-[11px] font-bold uppercase text-sky-400">Repelência a Água</span><p class="text-sm font-bold text-white">Vitrificação Cerâmica 9H</p></div>
         </div>
       </div>
 
-      <div class="card-foto reflexo-verniz rounded-2xl overflow-hidden border border-neutral-800 h-64 relative group">
-        <img
-          src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=800&q=80"
-          alt="Acabamento de pintura"
-          class="img-zoom w-full h-full object-cover"
-        />
+      <div class="card-foto reflexo-verniz rounded-2xl overflow-hidden border border-neutral-800 h-64 relative group cursor-zoom-in" data-lightbox="3">
+        <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=800&q=80" alt="Acabamento de pintura" class="img-zoom w-full h-full object-cover" />
         <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent flex items-end p-4">
-          <div>
-            <span class="text-[11px] font-bold uppercase text-red-400">Profundidade de Cor</span>
-            <p class="text-sm font-bold text-white">Proteção UV &amp; Selante</p>
-          </div>
+          <div><span class="text-[11px] font-bold uppercase text-red-400">Profundidade de Cor</span><p class="text-sm font-bold text-white">Proteção UV &amp; Selante</p></div>
         </div>
       </div>
 
-      <div class="card-foto reflexo-verniz rounded-2xl overflow-hidden border border-neutral-800 h-64 relative group">
-        <img
-          src="https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=800&q=80"
-          alt="Detalhamento de rodas e faróis"
-          class="img-zoom foto-animada w-full h-full object-cover"
-        />
+      <div class="card-foto reflexo-verniz rounded-2xl overflow-hidden border border-neutral-800 h-64 relative group cursor-zoom-in" data-lightbox="4">
+        <img src="https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=800&q=80" alt="Detalhamento de rodas e faróis" class="img-zoom foto-animada w-full h-full object-cover" />
         <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent flex items-end p-4">
-          <div>
-            <span class="text-[11px] font-bold uppercase text-sky-400">Detalhes Finos</span>
-            <p class="text-sm font-bold text-white">Rodas, Pinças &amp; Faróis</p>
-          </div>
+          <div><span class="text-[11px] font-bold uppercase text-sky-400">Detalhes Finos</span><p class="text-sm font-bold text-white">Rodas, Pinças &amp; Faróis</p></div>
         </div>
       </div>
 
-      <div class="card-foto reflexo-verniz rounded-2xl overflow-hidden border border-neutral-800 h-64 relative group">
-        <img
-          src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80"
-          alt="Carro impecável após lavagem técnica"
-          class="img-zoom w-full h-full object-cover"
-        />
+      <div class="card-foto reflexo-verniz rounded-2xl overflow-hidden border border-neutral-800 h-64 relative group cursor-zoom-in" data-lightbox="5">
+        <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80" alt="Carro impecável após lavagem técnica" class="img-zoom w-full h-full object-cover" />
         <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent flex items-end p-4">
-          <div>
-            <span class="text-[11px] font-bold uppercase text-red-400">Entrega Premium</span>
-            <p class="text-sm font-bold text-white">Acabamento de Exposição</p>
-          </div>
+          <div><span class="text-[11px] font-bold uppercase text-red-400">Entrega Premium</span><p class="text-sm font-bold text-white">Acabamento de Exposição</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCALIZAÇÃO & REDES SOCIAIS -->
+  <section id="localizacao" class="relative z-10 max-w-6xl mx-auto px-6 pb-16 reveal">
+    <div class="grid md:grid-cols-12 gap-6">
+      <div class="md:col-span-7 bg-neutral-900/90 backdrop-blur-sm border border-neutral-800 rounded-2xl p-6 flex flex-col justify-between gap-4">
+        <div class="space-y-1">
+          <span class="text-xs font-bold uppercase tracking-widest text-red-400">Studio</span>
+          <h3 class="text-xl font-bold text-white">Box Apex — Curitiba</h3>
+          <p class="text-sm text-neutral-400">Rua Konrad Adenauer, 720 • Tarumã, Curitiba - PR</p>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Rua+Konrad+Adenauer,+720,+Curitiba,+PR"
+           target="_blank" rel="noopener noreferrer"
+           class="w-fit inline-flex items-center gap-2 bg-red-600 hover:bg-red-500 text-white text-sm font-bold px-5 py-2.5 rounded-xl transition">
+          📍 Abrir no Google Maps ↗
+        </a>
+      </div>
+
+      <div class="md:col-span-5 bg-neutral-900/90 backdrop-blur-sm border border-neutral-800 rounded-2xl p-6 space-y-3">
+        <span class="text-xs font-bold uppercase tracking-widest text-sky-400">Redes Sociais</span>
+        <div class="grid grid-cols-2 gap-2.5 text-sm">
+          <a href="#LINK_INSTAGRAM" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 rounded-xl border border-neutral-800 hover:border-red-500/50 px-3.5 py-2.5 text-neutral-200 transition">
+            <svg class="w-4 h-4 text-red-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/></svg>
+            Instagram
+          </a>
+          <a href="#LINK_YOUTUBE" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 rounded-xl border border-neutral-800 hover:border-red-500/50 px-3.5 py-2.5 text-neutral-200 transition">
+            <svg class="w-4 h-4 text-red-400" viewBox="0 0 24 24" fill="currentColor"><path d="M23 12s0-3.8-.5-5.6a3 3 0 0 0-2.1-2.1C18.6 3.8 12 3.8 12 3.8s-6.6 0-8.4.5A3 3 0 0 0 1.5 6.4C1 8.2 1 12 1 12s0 3.8.5 5.6a3 3 0 0 0 2.1 2.1c1.8.5 8.4.5 8.4.5s6.6 0 8.4-.5a3 3 0 0 0 2.1-2.1C23 15.8 23 12 23 12ZM10 15.5v-7l6 3.5-6 3.5Z"/></svg>
+            YouTube
+          </a>
+          <a href="#LINK_TIKTOK" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 rounded-xl border border-neutral-800 hover:border-red-500/50 px-3.5 py-2.5 text-neutral-200 transition">
+            <svg class="w-4 h-4 text-red-400" viewBox="0 0 24 24" fill="currentColor"><path d="M19.6 6.4a4.8 4.8 0 0 1-3-3.4h-3.2v12.8a2.8 2.8 0 1 1-2-2.7V9.9a6 6 0 1 0 5.2 5.9V9.3a8 8 0 0 0 4.6 1.5V7.6c-.6 0-1.1-.5-1.6-1.2Z"/></svg>
+            TikTok
+          </a>
+          <a href="#LINK_LINKEDIN" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 rounded-xl border border-neutral-800 hover:border-red-500/50 px-3.5 py-2.5 text-neutral-200 transition">
+            <svg class="w-4 h-4 text-red-400" viewBox="0 0 24 24" fill="currentColor"><path d="M6.9 8.5H3.6V20h3.3V8.5ZM5.2 3.8a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8ZM20.4 13c0-3.1-1.7-4.8-4.3-4.8-1.9 0-2.9 1-3.4 1.8V8.5H10.5v11.5h3.2v-6.4c0-1.3.7-2.3 2.1-2.3 1.4 0 2 1.1 2 2.7V20h3.3V13Z"/></svg>
+            LinkedIn
+          </a>
         </div>
       </div>
     </div>
   </section>
 
   <!-- FAQ -->
-  <section id="faq" class="max-w-3xl mx-auto px-6 pb-16 reveal">
+  <section id="faq" class="relative z-10 max-w-3xl mx-auto px-6 pb-16 reveal">
     <h2 class="text-2xl md:text-3xl font-extrabold text-center mb-8">Dúvidas Frequentes</h2>
     <div class="space-y-3">
-      <details class="bg-neutral-900 border border-neutral-800 rounded-xl p-5 cursor-pointer">
+      <details class="bg-neutral-900/90 backdrop-blur-sm border border-neutral-800 rounded-xl p-5 cursor-pointer">
         <summary class="font-bold text-sm text-white">Quanto tempo dura um serviço de polimento ou higienização?</summary>
         <p class="text-neutral-400 text-sm mt-2 leading-relaxed">Serviços completos levam em média de 4 horas a 1 dia útil, dependendo do tamanho e estado do veículo.</p>
       </details>
-      <details class="bg-neutral-900 border border-neutral-800 rounded-xl p-5 cursor-pointer">
-        <summary class="font-bold text-sm text-white">Como recebo o orçamento exato para o meu carro?</summary>
-        <p class="text-neutral-400 text-sm mt-2 leading-relaxed">Basta simular o contato acima ou enviar o modelo e o ano do veículo pelo WhatsApp para passarmos o valor exato na hora.</p>
+      <details class="bg-neutral-900/90 backdrop-blur-sm border border-neutral-800 rounded-xl p-5 cursor-pointer">
+        <summary class="font-bold text-sm text-white">Como funciona a entrega da página pela WVM Lab?</summary>
+        <p class="text-neutral-400 text-sm mt-2 leading-relaxed">Até 3 dias úteis, com até 2 rodadas de ajustes, pagamento 50/50 e publicação na conta Vercel do cliente.</p>
       </details>
     </div>
   </section>
 
-  <!-- CTA PARA ESCOLHER ESTE MODELO E IR PARA CONTRATAÇÃO -->
-  <section class="max-w-6xl mx-auto px-6 py-12 reveal">
-    <div class="bg-neutral-900 border border-neutral-800 rounded-2xl p-6 md:p-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+  <!-- CTA WVM LAB -->
+  <section class="relative z-10 max-w-6xl mx-auto px-6 py-12 reveal">
+    <div class="bg-neutral-900/90 backdrop-blur-sm border border-neutral-800 rounded-2xl p-6 md:p-8 flex flex-col sm:flex-row items-center justify-between gap-4">
       <div>
         <p class="text-xs uppercase tracking-wider text-red-400 font-bold mb-1">Gostou desta estrutura?</p>
         <h3 class="text-xl font-bold text-white">Adapte este modelo para o seu negócio</h3>
         <p class="text-neutral-400 text-sm">Envie seu nome, comércio, fotos e textos para começarmos.</p>
       </div>
-      <a href="../index.html?modelo=Est%C3%A9tica%20Automotiva%20(Modelo%20Completo)#contato"
-         class="btn-brilho w-full sm:w-auto text-center bg-red-600 text-white font-extrabold px-6 py-3.5 rounded-xl shrink-0">
-        Quero este modelo
-      </a>
+      <div class="flex flex-wrap gap-3 w-full sm:w-auto">
+        <button type="button" data-wvm-hire="Estética Automotiva (Modelo Completo)"
+                class="btn-brilho flex-1 sm:flex-initial text-center bg-red-600 text-white font-extrabold px-6 py-3.5 rounded-xl cursor-pointer">
+          Quero este modelo
+        </button>
+        <a href="../index.html?modelo=Est%C3%A9tica%20Automotiva%20(Modelo%20Completo)#contato"
+           class="flex-1 sm:flex-initial text-center border border-neutral-700 hover:border-emerald-400 text-neutral-200 font-bold px-5 py-3.5 rounded-xl transition">
+          Ver na Vitrine
+        </a>
+      </div>
     </div>
   </section>
 
-  <footer class="text-center text-neutral-500 text-xs py-8 border-t border-neutral-900">
+  <footer class="relative z-10 text-center text-neutral-500 text-xs py-8 border-t border-neutral-900 bg-neutral-950/80 backdrop-blur-sm">
     © 2026 Apex Detailing • Desenvolvido por WVM Lab
   </footer>
 
-  <!-- BOTÃO FLUTUANTE INTERATIVO -->
-  <a href="#simulador" data-wpp="Olá! Gostaria de solicitar um orçamento de estética automotiva."
+  <!-- BOTÃO FLUTUANTE -->
+  <a href="#simulador" data-wpp="Solicitar orçamento de estética automotiva"
      aria-label="Simular WhatsApp"
      class="wpp-pulse fixed bottom-6 right-6 z-50 bg-emerald-500 hover:bg-emerald-400 text-neutral-950 font-extrabold px-5 py-3.5 rounded-full shadow-2xl flex items-center gap-2 transition-transform hover:scale-105">
     <span>Simular WhatsApp</span>
   </a>
 
-  <script>
-    const elementosReveal = document.querySelectorAll(".reveal");
+  <!-- LIGHTBOX DA GALERIA -->
+  <div id="autoLightbox" class="fixed inset-0 z-[110] hidden items-center justify-center bg-black/90 p-4" role="dialog" aria-modal="true">
+    <div class="relative max-w-3xl w-full rounded-2xl overflow-hidden border border-neutral-700 bg-neutral-950">
+      <button type="button" id="lbClose" aria-label="Fechar" class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-black/70 text-white cursor-pointer">✕</button>
+      <button type="button" id="lbPrev" aria-label="Anterior" class="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-black/70 text-white cursor-pointer">‹</button>
+      <button type="button" id="lbNext" aria-label="Próxima" class="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-black/70 text-white cursor-pointer">›</button>
+      <img id="lbImg" src="" alt="" class="w-full max-h-[75vh] object-cover" />
+      <p id="lbCaption" class="p-4 text-sm text-neutral-200 text-center bg-neutral-950"></p>
+    </div>
+  </div>
 
+  <!-- MODAL PADRÃO WVM LAB -->
+  <div id="wvmHireModal" class="fixed inset-0 z-[120] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="wvmModalTitle">
+    <div class="relative w-full max-w-lg rounded-3xl border border-emerald-500/25 bg-[#07110d] text-slate-100 p-6 sm:p-8 shadow-2xl">
+      <button type="button" id="wvmCloseModal" aria-label="Fechar" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-slate-200 flex items-center justify-center cursor-pointer">✕</button>
+      <div class="text-center space-y-1.5 mb-5">
+        <h2 id="wvmModalTitle" class="text-2xl sm:text-3xl font-bold text-white">Vamos tirar seu projeto do papel?</h2>
+        <p class="text-xs sm:text-sm text-slate-300">Preencha seus dados para iniciar o atendimento direto no WhatsApp.</p>
+        <p id="wvmSelectedModelBadge" class="inline-block text-xs font-semibold text-emerald-300 bg-emerald-500/15 border border-emerald-500/30 rounded-full px-3 py-1">Modelo selecionado: Estética Automotiva (Modelo Completo)</p>
+      </div>
+      <div class="rounded-2xl border border-emerald-500/25 bg-emerald-950/35 p-4 text-xs sm:text-sm space-y-1.5 mb-5">
+        <p>⚡ <strong class="text-white">Prazo:</strong> Até 3 dias úteis</p>
+        <p>✨ <strong class="text-white">Ajustes:</strong> Até 2 rodadas incluídas</p>
+        <p>💳 <strong class="text-white">Pagamento:</strong> 50% entrada + 50% na entrega</p>
+        <div class="flex flex-wrap items-center gap-2 pt-0.5">
+          <span>📩 <a href="mailto:contato.wvmlab@gmail.com" class="text-emerald-400 underline">contato.wvmlab@gmail.com</a></span>
+          <button type="button" id="wvmCopyEmailBtn" class="px-2 py-0.5 rounded bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-200 text-xs font-semibold cursor-pointer">Copiar</button>
+        </div>
+      </div>
+      <form id="wvmHireForm" class="space-y-3">
+        <input type="text" id="wvmClientName" required placeholder="Seu nome" class="w-full rounded-xl bg-[#040907] border border-white/15 px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400" />
+        <input type="text" id="wvmCompanyName" required placeholder="Nome da empresa ou produto" class="w-full rounded-xl bg-[#040907] border border-white/15 px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400" />
+        <input type="tel" id="wvmClientPhone" required placeholder="Seu WhatsApp (com DDD)" class="w-full rounded-xl bg-[#040907] border border-white/15 px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400" />
+        <p id="wvmHireFeedback" class="hidden text-xs text-amber-300 bg-amber-500/10 border border-amber-500/30 rounded-xl px-3 py-2"></p>
+        <button type="submit" class="w-full mt-2 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-400 hover:brightness-110 text-slate-950 font-extrabold py-3.5 text-sm shadow-lg shadow-emerald-500/25 transition cursor-pointer">Iniciar Contratação no WhatsApp</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const WVM_COMMERCIAL_WA = "5541985211280";
+    const WVM_EMAIL = "contato.wvmlab@gmail.com";
+
+    // Reveal
+    const elementosReveal = document.querySelectorAll(".reveal");
     function mostrarVisiveis() {
       const alturaJanela = window.innerHeight || document.documentElement.clientHeight;
       elementosReveal.forEach((el) => {
-        const rect = el.getBoundingClientRect();
-        if (rect.top < alturaJanela * 0.95) {
-          el.classList.add("ativo");
-        }
+        if (el.getBoundingClientRect().top < alturaJanela * 0.95) el.classList.add("ativo");
       });
     }
-
     if ("IntersectionObserver" in window) {
       const observer = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("ativo");
-            observer.unobserve(entry.target);
-          }
+          if (entry.isIntersecting) { entry.target.classList.add("ativo"); observer.unobserve(entry.target); }
         });
       }, { threshold: 0.02, rootMargin: "0px 0px -20px 0px" });
-
       elementosReveal.forEach((el) => observer.observe(el));
     }
-
     window.addEventListener("load", mostrarVisiveis);
     window.addEventListener("scroll", mostrarVisiveis, { passive: true });
     setTimeout(mostrarVisiveis, 250);
 
+    // Simulador WhatsApp
     function testarWhatsApp(textoBase) {
       const input = document.getElementById("whats-teste");
+      const studio = document.getElementById("studio-teste")?.value.trim() || "Apex Detailing";
+      const porte = document.getElementById("porte-teste")?.value || "Hatch / Sedan";
       const erro = document.getElementById("erro-whats-teste");
       const status = document.getElementById("status-simulador");
       const numeroLimpo = input.value.replace(/\D/g, "");
@@ -555,20 +683,86 @@
 
       erro.classList.add("hidden");
       const numeroComDDI = numeroLimpo.startsWith("55") ? numeroLimpo : "55" + numeroLimpo;
-      const url = `https://wa.me/${numeroComDDI}?text=${encodeURIComponent(textoBase)}`;
-      if (status) {
-        status.textContent = `Simulação pronta para o número ${input.value} com a mensagem: "${textoBase}"`;
-      }
+      const mensagem = `🚗 *${studio}*\n• *Assunto:* ${textoBase}\n• *Porte:* ${porte}`;
+      const url = `https://wa.me/${numeroComDDI}?text=${encodeURIComponent(mensagem)}`;
+      if (status) status.textContent = `Simulação pronta para ${input.value} (${porte}).`;
       window.open(url, "_blank", "noopener,noreferrer");
     }
 
     document.querySelectorAll("[data-wpp]").forEach((botao) => {
       botao.addEventListener("click", (e) => {
         e.preventDefault();
-        const mensagem = botao.getAttribute("data-wpp") || "Olá! Gostaria de solicitar um orçamento de estética automotiva.";
-        testarWhatsApp(mensagem);
+        testarWhatsApp(botao.getAttribute("data-wpp") || "Solicitar orçamento de estética automotiva");
       });
     });
+
+    // Lightbox
+    const FOTOS = [
+      { src: "https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=1200&q=85", cap: "Efeito hidrorrepelente 9H" },
+      { src: "https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?auto=format&fit=crop&w=1200&q=85", cap: "Polimento técnico espelhado" },
+      { src: "https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=1200&q=85", cap: "Higienização interna & hidratação" },
+      { src: "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1200&q=85", cap: "Proteção UV & selante" },
+      { src: "https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=1200&q=85", cap: "Rodas, pinças & faróis" },
+      { src: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=85", cap: "Acabamento de exposição" }
+    ];
+    let lbIdx = 0;
+    const lb = document.getElementById("autoLightbox");
+    const lbImg = document.getElementById("lbImg");
+    const lbCap = document.getElementById("lbCaption");
+    const renderLb = () => { lbImg.src = FOTOS[lbIdx].src; lbCap.textContent = FOTOS[lbIdx].cap; };
+    const openLb = (i) => { lbIdx = (i + FOTOS.length) % FOTOS.length; renderLb(); lb.classList.remove("hidden"); lb.classList.add("flex"); };
+    const closeLb = () => { lb.classList.add("hidden"); lb.classList.remove("flex"); };
+    document.querySelectorAll("[data-lightbox]").forEach((el) => el.addEventListener("click", () => openLb(Number(el.dataset.lightbox))));
+    document.getElementById("lbPrev").addEventListener("click", () => openLb(lbIdx - 1));
+    document.getElementById("lbNext").addEventListener("click", () => openLb(lbIdx + 1));
+    document.getElementById("lbClose").addEventListener("click", closeLb);
+    lb.addEventListener("click", (e) => { if (e.target === lb) closeLb(); });
+
+    // Modal WVM Lab
+    (() => {
+      const modal = document.getElementById("wvmHireModal");
+      const badge = document.getElementById("wvmSelectedModelBadge");
+      const form = document.getElementById("wvmHireForm");
+      const fb = document.getElementById("wvmHireFeedback");
+      let activeModel = document.body.dataset.wvmModel || "Estética Automotiva (Modelo Completo)";
+
+      const openModal = (m) => {
+        activeModel = m || activeModel;
+        badge.textContent = `Modelo selecionado: ${activeModel}`;
+        modal.classList.remove("hidden"); modal.classList.add("flex");
+        document.getElementById("wvmClientName").focus();
+      };
+      const closeModal = () => { modal.classList.add("hidden"); modal.classList.remove("flex"); fb.classList.add("hidden"); };
+
+      document.querySelectorAll("[data-wvm-hire]").forEach((el) => el.addEventListener("click", (e) => { e.preventDefault(); openModal(el.dataset.wvmHire); }));
+      document.getElementById("wvmCloseModal").addEventListener("click", closeModal);
+      modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") { closeLb(); closeModal(); }
+      });
+
+      document.getElementById("wvmCopyEmailBtn").addEventListener("click", async (e) => {
+        try { await navigator.clipboard.writeText(WVM_EMAIL); e.target.textContent = "Copiado!"; setTimeout(() => { e.target.textContent = "Copiar"; }, 1800); }
+        catch { e.target.textContent = WVM_EMAIL; }
+      });
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("wvmClientName").value.trim();
+        const comp = document.getElementById("wvmCompanyName").value.trim();
+        const dig = document.getElementById("wvmClientPhone").value.replace(/\D/g, "");
+        if (dig.length < 10) { fb.textContent = "Informe seu WhatsApp com DDD."; fb.classList.remove("hidden"); return; }
+        fb.classList.add("hidden");
+        const msg = [
+          "Olá Will! Quero contratar pela *WVM Lab*.",
+          `• *Modelo:* ${activeModel}`,
+          `• *Nome:* ${name}`,
+          `• *Empresa/Produto:* ${comp}`,
+          `• *WhatsApp:* ${dig}`
+        ].join("\n");
+        window.open(`https://wa.me/${WVM_COMMERCIAL_WA}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+      });
+    })();
   </script>
 </body>
 </html>

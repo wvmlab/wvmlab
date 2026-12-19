@@ -34,7 +34,7 @@ body {
 }
 
 /* =========================================================
-   FADE AMBIENTAL NO FUNDO DA PÁGINA & TRANSIÇÕES
+   FADE AMBIENTAL & GRADIL CONTÍNUO NO FUNDO DA PÁGINA
    ========================================================= */
 body::before {
   content: "";
@@ -48,6 +48,21 @@ body::before {
     radial-gradient(840px circle at 25% 82%, rgba(5, 150, 105, 0.10), transparent 60%);
 }
 
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.55;
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+  background-size: 60px 60px;
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.45) 65%, transparent 100%);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.45) 65%, transparent 100%);
+}
+
 header.topo,
 main,
 footer.rodape {
@@ -57,7 +72,7 @@ footer.rodape {
 
 .container {
   width: 100%;
-  max-width: 1100px;
+  max-width: 1180px;
   margin: 0 auto;
   padding: 0 20px;
 }
@@ -95,7 +110,6 @@ footer.rodape {
   color: var(--cor-primaria);
 }
 
-/* Controla a logo do cabeçalho (topo) */
 .logo img {
   height: clamp(58px, 7vw, 80px);
   max-width: none;
@@ -119,7 +133,6 @@ footer.rodape {
   }
 }
 
-/* Controla a logo do rodapé */
 .logo-rodape {
   height: clamp(130px, 16vw, 180px);
   max-width: 100%;
@@ -204,7 +217,6 @@ footer.rodape {
   box-shadow: 0 14px 30px -4px rgba(16, 185, 129, 0.75);
 }
 
-/* Efeito de reflexo passando no botão */
 .btn-glow::after {
   content: "";
   position: absolute;
@@ -333,38 +345,9 @@ footer.rodape {
 }
 
 .secao-alt {
-  background: var(--cor-superficie);
+  background: rgba(20, 25, 23, 0.86);
   border-top: 1px solid var(--cor-borda);
   border-bottom: 1px solid var(--cor-borda);
-}
-
-.secao::before,
-.secao::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 56px;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.secao::before {
-  top: 0;
-  background: linear-gradient(to bottom, var(--cor-fundo), transparent);
-}
-
-.secao::after {
-  bottom: 0;
-  background: linear-gradient(to top, var(--cor-fundo), transparent);
-}
-
-.secao-alt::before {
-  background: linear-gradient(to bottom, var(--cor-superficie), transparent);
-}
-
-.secao-alt::after {
-  background: linear-gradient(to top, var(--cor-superficie), transparent);
 }
 
 .secao > .container,
@@ -397,7 +380,7 @@ footer.rodape {
 
 .card {
   background: var(--cor-superficie);
-  padding: 32px;
+  padding: 28px;
   border-radius: var(--raio);
   border: 1px solid var(--cor-borda);
   box-shadow: var(--sombra-card);
@@ -423,14 +406,14 @@ footer.rodape {
 }
 
 .card h3 {
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   color: var(--cor-escura);
   margin-bottom: 10px;
 }
 
 .card p {
   color: var(--cor-texto-suave);
-  font-size: 0.96rem;
+  font-size: 0.93rem;
 }
 
 .grid-duplo {
@@ -650,44 +633,13 @@ input:focus {
 .card-acoes {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 20px;
+  gap: 8px;
+  margin-top: 18px;
 }
 
 .btn-sm {
-  padding: 9px 16px;
-  font-size: 0.9rem;
-}
-
-/* =========================================================
-   FUNDO SUTIL E ATALHO DE CONTRATAÇÃO NA SEÇÃO EXEMPLOS
-   ========================================================= */
-.exemplos-bg {
-  position: relative;
-  background-image:
-    linear-gradient(180deg, rgba(11, 14, 13, 0.92) 0%, rgba(20, 25, 23, 0.94) 100%),
-    url("https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1200&q=70");
-  background-size: cover;
-  background-position: center;
-}
-
-.exemplos-bg .container {
-  position: relative;
-  z-index: 1;
-}
-
-.exemplos-cta {
-  margin-top: 36px;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-}
-
-.exemplos-cta p {
-  color: var(--cor-texto-suave);
-  font-size: 0.98rem;
+  padding: 8px 13px;
+  font-size: 0.85rem;
 }
 
 /* Barra de filtros dinâmica */
@@ -719,7 +671,6 @@ input:focus {
   transform: translateY(-1px);
 }
 
-/* Animação suave de navegação e hover nos cards */
 .card-exemplo.escondido {
   display: none;
 }
@@ -731,9 +682,16 @@ input:focus {
 
 @media (prefers-reduced-motion: reduce) {
   body::before,
+  body::after,
   .filtro-btn,
   .card-exemplo,
   .card-exemplo .card-icone {
     transition: none;
+  }
+
+  body::after {
+    -webkit-mask-image: none;
+    mask-image: none;
+    opacity: 0.35;
   }
 }

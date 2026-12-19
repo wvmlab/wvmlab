@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mendes &amp; Rocha Advocacia | Modelo Simples R$ 250 — WVM Lab</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --ink: #0f172a; --gold: #b45309; --gold-soft: #d97706; }
+    body { font-family: 'Inter', sans-serif; background: #f8fafc; color: var(--ink); overflow-x: hidden; }
+    .font-serif-title { font-family: 'Playfair Display', serif; }
+    .font-editorial { font-family: 'Cormorant Garamond', serif; }
+
+    /* Animações de texto e entrada */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: var(--delay, 0ms);
+    }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+    .gold-text-flow {
+      background: linear-gradient(90deg, #f59e0b 0%, #fef3c7 45%, #d97706 75%, #f59e0b 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: goldFlow 6.5s linear infinite;
+    }
+    @keyframes goldFlow { to { background-position: 220% center; } }
+
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: tickerSlide 28s linear infinite;
+    }
+    .ticker-track:hover { animation-play-state: paused; }
+    @keyframes tickerSlide {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    .card-lift {
+      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+    .card-lift:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 34px -18px rgba(15, 23, 42, 0.35);
+      border-color: #d97706;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .gold-text-flow, .ticker-track { animation: none; }
+    }
+  </style>
+</head>
+<body class="antialiased" data-wvm-model="Advocacia Essencial (R$ 250)">
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200/90">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#topo" class="font-serif-title text-lg sm:text-xl font-bold tracking-tight text-slate-900">
+        Mendes &amp; Rocha <span class="text-amber-700 font-sans text-xs font-semibold uppercase tracking-widest ml-1">Advocacia</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+        <a href="#areas" class="hover:text-slate-900 transition">Áreas</a>
+        <a href="#escopo" class="hover:text-slate-900 transition">Escopo</a>
+        <a href="#simulador" class="hover:text-slate-900 transition">Simulador</a>
+        <a href="#localizacao" class="hover:text-slate-900 transition">Localização</a>
+        <a href="#faq" class="hover:text-slate-900 transition">FAQ</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <a href="#simulador" class="hidden sm:inline-flex text-sm font-semibold text-slate-700 hover:text-slate-900 px-3 py-2 rounded-lg transition">
+          Testar
+        </a>
+        <button type="button" data-wvm-hire="Advocacia Essencial (R$ 250)"
+                class="bg-slate-900 hover:bg-amber-700 text-white text-sm font-semibold px-4 py-2 rounded-lg transition cursor-pointer">
+          Contratar
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="topo" class="bg-gradient-to-br from-slate-950 via-slate-900 to-slate-800 text-white relative overflow-hidden">
+    <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-amber-500/10 blur-3xl"></div>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-24 grid md:grid-cols-12 gap-10 items-center relative z-10">
+      <div class="md:col-span-7 space-y-5 reveal is-visible">
+        <span class="inline-flex items-center gap-2 text-amber-300 text-xs uppercase tracking-[0.2em] font-semibold bg-amber-400/10 border border-amber-400/25 px-3 py-1 rounded-full">
+          OAB/PR • Modelo Essencial R$ 250
+        </span>
+        <h1 class="font-serif-title text-3xl sm:text-5xl lg:text-[3.35rem] font-bold leading-[1.1]">
+          Defesa jurídica <span class="gold-text-flow italic font-editorial text-4xl sm:text-6xl">clara, estratégica</span> e sem rodeios.
+        </h1>
+        <p class="text-slate-300 text-base sm:text-lg max-w-xl leading-relaxed">
+          Orientação objetiva em Direito Trabalhista, Civil, Empresarial e Família, com triagem estruturada no WhatsApp, sigilo sob LGPD e zero mensalidade de hospedagem.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="#simulador" class="bg-amber-600 hover:bg-amber-500 text-white font-semibold px-6 py-3 rounded-xl transition shadow-lg shadow-amber-900/35">
+            Testar no Meu WhatsApp
+          </a>
+          <button type="button" data-wvm-hire="Advocacia Essencial (R$ 250)"
+                  class="border border-slate-600 hover:border-amber-400 text-slate-100 font-medium px-6 py-3 rounded-xl transition cursor-pointer">
+            Contratar este Modelo
+          </button>
+        </div>
+        <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-lg text-left">
+          <div>
+            <p class="font-serif-title text-2xl font-bold text-amber-300">24h úteis</p>
+            <p class="text-xs text-slate-400">Devolutiva de triagem</p>
+          </div>
+          <div>
+            <p class="font-serif-title text-2xl font-bold text-white">100%</p>
+            <p class="text-xs text-slate-400">Digital ou presencial</p>
+          </div>
+          <div>
+            <p class="font-serif-title text-2xl font-bold text-emerald-300">R$ 0/mês</p>
+            <p class="text-xs text-slate-400">Hospedagem Vercel</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="md:col-span-5 reveal is-visible" style="--delay:120ms">
+        <div class="bg-slate-900/90 border border-white/10 rounded-2xl p-6 space-y-4 shadow-2xl">
+          <div class="flex items-center justify-between">
+            <h2 class="font-serif-title text-xl font-semibold text-amber-300">Triagem em 1 clique</h2>
+            <span class="text-[11px] font-semibold text-emerald-300 bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 rounded-full">Ativo</span>
+          </div>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            O cliente escolhe a área, informa a urgência e envia o resumo direto para o advogado responsável.
+          </p>
+          <ul class="text-sm text-slate-200 space-y-2 border-t border-white/10 pt-3">
+            <li>• Análise documental prévia e parecer objetivo</li>
+            <li>• Honorários claros por contrato (sem surpresas)</li>
+            <li>• Conta Vercel no e-mail do escritório</li>
+            <li>• Pagamento único de R$ 250</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Faixa contínua de credenciais -->
+    <div class="border-t border-white/10 bg-slate-950/70 py-3 overflow-hidden">
+      <div class="ticker-track text-xs uppercase tracking-[0.2em] text-amber-200/80 font-medium">
+        <span class="mx-6">Direito Trabalhista</span><span class="mx-2 text-amber-500">•</span>
+        <span class="mx-6">Contratos &amp; Cobranças</span><span class="mx-2 text-amber-500">•</span>
+        <span class="mx-6">Blindagem Empresarial</span><span class="mx-2 text-amber-500">•</span>
+        <span class="mx-6">Conformidade LGPD</span><span class="mx-2 text-amber-500">•</span>
+        <span class="mx-6">Mediação Extrajudicial</span><span class="mx-2 text-amber-500">•</span>
+        <span class="mx-6">Direito Trabalhista</span><span class="mx-2 text-amber-500">•</span>
+        <span class="mx-6">Contratos &amp; Cobranças</span><span class="mx-2 text-amber-500">•</span>
+        <span class="mx-6">Blindagem Empresarial</span><span class="mx-2 text-amber-500">•</span>
+        <span class="mx-6">Conformidade LGPD</span><span class="mx-2 text-amber-500">•</span>
+        <span class="mx-6">Mediação Extrajudicial</span><span class="mx-2 text-amber-500">•</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Áreas de Atuação -->
+  <section id="areas" class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-8 reveal">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-[0.2em] text-amber-700">Especialidades</p>
+        <h2 class="font-serif-title text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Áreas de Atuação</h2>
+      </div>
+      <p class="text-sm text-slate-500">Atuação consultiva, preventiva e contenciosa.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <article class="card-lift reveal bg-white border border-slate-200 rounded-2xl p-6">
+        <h3 class="font-serif-title font-bold text-xl text-slate-900">Direito Trabalhista</h3>
+        <p class="mt-2 text-sm text-slate-600 leading-relaxed">Consultoria preventiva, rescisões, políticas internas, acordos e defesa em reclamações.</p>
+      </article>
+      <article class="card-lift reveal bg-white border border-slate-200 rounded-2xl p-6" style="--delay:80ms">
+        <h3 class="font-serif-title font-bold text-xl text-slate-900">Direito Civil &amp; Contratos</h3>
+        <p class="mt-2 text-sm text-slate-600 leading-relaxed">Elaboração e revisão contratual, cobranças, indenizações, posse e notificações.</p>
+      </article>
+      <article class="card-lift reveal bg-white border border-slate-200 rounded-2xl p-6" style="--delay:160ms">
+        <h3 class="font-serif-title font-bold text-xl text-slate-900">Direito Empresarial</h3>
+        <p class="mt-2 text-sm text-slate-600 leading-relaxed">Estruturação societária, recuperação de crédito, governança e redução de passivos.</p>
+      </article>
+      <article class="card-lift reveal bg-white border border-slate-200 rounded-2xl p-6">
+        <h3 class="font-serif-title font-bold text-xl text-slate-900">LGPD &amp; Compliance</h3>
+        <p class="mt-2 text-sm text-slate-600 leading-relaxed">Adequação de políticas de privacidade, termos de uso, mapeamento de dados e incidentes.</p>
+      </article>
+      <article class="card-lift reveal bg-white border border-slate-200 rounded-2xl p-6" style="--delay:80ms">
+        <h3 class="font-serif-title font-bold text-xl text-slate-900">Consumidor &amp; Saúde</h3>
+        <p class="mt-2 text-sm text-slate-600 leading-relaxed">Defesa de clínicas e prestadores, negativa de cobertura, reajustes e medidas liminares.</p>
+      </article>
+      <article class="card-lift reveal bg-white border border-slate-200 rounded-2xl p-6" style="--delay:160ms">
+        <h3 class="font-serif-title font-bold text-xl text-slate-900">Família &amp; Sucessões</h3>
+        <p class="mt-2 text-sm text-slate-600 leading-relaxed">Inventários extrajudiciais, partilha, acordos consensuais e planejamento patrimonial.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Escopo de Atendimento & Informações Jurídicas -->
+  <section id="escopo" class="bg-slate-100/80 border-y border-slate-200 py-16 reveal">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-10">
+      <div class="max-w-2xl">
+        <p class="text-xs font-bold uppercase tracking-[0.2em] text-amber-700">Escopo &amp; Transparência</p>
+        <h2 class="font-serif-title text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Como funciona o atendimento jurídico</h2>
+        <p class="text-sm text-slate-600 mt-2">
+          Trabalhamos com delimitação clara de escopo antes da assinatura, respeitando o Código de Ética da OAB e a LGPD.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 space-y-2">
+          <span class="font-editorial italic text-2xl text-amber-700 font-bold">01. Triagem &amp; Conflito</span>
+          <h3 class="font-semibold text-slate-900">Diagnóstico inicial</h3>
+          <p class="text-sm text-slate-600">Verificação de urgência, prazos prescricionais e ausência de conflito de interesses.</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 space-y-2">
+          <span class="font-editorial italic text-2xl text-amber-700 font-bold">02. Parecer &amp; Escopo</span>
+          <h3 class="font-semibold text-slate-900">Estratégia definida</h3>
+          <p class="text-sm text-slate-600">Definição entre via extrajudicial, negociação ou medida judicial com proposta escrita.</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 space-y-2">
+          <span class="font-editorial italic text-2xl text-amber-700 font-bold">03. Execução &amp; Relato</span>
+          <h3 class="font-semibold text-slate-900">Acompanhamento contínuo</h3>
+          <p class="text-sm text-slate-600">Protocolos, audiências, despachos e relatórios periódicos em linguagem acessível.</p>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto bg-white rounded-2xl border border-slate-200">
+        <table class="w-full text-left text-sm">
+          <thead class="bg-slate-900 text-slate-100 text-xs uppercase tracking-wider">
+            <tr>
+              <th class="px-5 py-3.5">Frente</th>
+              <th class="px-5 py-3.5">O que está incluído</th>
+              <th class="px-5 py-3.5">Formato / Prazo</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 text-slate-700">
+            <tr>
+              <td class="px-5 py-3.5 font-semibold text-slate-900">Consultivo</td>
+              <td class="px-5 py-3.5">Análise de contratos, notificações, pareceres e adequação preventiva.</td>
+              <td class="px-5 py-3.5">Online ou presencial • 2 a 5 dias úteis</td>
+            </tr>
+            <tr>
+              <td class="px-5 py-3.5 font-semibold text-slate-900">Extrajudicial</td>
+              <td class="px-5 py-3.5">Acordos, atas, escrituras em cartório e mediação de conflitos.</td>
+              <td class="px-5 py-3.5">Híbrido • Conforme pauta das partes</td>
+            </tr>
+            <tr>
+              <td class="px-5 py-3.5 font-semibold text-slate-900">Contencioso</td>
+              <td class="px-5 py-3.5">Distribuição, defesas, recursos, sustentações e tutela de urgência.</td>
+              <td class="px-5 py-3.5">Tribunais estaduais, federais e TRT</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Simulador Interativo -->
+  <section id="simulador" class="bg-white border-b border-slate-200 py-16 reveal">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-8 items-start">
+      <div class="lg:col-span-7 space-y-4">
+        <p class="text-xs font-bold uppercase tracking-[0.2em] text-amber-700">Simulador ao vivo • WVM Lab</p>
+        <h2 class="font-serif-title text-2xl sm:text-3xl font-bold text-slate-900">
+          Teste como o cliente chega no seu WhatsApp
+        </h2>
+        <form id="advSimForm" class="space-y-4 bg-slate-50 border border-slate-200 rounded-2xl p-6">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="advPhone" class="block text-sm font-semibold text-slate-700 mb-1">Seu WhatsApp (com DDD) *</label>
+              <input id="advPhone" type="tel" inputmode="numeric" maxlength="15" placeholder="(41) 99999-9999" required
+                     class="w-full rounded-xl bg-white border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:border-amber-600" />
+            </div>
+            <div>
+              <label for="advOffice" class="block text-sm font-semibold text-slate-700 mb-1">Nome do escritório</label>
+              <input id="advOffice" type="text" placeholder="Mendes &amp; Rocha Advocacia"
+                     class="w-full rounded-xl bg-white border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:border-amber-600" />
+            </div>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="advArea" class="block text-sm font-semibold text-slate-700 mb-1">Área da triagem</label>
+              <select id="advArea" class="w-full rounded-xl bg-white border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:border-amber-600">
+                <option value="Direito Trabalhista">Direito Trabalhista</option>
+                <option value="Direito Civil & Contratos">Direito Civil &amp; Contratos</option>
+                <option value="Direito Empresarial">Direito Empresarial</option>
+                <option value="LGPD & Compliance">LGPD &amp; Compliance</option>
+                <option value="Consumidor & Saúde">Consumidor &amp; Saúde</option>
+                <option value="Família & Sucessões">Família &amp; Sucessões</option>
+              </select>
+            </div>
+            <div>
+              <label for="advMode" class="block text-sm font-semibold text-slate-700 mb-1">Modalidade</label>
+              <select id="advMode" class="w-full rounded-xl bg-white border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:border-amber-600">
+                <option value="Online (Videoconferência)">Online (Videoconferência)</option>
+                <option value="Presencial no escritório">Presencial no escritório</option>
+                <option value="Urgência / Prazo fatal">Urgência / Prazo fatal</option>
+              </select>
+            </div>
+          </div>
+          <p id="advFeedback" class="hidden text-sm font-medium text-amber-900 bg-amber-100 border border-amber-300 rounded-xl px-4 py-2.5"></p>
+          <div class="flex flex-col sm:flex-row gap-3 pt-1">
+            <button type="submit" class="flex-1 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 px-5 text-sm transition cursor-pointer">
+              Simular no Meu WhatsApp ↗
+            </button>
+            <button type="button" data-wvm-hire="Advocacia Essencial (R$ 250)"
+                    class="rounded-xl bg-slate-900 hover:bg-amber-700 text-amber-300 font-bold py-3 px-5 text-sm transition cursor-pointer">
+              Contratar na WVM Lab
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="lg:col-span-5 rounded-2xl overflow-hidden border border-slate-300 bg-[#0b141a] text-white shadow-xl">
+        <div class="bg-[#202c33] px-4 py-3 flex items-center justify-between text-xs">
+          <span id="advPreviewTitle" class="font-semibold">Mendes &amp; Rocha Advocacia</span>
+          <span class="text-emerald-400">prévia ao vivo</span>
+        </div>
+        <div class="p-5 min-h-[250px] flex flex-col justify-between">
+          <div class="rounded-2xl rounded-tr-sm bg-[#005c4b] p-4 text-sm shadow">
+            <pre id="advPreview" class="whitespace-pre-wrap font-sans leading-relaxed"></pre>
+          </div>
+          <a id="advDirectLink" href="#" target="_blank" rel="noopener noreferrer"
+             class="hidden mt-4 text-xs font-bold text-emerald-400 hover:underline self-end">
+            Abrir link wa.me ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Localização (Google Maps) + Redes Sociais -->
+  <section id="localizacao" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 reveal">
+    <div class="grid md:grid-cols-12 gap-6 items-stretch">
+      <div class="md:col-span-7 bg-white border border-slate-200 rounded-2xl p-6 flex flex-col justify-between gap-4">
+        <div class="space-y-1.5">
+          <p class="text-xs font-bold uppercase tracking-[0.2em] text-amber-700">Localização</p>
+          <h2 class="font-serif-title text-2xl font-bold text-slate-900">Sede Mendes &amp; Rocha</h2>
+          <!-- ENDEREÇO FICTÍCIO: troque com Ctrl+H -->
+          <p class="text-sm text-slate-600">Rua XV de Novembro, 980 — Conj. 504 • Centro, Curitiba - PR, 80060-000</p>
+          <p class="text-xs text-slate-500">Seg a Sex, 9h às 18h • Estacionamento conveniado ao lado.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <!-- LINK GOOGLE MAPS: substitua pela URL oficial do escritório se desejar -->
+          <a href="https://www.google.com/maps/search/?api=1&query=Rua+XV+de+Novembro,+980,+Centro,+Curitiba,+PR"
+             target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 rounded-xl bg-slate-900 hover:bg-amber-700 text-white text-sm font-semibold px-4 py-2.5 transition">
+            <span>📍 Abrir no Google Maps</span>
+            <span>↗</span>
+          </a>
+          <span class="text-xs text-slate-500">Rota direta no celular</span>
+        </div>
+      </div>
+
+      <div class="md:col-span-5 bg-white border border-slate-200 rounded-2xl p-6 flex flex-col justify-between gap-4">
+        <div class="space-y-1">
+          <p class="text-xs font-bold uppercase tracking-[0.2em] text-amber-700">Canais Oficiais</p>
+          <h3 class="font-serif-title text-2xl font-bold text-slate-900">Redes Sociais</h3>
+          <p class="text-xs text-slate-500">Cole os links oficiais no <code>href</code> com Ctrl+H.</p>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <!-- SOCIAL_LINKEDIN_ADV -->
+          <a href="#LINK_LINKEDIN" target="_blank" rel="noopener noreferrer"
+             class="flex items-center gap-2 rounded-xl border border-slate-200 hover:border-amber-600 px-3.5 py-2.5 text-sm font-medium text-slate-700 transition">
+            <svg class="w-4 h-4 text-amber-700 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M6.9 8.5H3.6V20h3.3V8.5ZM5.2 3.8a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8ZM20.4 13c0-3.1-1.7-4.8-4.3-4.8-1.9 0-2.9 1-3.4 1.8V8.5H10.5c0 .9 0 11.5 0 11.5h3.2v-6.4c0-.3 0-.7.1-.9.3-.7.9-1.4 2-1.4 1.4 0 2 1.1 2 2.7V20h3.3V13Z"/>
+            </svg>
+            <span>LinkedIn</span>
+          </a>
+          <!-- SOCIAL_INSTAGRAM_ADV -->
+          <a href="#LINK_INSTAGRAM" target="_blank" rel="noopener noreferrer"
+             class="flex items-center gap-2 rounded-xl border border-slate-200 hover:border-amber-600 px-3.5 py-2.5 text-sm font-medium text-slate-700 transition">
+            <svg class="w-4 h-4 text-amber-700 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/>
+            </svg>
+            <span>Instagram</span>
+          </a>
+          <!-- SOCIAL_YOUTUBE_ADV -->
+          <a href="#LINK_YOUTUBE" target="_blank" rel="noopener noreferrer"
+             class="flex items-center gap-2 rounded-xl border border-slate-200 hover:border-amber-600 px-3.5 py-2.5 text-sm font-medium text-slate-700 transition">
+            <svg class="w-4 h-4 text-amber-700 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M23 12s0-3.8-.5-5.6a3 3 0 0 0-2.1-2.1C18.6 3.8 12 3.8 12 3.8s-6.6 0-8.4.5A3 3 0 0 0 1.5 6.4C1 8.2 1 12 1 12s0 3.8.5 5.6a3 3 0 0 0 2.1 2.1c1.8.5 8.4.5 8.4.5s6.6 0 8.4-.5a3 3 0 0 0 2.1-2.1C23 15.8 23 12 23 12ZM10 15.5v-7l6 3.5-6 3.5Z"/>
+            </svg>
+            <span>YouTube</span>
+          </a>
+          <!-- SOCIAL_TIKTOK_ADV -->
+          <a href="#LINK_TIKTOK" target="_blank" rel="noopener noreferrer"
+             class="flex items-center gap-2 rounded-xl border border-slate-200 hover:border-amber-600 px-3.5 py-2.5 text-sm font-medium text-slate-700 transition">
+            <svg class="w-4 h-4 text-amber-700 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M19.6 6.4a4.8 4.8 0 0 1-3-3.4h-3.2v12.8a2.8 2.8 0 1 1-2-2.7V9.9a6 6 0 1 0 5.2 5.9V9.3a8 8 0 0 0 4.6 1.5V7.6c-.6 0-1.1-.5-1.6-1.2Z"/>
+            </svg>
+            <span>TikTok</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="max-w-4xl mx-auto px-4 sm:px-6 pb-14 space-y-3 reveal">
+    <h2 class="font-serif-title text-2xl font-bold text-slate-900">Dúvidas Frequentes</h2>
+    <details class="bg-white border border-slate-200 rounded-xl p-4">
+      <summary class="font-semibold cursor-pointer">O atendimento pode ser 100% online?</summary>
+      <p class="mt-2 text-sm text-slate-600">Sim. Reuniões por vídeo, envio de documentos e assinatura digital com validade jurídica.</p>
+    </details>
+    <details class="bg-white border border-slate-200 rounded-xl p-4">
+      <summary class="font-semibold cursor-pointer">Há garantia de resultado em processos?</summary>
+      <p class="mt-2 text-sm text-slate-600">Não. Conforme o Código de Ética da OAB, atuamos com obrigação de meio, técnica e transparência sobre riscos.</p>
+    </details>
+    <details class="bg-white border border-slate-200 rounded-xl p-4">
+      <summary class="font-semibold cursor-pointer">Como funciona a entrega da página pela WVM Lab?</summary>
+      <p class="mt-2 text-sm text-slate-600">Até 3 dias úteis, com até 2 rodadas de ajustes, 50% entrada + 50% na entrega e publicação na Vercel do escritório.</p>
+    </details>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-slate-950 text-slate-400 text-sm py-8 px-4">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p>© 2026 Mendes &amp; Rocha Advocacia — Modelo Essencial (R$ 250) por <span class="text-amber-400 font-semibold">WVM Lab</span>.</p>
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="https://www.google.com/maps/search/?api=1&query=Rua+XV+de+Novembro,+980,+Centro,+Curitiba,+PR" target="_blank" rel="noopener noreferrer" class="hover:text-amber-400 transition">Google Maps</a>
+        <button type="button" data-wvm-hire="Advocacia Essencial (R$ 250)" class="text-emerald-400 hover:underline cursor-pointer">Contratar modelo</button>
+        <a href="../index.html" class="hover:text-amber-400 transition">← Página Principal</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Padrão de Contratação WVM Lab -->
+  <div id="wvmHireModal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="wvmModalTitle">
+    <div class="relative w-full max-w-lg rounded-3xl border border-emerald-500/25 bg-[#07110d] text-slate-100 p-6 sm:p-8 shadow-2xl">
+      <button type="button" id="wvmCloseModal" aria-label="Fechar" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-slate-200 flex items-center justify-center cursor-pointer">✕</button>
+      <div class="text-center space-y-1.5 mb-5">
+        <h2 id="wvmModalTitle" class="text-2xl sm:text-3xl font-bold text-white">Vamos tirar seu projeto do papel?</h2>
+        <p class="text-xs sm:text-sm text-slate-300">Preencha seu nome ou empresa abaixo para iniciar o atendimento direto no WhatsApp.</p>
+        <p id="wvmSelectedModelBadge" class="inline-block text-xs font-semibold text-emerald-300 bg-emerald-500/15 border border-emerald-500/30 rounded-full px-3 py-1">Modelo selecionado: Advocacia Essencial (R$ 250)</p>
+      </div>
+      <div class="rounded-2xl border border-emerald-500/25 bg-emerald-950/35 p-4 text-xs sm:text-sm space-y-1.5 mb-5">
+        <p>⚡ <strong class="text-white">Prazo:</strong> Até 3 dias úteis</p>
+        <p>✨ <strong class="text-white">Ajustes:</strong> Até 2 rodadas incluídas</p>
+        <p>💳 <strong class="text-white">Pagamento:</strong> 50% entrada + 50% na entrega</p>
+        <div class="flex flex-wrap items-center gap-2 pt-0.5">
+          <span>📩 <strong class="text-white">Envio de fotos, textos e preços:</strong></span>
+          <a href="mailto:contato.wvmlab@gmail.com" class="text-emerald-400 underline">contato.wvmlab@gmail.com</a>
+          <button type="button" id="wvmCopyEmailBtn" class="px-2 py-0.5 rounded bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-200 text-xs font-semibold cursor-pointer">Copiar</button>
+        </div>
+      </div>
+      <form id="wvmHireForm" class="space-y-3">
+        <input type="text" id="wvmClientName" required placeholder="Seu nome" class="w-full rounded-xl bg-[#040907] border border-white/15 px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400" />
+        <input type="text" id="wvmCompanyName" required placeholder="Nome da empresa ou produto" class="w-full rounded-xl bg-[#040907] border border-white/15 px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400" />
+        <input type="tel" id="wvmClientPhone" required placeholder="Seu WhatsApp (com DDD)" class="w-full rounded-xl bg-[#040907] border border-white/15 px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400" />
+        <p id="wvmHireFeedback" class="hidden text-xs text-amber-300 bg-amber-500/10 border border-amber-500/30 rounded-xl px-3 py-2"></p>
+        <button type="submit" class="w-full mt-2 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-400 hover:brightness-110 text-slate-950 font-extrabold py-3.5 text-sm shadow-lg shadow-emerald-500/25 transition cursor-pointer">Iniciar Contratação no WhatsApp</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const WVM_COMMERCIAL_WA = '5541985211280';
+    const WVM_EMAIL = 'contato.wvmlab@gmail.com';
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-visible'); observer.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    // Simulador Advocacia
+    const phoneEl = document.getElementById('advPhone');
+    const officeEl = document.getElementById('advOffice');
+    const areaEl = document.getElementById('advArea');
+    const modeEl = document.getElementById('advMode');
+    const previewEl = document.getElementById('advPreview');
+    const titleEl = document.getElementById('advPreviewTitle');
+    const feedbackEl = document.getElementById('advFeedback');
+    const directLinkEl = document.getElementById('advDirectLink');
+
+    const buildMsg = () => [
+      `⚖️ *NOVA TRIAGEM — ${officeEl.value.trim() || 'Mendes & Rocha Advocacia'}*`,
+      ``,
+      `*Área:* ${areaEl.value}`,
+      `*Modalidade:* ${modeEl.value}`,
+      ``,
+      `_Simulação gerada pelo Modelo Essencial Advocacia (WVM Lab)._`
+    ].join('\n');
+
+    const syncPreview = () => {
+      titleEl.textContent = officeEl.value.trim() || 'Mendes & Rocha Advocacia';
+      previewEl.textContent = buildMsg();
+    };
+
+    phoneEl.addEventListener('input', (e) => {
+      let v = e.target.value.replace(/\D/g, '').slice(0, 11);
+      if (v.length > 6) v = `(${v.slice(0, 2)}) ${v.slice(2, 7)}-${v.slice(7)}`;
+      else if (v.length > 2) v = `(${v.slice(0, 2)}) ${v.slice(2)}`;
+      else if (v.length > 0) v = `(${v}`;
+      e.target.value = v;
+    });
+    officeEl.addEventListener('input', syncPreview);
+    areaEl.addEventListener('change', syncPreview);
+    modeEl.addEventListener('change', syncPreview);
+
+    document.getElementById('advSimForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      let digits = phoneEl.value.replace(/\D/g, '');
+      if (digits.length === 10 || digits.length === 11) digits = '55' + digits;
+      if (digits.length < 12) {
+        feedbackEl.textContent = 'Informe um número válido com DDD (ex: 41 99999-9999).';
+        feedbackEl.classList.remove('hidden');
+        phoneEl.focus();
+        return;
+      }
+      feedbackEl.classList.add('hidden');
+      const url = `https://wa.me/${digits}?text=${encodeURIComponent(buildMsg())}`;
+      directLinkEl.href = url;
+      directLinkEl.classList.remove('hidden');
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
+    syncPreview();
+
+    // Modal WVM Lab
+    (() => {
+      const modal = document.getElementById('wvmHireModal');
+      const closeBtn = document.getElementById('wvmCloseModal');
+      const badge = document.getElementById('wvmSelectedModelBadge');
+      const copyBtn = document.getElementById('wvmCopyEmailBtn');
+      const form = document.getElementById('wvmHireForm');
+      const feedback = document.getElementById('wvmHireFeedback');
+      let activeModel = document.body.dataset.wvmModel || 'Advocacia Essencial (R$ 250)';
+
+      const openModal = (model) => {
+        activeModel = model || activeModel;
+        badge.textContent = `Modelo selecionado: ${activeModel}`;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.getElementById('wvmClientName').focus();
+      };
+      const closeModal = () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        feedback.classList.add('hidden');
+      };
+
+      document.querySelectorAll('[data-wvm-hire]').forEach((el) => el.addEventListener('click', (e) => {
+        e.preventDefault();
+        openModal(el.dataset.wvmHire);
+      }));
+      closeBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal(); });
+
+      copyBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(WVM_EMAIL);
+          copyBtn.textContent = 'Copiado!';
+          setTimeout(() => { copyBtn.textContent = 'Copiar'; }, 1800);
+        } catch {
+          copyBtn.textContent = WVM_EMAIL;
+        }
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('wvmClientName').value.trim();
+        const company = document.getElementById('wvmCompanyName').value.trim();
+        const digits = document.getElementById('wvmClientPhone').value.replace(/\D/g, '');
+        if (digits.length < 10) {
+          feedback.textContent = 'Informe seu WhatsApp com DDD.';
+          feedback.classList.remove('hidden');
+          return;
+        }
+        feedback.classList.add('hidden');
+        const msg = [
+          'Olá Will! Quero contratar pela *WVM Lab*.',
+          `• *Modelo:* ${activeModel}`,
+          `• *Nome:* ${name}`,
+          `• *Empresa/Produto:* ${company}`,
+          `• *WhatsApp:* ${digits}`
+        ].join('\n');
+        window.open(`https://wa.me/${WVM_COMMERCIAL_WA}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+      });
+    })();
+  </script>
+</body>
+</html>
