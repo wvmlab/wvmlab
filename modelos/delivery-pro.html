@@ -121,12 +121,13 @@
 
     /* Shimmer animado nos títulos */
     .text-shimmer {
-      background: linear-gradient(90deg, #ffb703 0%, #ff5a1f 35%, #fff3d6 50%, #ff5a1f 65%, #ffb703 100%);
-      background-size: 220% auto;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: shimmer 5s linear infinite;
-    }
+  background: linear-gradient(90deg, #ffb703 0%, #ff5a1f 35%, #fff3d6 50%, #ff5a1f 65%, #ffb703 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 5s linear infinite;
+}
 
     @keyframes shimmer {
       to { background-position: 220% center; }
