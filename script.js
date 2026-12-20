@@ -84,33 +84,48 @@ btnLimparModelo?.addEventListener("click", () => {
   window.history.replaceState({}, "", urlLimpa);
 });
 
-// 4. Validação simples e envio do formulário para o WhatsApp
+// 4. Contratação direta no WhatsApp comercial da WVM Lab
+const WHATSAPP_WVM_COMERCIAL = "5541985211280";
+
 if (form) {
   form.addEventListener("submit", (evento) => {
     evento.preventDefault();
 
-    const nome = document.getElementById("nome").value.trim();
-    const empresa = document.getElementById("empresa").value.trim();
-    const whatsapp = document.getElementById("whatsapp").value.trim();
+    const nome = document.getElementById("nome")?.value.trim() || "";
+    const empresa = document.getElementById("empresa")?.value.trim() || "";
+    const whatsapp = document.getElementById("whatsapp")?.value.trim() || "";
+    const digitosWhatsapp = whatsapp.replace(/\D/g, "");
 
-    if (nome.length < 2 || empresa.length < 2 || whatsapp.length < 8) {
+    if (nome.length < 2 || empresa.length < 2 || digitosWhatsapp.length < 8) {
       if (retorno) {
-        retorno.textContent = "Por favor, informe seu nome, empresa e um WhatsApp válido.";
+        retorno.textContent = "Por favor, informe seu nome, empresa e um WhatsApp válido com DDD.";
         retorno.style.color = "#fca5a5";
       }
       return;
     }
 
-    const seuNumero = "5541985211280";
-    const linhaModelo = modeloEscolhido ? `\nModelo escolhido: *${modeloEscolhido}*` : "";
-    const mensagem = `Olá, WVM Lab! Me chamo ${nome}, sou da empresa/comércio *${empresa}* (WhatsApp: ${whatsapp}).${linhaModelo} Li os termos no site (até 3 dias / 50% entrada) e quero contratar minha página.`;
-    const url = "https://wa.me/" + seuNumero + "?text=" + encodeURIComponent(mensagem);
+    const modelo = modeloEscolhido || textoModelo?.textContent?.trim() || "A definir";
+    const mensagem = [
+      "Olá, WVM Lab! Quero iniciar a contratação:",
+      `• Nome: ${nome}`,
+      `• Empresa/Produto: ${empresa}`,
+      `• WhatsApp do cliente: ${whatsapp}`,
+      `• Modelo: ${modelo}`,
+    ].join("\n");
+
+    const url = `https://wa.me/${WHATSAPP_WVM_COMERCIAL}?text=${encodeURIComponent(mensagem)}`;
 
     if (retorno) {
-      retorno.textContent = "Abrindo seu WhatsApp...";
+      retorno.textContent =
+        "Atendimento direto com a equipe WVM Lab no WhatsApp — respondemos por ordem de chegada. Se preferir, envie fotos, textos e referências para contato.wvmlab@gmail.com.";
       retorno.style.color = "#34d399";
     }
-    window.open(url, "_blank", "noopener,noreferrer");
+
+    const janela = window.open(url, "_blank", "noopener,noreferrer");
+    if (!janela) {
+      window.location.href = url;
+    }
+
     form.reset();
     modeloEscolhido = "";
     renderizarModeloEscolhido();

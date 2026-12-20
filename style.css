@@ -695,3 +695,32 @@ input:focus {
     opacity: 0.35;
   }
 }
+.card-destaque-autonomia {
+      border-color: rgba(52, 211, 153, 0.55);
+      box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.2);
+    }
+
+    .card-topo {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .selo-autonomia {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: var(--cor-destaque);
+      white-space: nowrap;
+    }
+    .card-exemplo .card-acoes .btn-sm {
+  white-space: nowrap;
+  font-size: 0.78rem;
+  padding: 6px 10px;
+}
