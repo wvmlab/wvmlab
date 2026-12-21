@@ -55,7 +55,9 @@ function renderizarModeloEscolhido(mensagemExtra = "") {
     caixaModelo.classList.add("ativo");
     caixaModelo.dataset.modeloSelecionado = modeloEscolhido;
     if (retorno) {
-      retorno.textContent = mensagemExtra || `Modelo selecionado: ${modeloEscolhido}. Preencha seus dados abaixo para enviar.`;
+      retorno.textContent =
+        mensagemExtra ||
+        `Modelo selecionado: ${modeloEscolhido}. Preencha seus dados abaixo para enviar.`;
       retorno.style.color = "#34d399";
     }
   } else {
@@ -71,7 +73,9 @@ document.addEventListener("click", (e) => {
   const btn = e.target.closest(".btn-selecionar-modelo");
   if (!btn) return;
   modeloEscolhido = (btn.dataset.modelo || "").trim();
-  renderizarModeloEscolhido(`Modelo selecionado: ${modeloEscolhido}. Preencha seus dados para enviar.`);
+  renderizarModeloEscolhido(
+    `Modelo selecionado: ${modeloEscolhido}. Preencha seus dados para enviar.`
+  );
   document.getElementById("contato")?.scrollIntoView({ behavior: "smooth" });
   document.getElementById("nome")?.focus({ preventScroll: true });
 });
@@ -98,19 +102,20 @@ if (form) {
 
     if (nome.length < 2 || empresa.length < 2 || digitosWhatsapp.length < 8) {
       if (retorno) {
-        retorno.textContent = "Por favor, informe seu nome, empresa e um WhatsApp válido com DDD.";
+        retorno.textContent =
+          "Por favor, informe seu nome, empresa e um WhatsApp válido com DDD.";
         retorno.style.color = "#fca5a5";
       }
       return;
     }
 
-    const modelo = modeloEscolhido || textoModelo?.textContent?.trim() || "A definir";
+    const modelo = modeloEscolhido || "A definir";
     const mensagem = [
       "Olá, WVM Lab! Quero iniciar a contratação:",
       `• Nome: ${nome}`,
       `• Empresa/Produto: ${empresa}`,
       `• WhatsApp do cliente: ${whatsapp}`,
-      `• Modelo: ${modelo}`,
+      `• Modelo: ${modelo}`
     ].join("\n");
 
     const url = `https://wa.me/${WHATSAPP_WVM_COMERCIAL}?text=${encodeURIComponent(mensagem)}`;
@@ -216,12 +221,16 @@ if (canvas && heroSection) {
     criarGrade();
   }
 
-  heroSection.addEventListener("pointermove", (e) => {
-    const rect = heroSection.getBoundingClientRect();
-    ponteiro.x = e.clientX - rect.left;
-    ponteiro.y = e.clientY - rect.top;
-    ponteiro.ativo = true;
-  }, { passive: true });
+  heroSection.addEventListener(
+    "pointermove",
+    (e) => {
+      const rect = heroSection.getBoundingClientRect();
+      ponteiro.x = e.clientX - rect.left;
+      ponteiro.y = e.clientY - rect.top;
+      ponteiro.ativo = true;
+    },
+    { passive: true }
+  );
 
   heroSection.addEventListener("pointerleave", () => {
     ponteiro.ativo = false;
@@ -288,9 +297,10 @@ if (canvas && heroSection) {
       const brilho = ponteiro.ativo
         ? Math.max(0, 1 - Math.hypot(p.x - ponteiro.x, p.y - ponteiro.y) / raioInteracao)
         : 0;
-      ctx.fillStyle = brilho > 0.05
-        ? `rgba(16, 185, 129, ${(0.35 + brilho * 0.65).toFixed(3)})`
-        : "rgba(16, 185, 129, 0.35)";
+      ctx.fillStyle =
+        brilho > 0.05
+          ? `rgba(16, 185, 129, ${(0.35 + brilho * 0.65).toFixed(3)})`
+          : "rgba(16, 185, 129, 0.35)";
       ctx.beginPath();
       ctx.arc(p.x, p.y, 1.6 + brilho * 1.8, 0, Math.PI * 2);
       ctx.fill();
@@ -301,12 +311,15 @@ if (canvas && heroSection) {
     }
   }
 
-  const obsHero = new IntersectionObserver((entries) => {
-    heroVisivel = entries[0]?.isIntersecting ?? true;
-    if (heroVisivel && !reduzirMovimento && !rafId) {
-      rafId = requestAnimationFrame(desenharMalha);
-    }
-  }, { threshold: 0.02 });
+  const obsHero = new IntersectionObserver(
+    (entries) => {
+      heroVisivel = entries[0]?.isIntersecting ?? true;
+      if (heroVisivel && !reduzirMovimento && !rafId) {
+        rafId = requestAnimationFrame(desenharMalha);
+      }
+    },
+    { threshold: 0.02 }
+  );
   obsHero.observe(heroSection);
 
   desenharMalha();

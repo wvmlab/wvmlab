@@ -2,15 +2,15 @@
    VARIÁVEIS DO TEMA (mude aqui para personalizar cada cliente)
    ========================================================= */
 :root {
-  --cor-primaria: #10b981;          /* Verde esmeralda vibrante */
-  --cor-primaria-hover: #059669;    /* Verde mais escuro no hover */
-  --cor-destaque: #34d399;          /* Verde claro para degradê */
-  --cor-fundo: #0b0e0d;             /* Fundo principal (preto/cinza bem escuro) */
-  --cor-superficie: #141917;        /* Fundo dos cartões (cinza chumbo) */
-  --cor-escura: #f8fafc;            /* Títulos claros para leitura no escuro */
-  --cor-texto: #e2e8f0;             /* Texto principal claro */
-  --cor-texto-suave: #94a3b8;       /* Subtítulos em cinza médio */
-  --cor-borda: #1e2623;             /* Bordas sutis em cinza-esverdeado */
+  --cor-primaria: #10b981;
+  --cor-primaria-hover: #059669;
+  --cor-destaque: #34d399;
+  --cor-fundo: #0b0e0d;
+  --cor-superficie: #141917;
+  --cor-escura: #f8fafc;
+  --cor-texto: #e2e8f0;
+  --cor-texto-suave: #94a3b8;
+  --cor-borda: #1e2623;
   --raio: 12px;
   --sombra-card: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
 }
@@ -33,9 +33,19 @@ body {
   overflow-x: hidden;
 }
 
-/* =========================================================
-   FADE AMBIENTAL & GRADIL CONTÍNUO NO FUNDO DA PÁGINA
-   ========================================================= */
+/* Barra de progresso de leitura no topo */
+.leitura-progresso {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  z-index: 200;
+  background: linear-gradient(90deg, var(--cor-primaria), var(--cor-destaque));
+  transition: width 0.12s linear;
+}
+
+/* Fade ambiental & gradil contínuo no fundo da página */
 body::before {
   content: "";
   position: fixed;
@@ -77,9 +87,7 @@ footer.rodape {
   padding: 0 20px;
 }
 
-/* =========================================================
-   CABEÇALHO E MENU RESPONSIVO
-   ========================================================= */
+/* Cabeçalho e menu responsivo */
 .topo {
   position: sticky;
   top: 0;
@@ -104,10 +112,6 @@ footer.rodape {
   color: var(--cor-escura);
   text-decoration: none;
   letter-spacing: -0.5px;
-}
-
-.logo span {
-  color: var(--cor-primaria);
 }
 
 .logo img {
@@ -157,8 +161,21 @@ footer.rodape {
   transition: color 0.2s ease;
 }
 
-.menu a:not(.btn):hover {
-  color: var(--cor-primaria);
+.menu a:not(.btn):hover,
+.menu a:not(.btn).ativo-nav {
+  color: var(--cor-destaque);
+  position: relative;
+}
+
+.menu a:not(.btn).ativo-nav::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--cor-primaria);
 }
 
 .menu-toggle {
@@ -179,9 +196,7 @@ footer.rodape {
   transition: 0.3s ease;
 }
 
-/* =========================================================
-   BOTÕES E ANIMAÇÕES DE INTERAÇÃO
-   ========================================================= */
+/* Botões */
 .btn {
   position: relative;
   display: inline-flex;
@@ -224,12 +239,7 @@ footer.rodape {
   left: -100%;
   width: 60%;
   height: 100%;
-  background: linear-gradient(
-    120deg,
-    transparent,
-    rgba(255, 255, 255, 0.35),
-    transparent
-  );
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.35), transparent);
   transition: left 0.55s ease;
 }
 
@@ -261,9 +271,16 @@ footer.rodape {
   transform: translateY(-3px);
 }
 
-/* =========================================================
-   HERO (DOBRA PRINCIPAL)
-   ========================================================= */
+.btn-sm {
+  padding: 8px 13px;
+  font-size: 0.85rem;
+}
+
+.btn-selecionar-modelo {
+  cursor: pointer;
+}
+
+/* Hero */
 .hero {
   position: relative;
   overflow: hidden;
@@ -335,9 +352,7 @@ footer.rodape {
   flex-wrap: wrap;
 }
 
-/* =========================================================
-   SEÇÕES, CARDS E GRID RESPONSIVO
-   ========================================================= */
+/* Seções, trilhas e cards */
 .secao {
   position: relative;
   overflow: hidden;
@@ -348,12 +363,6 @@ footer.rodape {
   background: rgba(20, 25, 23, 0.86);
   border-top: 1px solid var(--cor-borda);
   border-bottom: 1px solid var(--cor-borda);
-}
-
-.secao > .container,
-.secao-alt > .container {
-  position: relative;
-  z-index: 1;
 }
 
 .secao-header {
@@ -372,10 +381,89 @@ footer.rodape {
   color: var(--cor-texto-suave);
 }
 
+.trilha-passos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.passo-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: var(--raio);
+  background: rgba(16, 185, 129, 0.06);
+  border: 1px solid rgba(16, 185, 129, 0.22);
+  font-size: 0.9rem;
+  color: var(--cor-texto);
+  text-align: left;
+}
+
+.passo-num {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 0.82rem;
+  background: var(--cor-primaria);
+  color: #052e16;
+}
+
+.exemplos-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-bottom: 2rem;
+}
+
+.filtro-btn {
+  background: rgba(255, 255, 255, 0.04);
+  color: #d4d4d8;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  padding: 0.45rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.filtro-btn:hover,
+.filtro-btn.ativo {
+  background: #10b981;
+  color: #06281e;
+  border-color: #10b981;
+  transform: translateY(-1px);
+}
+
 .grid-cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 24px;
+}
+
+.exemplos-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .exemplos-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .exemplos-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 .card {
@@ -392,6 +480,54 @@ footer.rodape {
   border-color: var(--cor-primaria);
 }
 
+.card-exemplo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  backdrop-filter: blur(4px);
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.card-exemplo:hover,
+.card-exemplo:focus-within {
+  transform: translateY(-6px);
+  border-color: rgba(16, 185, 129, 0.55);
+  box-shadow: 0 18px 34px -14px rgba(0, 0, 0, 0.45);
+}
+
+.card-exemplo.escondido {
+  display: none;
+}
+
+.card-destaque-autonomia {
+  border-color: rgba(52, 211, 153, 0.55);
+  box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.2);
+}
+
+.card-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.selo-autonomia {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  color: var(--cor-destaque);
+  white-space: nowrap;
+}
+
 .card-icone {
   display: inline-flex;
   align-items: center;
@@ -403,6 +539,12 @@ footer.rodape {
   color: var(--cor-primaria);
   font-weight: 800;
   margin-bottom: 18px;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
+}
+
+.card-exemplo:hover .card-icone,
+.card-exemplo:focus-within .card-icone {
+  transform: translateX(4px) scale(1.04);
 }
 
 .card h3 {
@@ -414,6 +556,29 @@ footer.rodape {
 .card p {
   color: var(--cor-texto-suave);
   font-size: 0.93rem;
+}
+
+.card-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.card-exemplo .card-acoes .btn-sm {
+  white-space: nowrap;
+  font-size: 0.78rem;
+  padding: 6px 10px;
+}
+
+.card-exemplo .card-acoes :is(a, button) {
+  transition: transform 0.25s ease, opacity 0.25s ease, filter 0.25s ease;
+}
+
+.card-exemplo:hover .card-acoes :is(a, button):hover,
+.card-exemplo .card-acoes :is(a, button):focus-visible {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
 }
 
 .grid-duplo {
@@ -456,9 +621,7 @@ footer.rodape {
   color: var(--cor-escura);
 }
 
-/* =========================================================
-   CONTATO E RODAPÉ
-   ========================================================= */
+/* Contato, formulário e rodapé */
 .box-contato {
   max-width: 560px;
   margin: 0 auto;
@@ -527,6 +690,42 @@ footer.rodape {
   color: #052e16;
 }
 
+.modelo-selecionado-box {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  border-radius: var(--raio);
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  font-size: 0.9rem;
+  text-align: left;
+}
+
+.modelo-selecionado-box.ativo {
+  display: flex;
+}
+
+.btn-limpar-modelo {
+  flex-shrink: 0;
+  background: transparent;
+  color: var(--cor-destaque);
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  border-radius: 8px;
+  padding: 5px 11px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-limpar-modelo:hover {
+  background: var(--cor-primaria);
+  color: #052e16;
+}
+
 form {
   display: flex;
   flex-direction: column;
@@ -559,6 +758,11 @@ input:focus {
   box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
 }
 
+:is(a, button, input):focus-visible {
+  outline: 2px solid var(--cor-destaque);
+  outline-offset: 2px;
+}
+
 .retorno {
   margin-top: 14px;
   font-weight: 600;
@@ -572,9 +776,6 @@ input:focus {
   font-size: 0.9rem;
 }
 
-/* =========================================================
-   ANIMAÇÃO DE ENTRADA AO ROLAR (SCROLL REVEAL)
-   ========================================================= */
 .revelar {
   opacity: 0;
   transform: translateY(24px);
@@ -586,9 +787,6 @@ input:focus {
   transform: translateY(0);
 }
 
-/* =========================================================
-   AJUSTES PARA CELULAR (RESPONSIVIDADE MOBILE)
-   ========================================================= */
 @media (max-width: 768px) {
   .menu-toggle {
     display: flex;
@@ -627,65 +825,15 @@ input:focus {
   }
 }
 
-/* =========================================================
-   BOTÕES DOS EXEMPLOS DENTRO DOS CARDS
-   ========================================================= */
-.card-acoes {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 18px;
-}
-
-.btn-sm {
-  padding: 8px 13px;
-  font-size: 0.85rem;
-}
-
-/* Barra de filtros dinâmica */
-.exemplos-filtros {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.6rem;
-  margin-bottom: 2rem;
-}
-
-.filtro-btn {
-  background: rgba(255, 255, 255, 0.04);
-  color: #d4d4d8;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 999px;
-  padding: 0.45rem 1rem;
-  font-size: 0.85rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.25s ease;
-}
-
-.filtro-btn:hover,
-.filtro-btn.ativo {
-  background: #10b981;
-  color: #06281e;
-  border-color: #10b981;
-  transform: translateY(-1px);
-}
-
-.card-exemplo.escondido {
-  display: none;
-}
-
-.card-exemplo:hover,
-.card-exemplo:focus-within {
-  border-color: rgba(16, 185, 129, 0.55);
-}
-
 @media (prefers-reduced-motion: reduce) {
   body::before,
   body::after,
   .filtro-btn,
   .card-exemplo,
-  .card-exemplo .card-icone {
+  .card-exemplo .card-icone,
+  .card-exemplo .card-acoes :is(a, button),
+  .btn-limpar-modelo,
+  .leitura-progresso {
     transition: none;
   }
 
@@ -694,33 +842,4 @@ input:focus {
     mask-image: none;
     opacity: 0.35;
   }
-}
-.card-destaque-autonomia {
-      border-color: rgba(52, 211, 153, 0.55);
-      box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.2);
-    }
-
-    .card-topo {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .selo-autonomia {
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      padding: 4px 9px;
-      border-radius: 999px;
-      background: rgba(16, 185, 129, 0.16);
-      border: 1px solid rgba(52, 211, 153, 0.45);
-      color: var(--cor-destaque);
-      white-space: nowrap;
-    }
-    .card-exemplo .card-acoes .btn-sm {
-  white-space: nowrap;
-  font-size: 0.78rem;
-  padding: 6px 10px;
 }

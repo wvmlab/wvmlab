@@ -7,191 +7,6 @@
   <title>WVM Lab | Sites, Landing Pages &amp; Software</title>
 
   <link rel="stylesheet" href="style.css" />
-
-  <style>
-    /* Barra de progresso de leitura no topo */
-    .leitura-progresso {
-      position: fixed;
-      top: 0;
-      left: 0;
-      height: 3px;
-      width: 0%;
-      z-index: 200;
-      background: linear-gradient(90deg, var(--cor-primaria), var(--cor-destaque));
-      transition: width 0.12s linear;
-    }
-
-    /* Destaque sutil do link ativo na navegação */
-    .menu a:not(.btn).ativo-nav {
-      color: var(--cor-destaque);
-      position: relative;
-    }
-
-    .menu a:not(.btn).ativo-nav::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: -6px;
-      height: 2px;
-      border-radius: 999px;
-      background: var(--cor-primaria);
-    }
-
-    /* Trilha didática em 3 passos */
-    .trilha-passos {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-
-    .passo-item {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 12px 16px;
-      border-radius: var(--raio);
-      background: rgba(16, 185, 129, 0.06);
-      border: 1px solid rgba(16, 185, 129, 0.22);
-      font-size: 0.9rem;
-      color: var(--cor-texto);
-      text-align: left;
-    }
-
-    .passo-num {
-      flex-shrink: 0;
-      width: 28px;
-      height: 28px;
-      border-radius: 999px;
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 0.82rem;
-      background: var(--cor-primaria);
-      color: #052e16;
-    }
-
-    /* Selo do modelo selecionado no formulário */
-    .modelo-selecionado-box {
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 14px;
-      margin-bottom: 16px;
-      border-radius: var(--raio);
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.45);
-      font-size: 0.9rem;
-      text-align: left;
-    }
-
-    .modelo-selecionado-box.ativo {
-      display: flex;
-    }
-
-    .btn-limpar-modelo {
-      flex-shrink: 0;
-      background: transparent;
-      color: var(--cor-destaque);
-      border: 1px solid rgba(52, 211, 153, 0.45);
-      border-radius: 8px;
-      padding: 5px 11px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background-color 0.2s ease, color 0.2s ease;
-    }
-
-    .btn-limpar-modelo:hover {
-      background: var(--cor-primaria);
-      color: #052e16;
-    }
-
-    /* Grade responsiva simétrica (4 colunas x 2 linhas no desktop) */
-    .exemplos-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.5rem;
-    }
-
-    @media (min-width: 640px) {
-      .exemplos-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (min-width: 1024px) {
-      .exemplos-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-      }
-    }
-
-    /* Animação de navegação, hover e foco nos quadros de exemplo */
-    .card-exemplo {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      backdrop-filter: blur(4px);
-      transition:
-        transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-        border-color 0.35s ease,
-        box-shadow 0.35s ease;
-    }
-
-    .card-exemplo:hover,
-    .card-exemplo:focus-within {
-      transform: translateY(-6px);
-      box-shadow: 0 18px 34px -14px rgba(0, 0, 0, 0.45);
-    }
-
-    .card-exemplo .card-icone {
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
-    }
-
-    .card-exemplo:hover .card-icone,
-    .card-exemplo:focus-within .card-icone {
-      transform: translateX(4px) scale(1.04);
-    }
-
-    .card-exemplo .card-acoes {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 16px;
-    }
-
-    .card-exemplo .card-acoes :is(a, button) {
-      transition: transform 0.25s ease, opacity 0.25s ease, filter 0.25s ease;
-    }
-
-    .card-exemplo:hover .card-acoes :is(a, button):hover,
-    .card-exemplo .card-acoes :is(a, button):focus-visible {
-      transform: translateY(-2px);
-      filter: brightness(1.08);
-    }
-
-    .btn-selecionar-modelo {
-      cursor: pointer;
-    }
-
-    :is(a, button, input):focus-visible {
-      outline: 2px solid var(--cor-destaque);
-      outline-offset: 2px;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .leitura-progresso,
-      .card-exemplo,
-      .card-exemplo .card-icone,
-      .card-exemplo .card-acoes :is(a, button),
-      .btn-limpar-modelo {
-        transition: none;
-      }
-    }
-  </style>
 </head>
 <body>
   <div class="leitura-progresso" id="leitura-progresso" aria-hidden="true"></div>
@@ -315,7 +130,7 @@
         </div>
 
         <div class="exemplos-grid">
-          <!-- NICHO 1: BARBEARIA -->
+          <!-- M1: BARBEARIA -->
           <article class="card card-exemplo revelar" data-categoria="agendamento">
             <div>
               <div class="card-icone">01</div>
@@ -325,11 +140,11 @@
             <div class="card-acoes">
               <a href="modelos/barbearia-express.html" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Simples</a>
               <a href="modelos/barbearia-pro.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Completo</a>
-              <button type="button" class="btn btn-primary btn-sm btn-selecionar-modelo" data-modelo="Barbearia">Quero este modelo</button>
+              <button type="button" class="btn btn-primary btn-sm btn-selecionar-modelo" data-modelo="M1 - Barbearia">Quero este modelo</button>
             </div>
           </article>
 
-          <!-- NICHO 2: ESTÉTICA AUTOMOTIVA -->
+          <!-- M2: ESTÉTICA AUTOMOTIVA -->
           <article class="card card-exemplo revelar" data-categoria="agendamento">
             <div>
               <div class="card-icone">02</div>
@@ -339,11 +154,11 @@
             <div class="card-acoes">
               <a href="modelos/automotiva-express.html" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Simples</a>
               <a href="modelos/automotiva-pro.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Completo</a>
-              <button type="button" class="btn btn-primary btn-sm btn-selecionar-modelo" data-modelo="Estética Automotiva Pro (R$ 450)">Quero este modelo</button>
+              <button type="button" class="btn btn-primary btn-sm btn-selecionar-modelo" data-modelo="M2 - Estética Automotiva Pro (R$ 450)">Quero este modelo</button>
             </div>
           </article>
 
-          <!-- NICHO 3: PRODUTOS / LOJA -->
+          <!-- M3: PRODUTOS / LOJA -->
           <article class="card card-exemplo revelar" data-categoria="varejo-saude">
             <div>
               <div class="card-icone">03</div>
@@ -353,11 +168,11 @@
             <div class="card-acoes">
               <a href="modelos/produtos-simples.html" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Simples</a>
               <a href="modelos/produtos-pro.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Completo</a>
-              <button type="button" class="btn btn-primary btn-sm btn-selecionar-modelo" data-modelo="Loja & Produtos">Quero este modelo</button>
+              <button type="button" class="btn btn-primary btn-sm btn-selecionar-modelo" data-modelo="M3 - Loja & Produtos">Quero este modelo</button>
             </div>
           </article>
 
-          <!-- NICHO 4: CLÍNICA & ESTÉTICA -->
+          <!-- M4: CLÍNICA & ESTÉTICA -->
           <article class="card card-exemplo revelar" data-categoria="varejo-saude">
             <div>
               <div class="card-icone">04</div>
@@ -365,13 +180,13 @@
               <p>Ideal para atendimento com hora marcada, protocolos, galeria ampliável e agendamento no WhatsApp.</p>
             </div>
             <div class="card-acoes">
-              <a href="modelos/delivery-pro.html" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Simples</a>
-              <a href="modelos/pig-happy-csv.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Autonomia (R$ 450)</a>
-              <button type="button" class="btn btn-primary btn-sm btn-selecionar-modelo" data-modelo="Delivery Pro — Autonomia do Dono (R$ 450)">Quero este modelo</button>
+              <a href="#contato" class="btn btn-ghost btn-sm">Simples</a>
+              <a href="#contato" class="btn btn-outline btn-sm">Completo</a>
+              <button type="button" class="btn btn-primary btn-sm btn-selecionar-modelo" data-modelo="M4 - Clínica & Estética">Quero este modelo</button>
             </div>
           </article>
 
-          <!-- NICHO 5: ACADEMIA -->
+          <!-- M5: ACADEMIA -->
           <article class="card card-exemplo revelar" data-categoria="agendamento">
             <div>
               <div class="card-icone">05</div>
@@ -381,11 +196,11 @@
             <div class="card-acoes">
               <a href="modelos/academia-express.html" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Simples</a>
               <a href="modelos/academia-completo.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Completo</a>
-              <button type="button" class="btn btn-primary btn-sm btn-selecionar-modelo" data-modelo="Academia">Quero este modelo</button>
+              <button type="button" class="btn btn-primary btn-sm btn-selecionar-modelo" data-modelo="M5 - Academia">Quero este modelo</button>
             </div>
           </article>
 
-          <!-- NICHO 6: DELIVERY PRO -->
+          <!-- M6: DELIVERY PRO -->
           <article class="card card-exemplo card-destaque-autonomia revelar" data-categoria="varejo-saude">
             <div>
               <div class="card-topo">
@@ -398,11 +213,11 @@
             <div class="card-acoes">
               <a href="modelos/delivery-pro.html" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Simples</a>
               <a href="modelos/pig-happy-csv.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Autonomia (R$ 450)</a>
-              <button type="button" class="btn btn-primary btn-sm btn-selecionar-modelo" data-modelo="Delivery Pro — Autonomia do Dono (R$ 450)">Quero este modelo</button>
+              <button type="button" class="btn btn-primary btn-sm btn-selecionar-modelo" data-modelo="M6 - Delivery Pro — Autonomia do Dono (R$ 450)">Quero este modelo</button>
             </div>
           </article>
 
-          <!-- NICHO 7: ADVOCACIA ESSENCIAL -->
+          <!-- M7: ADVOCACIA ESSENCIAL -->
           <article class="card card-exemplo revelar" data-categoria="juridico-imoveis">
             <div>
               <div class="card-icone">07</div>
@@ -411,11 +226,11 @@
             </div>
             <div class="card-acoes">
               <a href="modelos/advocacia-essencial.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Ver Demo</a>
-              <button type="button" class="btn btn-primary btn-sm btn-selecionar-modelo" data-modelo="Advocacia Essencial (R$ 250)">Quero este modelo</button>
+              <button type="button" class="btn btn-primary btn-sm btn-selecionar-modelo" data-modelo="M7 - Advocacia Essencial (R$ 250)">Quero este modelo</button>
             </div>
           </article>
 
-          <!-- NICHO 8: IMOBILIÁRIA PRO -->
+          <!-- M8: IMOBILIÁRIA PRO -->
           <article class="card card-exemplo revelar" data-categoria="juridico-imoveis">
             <div>
               <div class="card-icone">08</div>
@@ -424,7 +239,7 @@
             </div>
             <div class="card-acoes">
               <a href="modelos/imobiliaria-pro.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Ver Demo</a>
-              <button type="button" class="btn btn-primary btn-sm btn-selecionar-modelo" data-modelo="Imobiliária Pro (R$ 450)">Quero este modelo</button>
+              <button type="button" class="btn btn-primary btn-sm btn-selecionar-modelo" data-modelo="M8 - Imobiliária Pro (R$ 450)">Quero este modelo</button>
             </div>
           </article>
         </div>
