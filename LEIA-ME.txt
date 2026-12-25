@@ -1,0 +1,31 @@
+WVM LAB — ATUALIZAÇÃO DA VITRINE
+
+ARQUIVOS
+- index.html
+- style.css
+- script.js
+
+INSTALAÇÃO
+1. Faça uma cópia de segurança da pasta WVM-Lab.
+2. Substitua os três arquivos acima na raiz da pasta WVM-Lab.
+3. Mantenha as pastas img/ e modelos/ existentes, sem renomeá-las.
+4. Confirme que estes arquivos estão na pasta modelos/: clinica-simples.html e clinica-pro.html.
+5. Abra index.html com Live Server e teste todas as prévias, alternância de versões, filtros e formulário.
+6. Depois envie a pasta atualizada para o projeto correto na Vercel.
+
+PREÇOS EXIBIDOS
+- Modelos Simples: R$ 150
+- Modelos Pro completos: R$ 350
+- Delivery Autonomia / CSV: R$ 450
+- Advocacia Essencial: R$ 250 (preço específico já definido)
+- Imobiliária Pro: R$ 450 (preço específico já definido)
+
+ALTERAÇÕES
+- Clínica agora carrega clinica-simples.html e alterna para clinica-pro.html.
+- Preço acompanha a versão selecionada.
+- Seleção do modelo envia nome, versão e preço na mensagem preparada para o WhatsApp.
+- Cartões da vitrine receberam ajustes visuais e responsivos.
+- Mantidos filtros, prévia ampliada, modo desktop/celular e WhatsApp comercial da WVM.
+
+OBSERVAÇÃO
+Os HTML internos dos modelos não foram alterados neste pacote. As prévias dependem dos arquivos já existentes em modelos/. Verifique se os nomes e caminhos estão exatamente iguais, inclusive hífens e extensão .html.

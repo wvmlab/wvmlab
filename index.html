@@ -1,288 +1,596 @@
-<!DOCTYPE html>
+
+<!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="WVM Lab — Sites, landing pages e software sob medida, rápidos, responsivos e focados em conversão direta no WhatsApp." />
-  <title>WVM Lab | Sites, Landing Pages &amp; Software</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <link rel="stylesheet" href="style.css" />
+  <meta name="description" content="A WVM Lab cria sites, landing pages, catálogos e experiências digitais conectadas ao WhatsApp para pequenos negócios.">
+  <meta name="theme-color" content="#07110f">
+
+  <title>WVM Lab — Presença digital que trabalha pelo seu negócio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-  <div class="leitura-progresso" id="leitura-progresso" aria-hidden="true"></div>
 
-  <header class="topo">
-    <div class="container nav-flex">
-      <a href="#" class="logo">
-        <img src="img/logo-topo.png" alt="WVM Lab" />
+  <div class="scroll-progress" id="scroll-progress"></div>
+
+  <header class="site-header">
+    <a class="brand" href="#inicio" aria-label="WVM Lab início">
+      <span class="brand-mark">W</span>
+      <span>
+        WVM <b>LAB</b>
+        <small>TECNOLOGIA & EXPERIÊNCIA DIGITAL</small>
+      </span>
+    </a>
+
+    <button
+      class="menu-toggle"
+      id="menu-toggle"
+      type="button"
+      aria-label="Abrir menu"
+      aria-controls="menu"
+      aria-expanded="false"
+    >☰</button>
+
+    <nav id="menu">
+      <a href="#solucoes">O que fazemos</a>
+      <a href="#modelos">Modelos</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a class="nav-cta" href="#contato">
+        Conversar com a WVM <span>↗</span>
       </a>
-
-      <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-
-      <nav class="menu" id="menu" aria-label="Navegação principal">
-        <a href="#solucoes">Soluções</a>
-        <a href="#exemplos">Exemplos</a>
-        <a href="#diferenciais">Diferenciais</a>
-        <a href="#contato" class="btn btn-outline">Falar Agora</a>
-      </nav>
-    </div>
+    </nav>
   </header>
 
   <main>
-    <section class="hero">
-      <canvas id="ondas-dna"></canvas>
-      <div class="container hero-content">
-        <span class="badge revelar">Solução Sob Medida • Alta Performance</span>
-        <h1 class="revelar">Transforme visitantes em clientes todos os dias</h1>
-        <p class="revelar">
-          Uma estrutura clara, rápida e pensada para gerar confiança e resultados reais no computador e no celular.
+
+    <!-- HERO -->
+
+    <section class="hero" id="inicio">
+      <div class="hero-grid"></div>
+      <div class="orb orb-one"></div>
+      <div class="orb orb-two"></div>
+
+      <div class="hero-inner">
+        <div class="eyebrow">
+          <i></i>
+          SOLUÇÕES DIGITAIS PARA NEGÓCIOS REAIS
+        </div>
+
+        <h1>
+          Sua presença digital<br>
+          pode <em>trabalhar melhor.</em>
+        </h1>
+
+        <p class="hero-copy">
+          Criamos sites, páginas de venda, catálogos e experiências interativas que apresentam seu negócio com clareza e facilitam o contato com seus clientes.
         </p>
-        <div class="hero-acoes revelar">
-          <a href="#contato" class="btn btn-primary btn-glow">Solicitar Orçamento</a>
-          <a href="#exemplos" class="btn btn-ghost">Ver Exemplos Práticos</a>
+
+        <div class="hero-actions">
+          <a class="button button-primary" href="#modelos">
+            Explorar modelos <span>↓</span>
+          </a>
+
+          <a class="button button-secondary" href="#contato">
+            Quero um projeto sob medida <span>↗</span>
+          </a>
         </div>
+
+        <div class="hero-proof">
+          <span><b>01</b> Design pensado para sua marca</span>
+          <span><b>02</b> Experiência adaptada ao celular</span>
+          <span><b>03</b> Contato facilitado pelo WhatsApp</span>
+        </div>
+      </div>
+
+      <div class="hero-side-note">
+        WVM LAB <span>•</span> DO CONCEITO À PUBLICAÇÃO
       </div>
     </section>
 
-    <section id="solucoes" class="secao">
-      <div class="container">
-        <div class="secao-header revelar">
-          <h2>O que fazemos pelo seu negócio</h2>
-          <p>Criamos páginas digitais modernas, rápidas e sob medida para atrair clientes todos os dias.</p>
-        </div>
+    <!-- SOLUÇÕES -->
 
-        <div class="grid-cards">
-          <div class="card revelar">
-            <div class="card-icone">01</div>
-            <h3>Visual Profissional e Sob Medida</h3>
-            <p>Desenvolvemos o layout com as cores, a identidade e as fotos da sua empresa para transmitir autoridade logo no primeiro clique.</p>
-          </div>
+    <section class="intro section-wrap" id="solucoes">
+      <div class="section-kicker">O QUE A WVM FAZ</div>
 
-          <div class="card revelar">
-            <div class="card-icone">02</div>
-            <h3>Perfeito no Celular e Rápido</h3>
-            <p>Mais de 80% dos clientes acessam pelo smartphone. Seu site abre em instantes e se adapta perfeitamente a qualquer tela.</p>
-          </div>
+      <div class="intro-grid">
+        <h2>
+          Mais do que uma página bonita.<br>
+          <span>Uma ferramenta para o seu negócio.</span>
+        </h2>
 
-          <div class="card revelar">
-            <div class="card-icone">03</div>
-            <h3>Direto para o seu WhatsApp</h3>
-            <p>Botões estratégicos e formulário inteligente que levam o cliente interessado direto para o seu atendimento sem enrolação.</p>
-          </div>
-
-          <div class="card revelar">
-            <div class="card-icone">04</div>
-            <h3>Domínio Próprio ou Gratuito</h3>
-            <p>Publicamos gratuitamente em link seguro pronto para divulgar. Se desejar endereço <strong>.com.br</strong> exclusivo, auxiliamos no registro oficial (taxa anual paga pelo cliente direto no Registro.br).</p>
-          </div>
-        </div>
+        <p>
+          Unimos apresentação visual, conteúdo estratégico e recursos úteis para que o cliente entenda o que você oferece e saiba como dar o próximo passo.
+        </p>
       </div>
+
+      <div class="service-grid">
+
+        <article class="service-card">
+          <span class="service-number">01 / PRESENÇA</span>
+          <div class="service-icon">▤</div>
+          <h3>Sites institucionais</h3>
+          <p>Apresente sua empresa, serviços, diferenciais, localização e canais de atendimento em um só lugar.</p>
+          <a href="#contato">Conversar sobre meu site ↗</a>
+        </article>
+
+        <article class="service-card">
+          <span class="service-number">02 / CONVERSÃO</span>
+          <div class="service-icon">↗</div>
+          <h3>Landing pages</h3>
+          <p>Páginas focadas em um serviço, produto ou campanha, com chamadas claras e caminhos objetivos para contato.</p>
+          <a href="#contato">Criar minha landing page ↗</a>
+        </article>
+
+        <article class="service-card">
+          <span class="service-number">03 / CATÁLOGO</span>
+          <div class="service-icon">▦</div>
+          <h3>Catálogos e cardápios</h3>
+          <p>Vitrines digitais com categorias, produtos, informações e pedidos encaminhados pelo WhatsApp.</p>
+          <a href="#modelos">Ver exemplos abaixo ↘</a>
+        </article>
+
+        <article class="service-card">
+          <span class="service-number">04 / INTERAÇÃO</span>
+          <div class="service-icon">⌘</div>
+          <h3>Experiências interativas</h3>
+          <p>Filtros, galerias, carrinho, formulários, simuladores e recursos que tornam a navegação mais útil.</p>
+          <a href="#contato">Planejar uma solução ↗</a>
+        </article>
+
+        <article class="service-card">
+          <span class="service-number">05 / INTEGRAÇÃO</span>
+          <div class="service-icon">⤳</div>
+          <h3>Integrações e automações</h3>
+          <p>Conexões com WhatsApp e leitura de dados de planilhas quando o fluxo do projeto permite.</p>
+          <a href="#contato">Explicar minha necessidade ↗</a>
+        </article>
+
+        <article class="service-card">
+          <span class="service-number">06 / PUBLICAÇÃO</span>
+          <div class="service-icon">◎</div>
+          <h3>Publicação e orientação</h3>
+          <p>Preparação da página para publicação, orientação sobre domínio e organização dos materiais do projeto.</p>
+          <a href="#como-funciona">Entender o processo ↘</a>
+        </article>
+
+      </div>
+
+      <p class="scope-note">
+        <b>Transparência:</b> recursos e integrações são definidos conforme cada projeto. Sistemas com login, banco de dados, pagamentos online ou painéis administrativos exigem escopo e orçamento específicos.
+      </p>
     </section>
 
-    <section id="diferenciais" class="secao secao-alt">
-      <div class="container grid-duplo">
-        <div class="revelar">
-          <span class="subtitulo">POR QUE ESCOLHER A WVM LAB</span>
-          <h2>Sua empresa no ar sem mensalidades de hospedagem</h2>
-          <p>Esqueça sites lentos ou plataformas complicadas. Entregamos sua página completa, responsiva e publicada gratuitamente em servidores de alta velocidade.</p>
+    <!-- VITRINE DE MODELOS -->
+
+    <section class="showcase section-wrap" id="modelos">
+
+      <div class="showcase-heading">
+        <div>
+          <div class="section-kicker">VITRINE DE PROJETOS</div>
+          <h2>Veja. Explore. <span>Escolha.</span></h2>
         </div>
 
-        <div class="lista-checks revelar">
-          <div class="check-item">✓ Entrega ágil em até 3 dias úteis</div>
-          <div class="check-item">✓ Sem taxa mensal de hospedagem</div>
-          <div class="check-item">✓ Animações modernas e botões interativos</div>
-          <div class="check-item">✓ Pronto para divulgar no Instagram, Google e WhatsApp</div>
-        </div>
+        <p>
+          As demonstrações aparecem aqui mesmo. Interaja com a prévia, alterne entre versões quando disponíveis e escolha o modelo para iniciar uma conversa.
+        </p>
       </div>
-    </section>
 
-    <section id="exemplos" class="secao secao-alt">
-      <div class="container">
-        <div class="secao-header revelar">
-          <h2>Exemplos Práticos de Páginas</h2>
-          <p>Veja na prática a diferença entre o modelo simples (mais direto) e o modelo completo (mais seções e animações).</p>
-        </div>
+      <div class="filters" role="group" aria-label="Filtrar modelos">
+        <button class="filter active" data-filter="todos">Todos <b>08</b></button>
+        <button class="filter" data-filter="servicos">Serviços</button>
+        <button class="filter" data-filter="vendas">Vendas & catálogo</button>
+        <button class="filter" data-filter="profissionais">Profissionais</button>
+      </div>
 
-        <div class="trilha-passos revelar" aria-label="Como escolher seu modelo">
-          <div class="passo-item">
-            <span class="passo-num">1</span>
-            <span>Abra o <strong>Modelo Simples</strong> ou <strong>Completo</strong> do seu nicho</span>
+      <div class="model-grid">
+
+        <article class="model-card" data-category="servicos" data-name="Barbearia">
+          <div class="preview-head">
+            <span><i></i> DEMONSTRAÇÃO INTERATIVA</span>
+            <span>01 / 08</span>
           </div>
-          <div class="passo-item">
-            <span class="passo-num">2</span>
-            <span>Teste o layout, a galeria e o simulador de WhatsApp</span>
+          <div class="preview-frame">
+            <iframe loading="lazy" title="Prévia do modelo Barbearia" src="modelos/barbearia-express.html"></iframe>
+            <button class="preview-open" type="button">⤢ Experimentar em tela ampliada</button>
           </div>
-          <div class="passo-item">
-            <span class="passo-num">3</span>
-            <span>Clique em <strong>Quero este modelo</strong> para enviar</span>
-          </div>
-        </div>
-
-        <div class="exemplos-filtros revelar" role="group" aria-label="Filtrar modelos por categoria">
-          <button type="button" class="filtro-btn ativo" data-filtro="todos">Todos (8)</button>
-          <button type="button" class="filtro-btn" data-filtro="agendamento">Agendamento &amp; Serviços</button>
-          <button type="button" class="filtro-btn" data-filtro="varejo-saude">Vitrine &amp; Saúde</button>
-          <button type="button" class="filtro-btn" data-filtro="juridico-imoveis">Jurídico &amp; Imóveis</button>
-        </div>
-
-        <div class="exemplos-grid">
-          <!-- M1: BARBEARIA -->
-          <article class="card card-exemplo revelar" data-categoria="agendamento">
+          <div class="model-info">
             <div>
-              <div class="card-icone">01</div>
+              <span class="model-tag">SERVIÇOS & AGENDAMENTO</span>
               <h3>Barbearia</h3>
-              <p>Foco em agendamento rápido no WhatsApp, serviços claros e apresentação do espaço.</p>
+              <p>Serviços, apresentação do espaço e contato para agendamento.</p>
             </div>
-            <div class="card-acoes">
-              <a href="modelos/barbearia-express.html" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Simples</a>
-              <a href="modelos/barbearia-pro.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Completo</a>
-              <button type="button" class="btn btn-primary btn-sm btn-selecionar-modelo" data-modelo="M1 - Barbearia">Quero este modelo</button>
+            <div class="model-price" aria-live="polite">
+              <span>Investimento inicial</span>
+              <strong>R$ 150</strong>
             </div>
-          </article>
+            <div class="model-controls">
+              <button class="version active" data-src="modelos/barbearia-express.html" data-label="Simples" data-price="150">Simples</button>
+              <button class="version" data-src="modelos/barbearia-pro.html" data-label="Pro completo" data-price="350">Pro completo</button>
+            </div>
+            <button class="choose-model" data-model="M1 — Barbearia">Quero este modelo <span>↗</span></button>
+          </div>
+        </article>
 
-          <!-- M2: ESTÉTICA AUTOMOTIVA -->
-          <article class="card card-exemplo revelar" data-categoria="agendamento">
+        <article class="model-card" data-category="servicos" data-name="Estética Automotiva">
+          <div class="preview-head">
+            <span><i></i> DEMONSTRAÇÃO INTERATIVA</span>
+            <span>02 / 08</span>
+          </div>
+          <div class="preview-frame">
+            <iframe loading="lazy" title="Prévia do modelo Estética Automotiva" src="modelos/automotiva-express.html"></iframe>
+            <button class="preview-open" type="button">⤢ Experimentar em tela ampliada</button>
+          </div>
+          <div class="model-info">
             <div>
-              <div class="card-icone">02</div>
+              <span class="model-tag">SERVIÇOS AUTOMOTIVOS</span>
               <h3>Estética Automotiva</h3>
-              <p>Ideal para destacar serviços, pacotes de cuidado, galeria e pedido de orçamento.</p>
+              <p>Serviços, pacotes, galeria e solicitação de orçamento.</p>
             </div>
-            <div class="card-acoes">
-              <a href="modelos/automotiva-express.html" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Simples</a>
-              <a href="modelos/automotiva-pro.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Completo</a>
-              <button type="button" class="btn btn-primary btn-sm btn-selecionar-modelo" data-modelo="M2 - Estética Automotiva Pro (R$ 450)">Quero este modelo</button>
+            <div class="model-price" aria-live="polite">
+              <span>Investimento inicial</span>
+              <strong>R$ 150</strong>
             </div>
-          </article>
+            <div class="model-controls">
+              <button class="version active" data-src="modelos/automotiva-express.html" data-label="Simples" data-price="150">Simples</button>
+              <button class="version" data-src="modelos/automotiva-pro.html" data-label="Pro completo" data-price="350">Pro completo</button>
+            </div>
+            <button class="choose-model" data-model="M2 — Estética Automotiva">Quero este modelo <span>↗</span></button>
+          </div>
+        </article>
 
-          <!-- M3: PRODUTOS / LOJA -->
-          <article class="card card-exemplo revelar" data-categoria="varejo-saude">
+        <article class="model-card" data-category="vendas" data-name="Loja e Produtos">
+          <div class="preview-head">
+            <span><i></i> DEMONSTRAÇÃO INTERATIVA</span>
+            <span>03 / 08</span>
+          </div>
+          <div class="preview-frame">
+            <iframe loading="lazy" title="Prévia do modelo Loja e Produtos" src="modelos/produtos-simples.html"></iframe>
+            <button class="preview-open" type="button">⤢ Experimentar em tela ampliada</button>
+          </div>
+          <div class="model-info">
             <div>
-              <div class="card-icone">03</div>
-              <h3>Loja &amp; Produtos</h3>
-              <p>Ideal para vitrine de produtos, catálogo visual, cores da marca e pedido direto no WhatsApp.</p>
+              <span class="model-tag">VITRINE DIGITAL</span>
+              <h3>Loja & Produtos</h3>
+              <p>Apresentação de produtos, catálogo visual e contato para pedidos.</p>
             </div>
-            <div class="card-acoes">
-              <a href="modelos/produtos-simples.html" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Simples</a>
-              <a href="modelos/produtos-pro.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Completo</a>
-              <button type="button" class="btn btn-primary btn-sm btn-selecionar-modelo" data-modelo="M3 - Loja & Produtos">Quero este modelo</button>
+            <div class="model-price" aria-live="polite">
+              <span>Investimento inicial</span>
+              <strong>R$ 150</strong>
             </div>
-          </article>
+            <div class="model-controls">
+              <button class="version active" data-src="modelos/produtos-simples.html" data-label="Simples" data-price="150">Simples</button>
+              <button class="version" data-src="modelos/produtos-pro.html" data-label="Pro completo" data-price="350">Pro completo</button>
+            </div>
+            <button class="choose-model" data-model="M3 — Loja & Produtos">Quero este modelo <span>↗</span></button>
+          </div>
+        </article>
 
-          <!-- M4: CLÍNICA & ESTÉTICA -->
-          <article class="card card-exemplo revelar" data-categoria="varejo-saude">
+        <article class="model-card" data-category="servicos" data-name="Clínica e Estética">
+          <div class="preview-head">
+            <span><i></i> DEMONSTRAÇÃO INTERATIVA</span>
+            <span>04 / 08</span>
+          </div>
+          <div class="preview-frame">
+            <iframe loading="lazy" title="Prévia do modelo Clínica & Estética" src="modelos/clinica-simples.html"></iframe>
+            <button class="preview-open" type="button">⤢ Experimentar em tela ampliada</button>
+          </div>
+          <div class="model-info">
             <div>
-              <div class="card-icone">04</div>
-              <h3>Clínica &amp; Estética</h3>
-              <p>Ideal para atendimento com hora marcada, protocolos, galeria ampliável e agendamento no WhatsApp.</p>
+              <span class="model-tag">SAÚDE & BEM-ESTAR</span>
+              <h3>Clínica & Estética</h3>
+              <p>Apresentação dos serviços, equipe, informações e agendamento.</p>
             </div>
-            <div class="card-acoes">
-              <a href="#contato" class="btn btn-ghost btn-sm">Simples</a>
-              <a href="#contato" class="btn btn-outline btn-sm">Completo</a>
-              <button type="button" class="btn btn-primary btn-sm btn-selecionar-modelo" data-modelo="M4 - Clínica & Estética">Quero este modelo</button>
+            <div class="model-price" aria-live="polite">
+              <span>Investimento inicial</span>
+              <strong>R$ 150</strong>
             </div>
-          </article>
+            <div class="model-controls">
+              <button class="version active" data-src="modelos/clinica-simples.html" data-label="Simples" data-price="150">Simples</button>
+              <button class="version" data-src="modelos/clinica-pro.html" data-label="Pro completo" data-price="350">Pro completo</button>
+            </div>
+            <button class="choose-model" data-model="M4 — Clínica & Estética">Quero este modelo <span>↗</span></button>
+          </div>
+        </article>
 
-          <!-- M5: ACADEMIA -->
-          <article class="card card-exemplo revelar" data-categoria="agendamento">
+        <article class="model-card" data-category="servicos" data-name="Academia">
+          <div class="preview-head">
+            <span><i></i> DEMONSTRAÇÃO INTERATIVA</span>
+            <span>05 / 08</span>
+          </div>
+          <div class="preview-frame">
+            <iframe loading="lazy" title="Prévia do modelo Academia" src="modelos/academia-express.html"></iframe>
+            <button class="preview-open" type="button">⤢ Experimentar em tela ampliada</button>
+          </div>
+          <div class="model-info">
             <div>
-              <div class="card-icone">05</div>
+              <span class="model-tag">FITNESS & AULAS</span>
               <h3>Academia</h3>
-              <p>Foco em aula experimental, planos diretos, galeria ampliável, mapa na página e simulador de WhatsApp.</p>
+              <p>Planos, aula experimental, galeria e contato.</p>
             </div>
-            <div class="card-acoes">
-              <a href="modelos/academia-express.html" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Simples</a>
-              <a href="modelos/academia-completo.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Completo</a>
-              <button type="button" class="btn btn-primary btn-sm btn-selecionar-modelo" data-modelo="M5 - Academia">Quero este modelo</button>
+            <div class="model-price" aria-live="polite">
+              <span>Investimento inicial</span>
+              <strong>R$ 150</strong>
             </div>
-          </article>
+            <div class="model-controls">
+              <button class="version active" data-src="modelos/academia-express.html" data-label="Simples" data-price="150">Simples</button>
+              <button class="version" data-src="modelos/academia-completo.html" data-label="Pro completo" data-price="350">Pro completo</button>
+            </div>
+            <button class="choose-model" data-model="M5 — Academia">Quero este modelo <span>↗</span></button>
+          </div>
+        </article>
 
-          <!-- M6: DELIVERY PRO -->
-          <article class="card card-exemplo card-destaque-autonomia revelar" data-categoria="varejo-saude">
+        <article class="model-card featured-model" data-category="vendas" data-name="Delivery Pro">
+          <div class="preview-head">
+            <span><i></i> DEMONSTRAÇÃO INTERATIVA</span>
+            <span>06 / 08</span>
+          </div>
+          <div class="preview-frame">
+            <iframe loading="lazy" title="Prévia do modelo Delivery Pro" src="modelos/delivery-pro.html"></iframe>
+            <button class="preview-open" type="button">⤢ Experimentar em tela ampliada</button>
+          </div>
+          <div class="model-info">
             <div>
-              <div class="card-topo">
-                <div class="card-icone">06</div>
-                <span class="selo-autonomia">Autonomia do dono • R$ 450</span>
-              </div>
+              <span class="model-tag">CARDÁPIO & AUTONOMIA</span>
               <h3>Delivery Pro</h3>
-              <p>Cardápio interativo com filtros, carrinho dinâmico e pedido direto no WhatsApp — com liberdade total para o dono mudar preços, lançar promoções e pausar itens na hora, sem depender de suporte.</p>
+              <p>Cardápio com categorias, carrinho e pedido pelo WhatsApp. A opção CSV permite atualizar dados pela planilha, sem equivaler a um painel completo de gestão.</p>
             </div>
-            <div class="card-acoes">
-              <a href="modelos/delivery-pro.html" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Simples</a>
-              <a href="modelos/pig-happy-csv.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Autonomia (R$ 450)</a>
-              <button type="button" class="btn btn-primary btn-sm btn-selecionar-modelo" data-modelo="M6 - Delivery Pro — Autonomia do Dono (R$ 450)">Quero este modelo</button>
+            <div class="model-price" aria-live="polite">
+              <span>Investimento inicial</span>
+              <strong>R$ 350</strong>
             </div>
-          </article>
+            <div class="model-controls">
+              <button class="version active" data-src="modelos/delivery-pro.html" data-label="Pro completo" data-price="350">Pro completo</button>
+              <button class="version" data-src="modelos/pig-happy-csv.html" data-label="Autonomia / CSV" data-price="450">Autonomia / CSV</button>
+            </div>
+            <button class="choose-model" data-model="M6 — Delivery Pro">Quero este modelo <span>↗</span></button>
+          </div>
+        </article>
 
-          <!-- M7: ADVOCACIA ESSENCIAL -->
-          <article class="card card-exemplo revelar" data-categoria="juridico-imoveis">
+        <article class="model-card" data-category="profissionais" data-name="Advocacia Essencial">
+          <div class="preview-head">
+            <span><i></i> DEMONSTRAÇÃO INTERATIVA</span>
+            <span>07 / 08</span>
+          </div>
+          <div class="preview-frame">
+            <iframe loading="lazy" title="Prévia do modelo Advocacia Essencial" src="modelos/advocacia-essencial.html"></iframe>
+            <button class="preview-open" type="button">⤢ Experimentar em tela ampliada</button>
+          </div>
+          <div class="model-info">
             <div>
-              <div class="card-icone">07</div>
+              <span class="model-tag">SERVIÇOS PROFISSIONAIS</span>
               <h3>Advocacia Essencial</h3>
-              <p>Triagem estruturada no WhatsApp, escopo jurídico, FAQ LGPD/OAB, mapa e redes sociais (R$ 250).</p>
+              <p>Apresentação profissional, triagem de contato, FAQ e informações úteis.</p>
             </div>
-            <div class="card-acoes">
-              <a href="modelos/advocacia-essencial.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Ver Demo</a>
-              <button type="button" class="btn btn-primary btn-sm btn-selecionar-modelo" data-modelo="M7 - Advocacia Essencial (R$ 250)">Quero este modelo</button>
+            <div class="model-price" aria-label="Preço do modelo">
+              <span>Investimento inicial</span>
+              <strong>R$ 250</strong>
             </div>
-          </article>
+            <div class="model-controls">
+              <span class="version-label">Versão essencial</span>
+            </div>
+            <button class="choose-model" data-model="M7 — Advocacia Essencial">Quero este modelo <span>↗</span></button>
+          </div>
+        </article>
 
-          <!-- M8: IMOBILIÁRIA PRO -->
-          <article class="card card-exemplo revelar" data-categoria="juridico-imoveis">
+        <article class="model-card" data-category="profissionais" data-name="Imobiliária Pro">
+          <div class="preview-head">
+            <span><i></i> DEMONSTRAÇÃO INTERATIVA</span>
+            <span>08 / 08</span>
+          </div>
+          <div class="preview-frame">
+            <iframe loading="lazy" title="Prévia do modelo Imobiliária Pro" src="modelos/imobiliaria-pro.html"></iframe>
+            <button class="preview-open" type="button">⤢ Experimentar em tela ampliada</button>
+          </div>
+          <div class="model-info">
             <div>
-              <div class="card-icone">08</div>
+              <span class="model-tag">IMÓVEIS & GALERIA</span>
               <h3>Imobiliária Pro</h3>
-              <p>Carrossel de 4 fotos por imóvel, lightbox responsivo com fade, simulador e Google Maps (R$ 450).</p>
+              <p>Vitrine de imóveis, carrossel de imagens, visualização ampliada e contato.</p>
             </div>
-            <div class="card-acoes">
-              <a href="modelos/imobiliaria-pro.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Ver Demo</a>
-              <button type="button" class="btn btn-primary btn-sm btn-selecionar-modelo" data-modelo="M8 - Imobiliária Pro (R$ 450)">Quero este modelo</button>
+            <div class="model-price" aria-label="Preço do modelo">
+              <span>Investimento inicial</span>
+              <strong>R$ 450</strong>
             </div>
-          </article>
-        </div>
+            <div class="model-controls">
+              <span class="version-label">Versão Pro completa</span>
+            </div>
+            <button class="choose-model" data-model="M8 — Imobiliária Pro">Quero este modelo <span>↗</span></button>
+          </div>
+        </article>
+
+      </div>
+
+      <p class="preview-disclaimer">
+        Os preços exibidos são valores iniciais dos modelos demonstrativos. Personalizações, integrações e recursos fora do escopo apresentado podem alterar o orçamento.
+      </p>
+    </section>
+
+    <!-- PROCESSO -->
+
+    <section class="process section-wrap" id="como-funciona">
+      <div class="section-kicker">DO PRIMEIRO CONTATO À PUBLICAÇÃO</div>
+
+      <h2>
+        Um processo simples.<br>
+        <span>Sem complicar o seu negócio.</span>
+      </h2>
+
+      <div class="process-grid">
+        <article>
+          <b>01</b>
+          <h3>Entendemos sua ideia</h3>
+          <p>Você conta o que faz, o que precisa divulgar e qual ação espera do visitante.</p>
+        </article>
+
+        <article>
+          <b>02</b>
+          <h3>Definimos o formato</h3>
+          <p>Escolhemos um modelo como ponto de partida ou desenhamos uma solução adequada ao escopo.</p>
+        </article>
+
+        <article>
+          <b>03</b>
+          <h3>Personalizamos</h3>
+          <p>Organizamos textos, identidade visual, imagens e os recursos combinados.</p>
+        </article>
+
+        <article>
+          <b>04</b>
+          <h3>Revisamos e publicamos</h3>
+          <p>Você confere a entrega, solicita os ajustes previstos e recebe orientação para divulgar.</p>
+        </article>
       </div>
     </section>
 
-    <section id="contato" class="secao container">
-      <div class="box-contato revelar">
-        <h2>Vamos tirar seu projeto do papel?</h2>
-        <p>Preencha seu nome ou empresa abaixo para iniciar o atendimento direto no WhatsApp.</p>
-        <div class="resumo-contrato">
-          <div>⚡ <strong>Prazo:</strong> Até 3 dias úteis</div>
-          <div>✨ <strong>Ajustes:</strong> Até 2 rodadas incluídas</div>
-          <div>💳 <strong>Pagamento:</strong> 50% entrada + 50% na entrega</div>
-          <div>
-            📩 <strong>Envio de fotos, textos e preços:</strong><br />
-            <a href="mailto:contato.wvmlab@gmail.com">contato.wvmlab@gmail.com</a>
-            <button type="button" id="btn-copiar-email" class="btn-copiar">Copiar</button>
+    <!-- CONTATO -->
+
+    <section class="contact-section" id="contato">
+      <div class="contact-glow"></div>
+
+      <div class="contact-inner">
+        <div>
+          <div class="section-kicker">VAMOS CONVERSAR?</div>
+
+          <h2>
+            Seu próximo projeto<br>
+            <em>começa com uma ideia.</em>
+          </h2>
+
+          <p>
+            Conte um pouco sobre seu negócio. Se já escolheu um modelo, ele será incluído na mensagem para facilitar o atendimento.
+          </p>
+
+          <div class="contact-details">
+            <span>✉ contato.wvmlab@gmail.com</span>
+            <span>◷ Atendimento pelo WhatsApp comercial</span>
           </div>
         </div>
 
-        <div class="modelo-selecionado-box" id="modelo-selecionado-box" role="status" aria-live="polite">
-          <span id="modelo-selecionado-texto"></span>
-          <button type="button" class="btn-limpar-modelo" id="btn-limpar-modelo">Trocar</button>
-        </div>
+        <form id="lead-form">
+          <div class="selected-model" id="selected-model">
+            Nenhum modelo selecionado — podemos definir juntos.
+          </div>
 
-        <form id="form-lead">
-          <input type="text" id="nome" placeholder="Seu nome" required />
-          <input type="text" id="empresa" placeholder="Nome da empresa ou produto" required />
-          <input type="tel" id="whatsapp" placeholder="Seu WhatsApp (com DDD)" required />
-          <button type="submit" class="btn btn-primary btn-glow">Iniciar Contratação no WhatsApp</button>
+          <label>
+            Seu nome
+            <input id="lead-name" name="nome" placeholder="Como podemos te chamar?" required minlength="2" autocomplete="name">
+          </label>
+
+          <label>
+            Empresa ou projeto
+            <input id="lead-company" name="empresa" placeholder="Nome do negócio" required minlength="2" autocomplete="organization">
+          </label>
+
+          <label>
+            Seu WhatsApp
+            <input id="lead-phone" name="whatsapp" type="tel" placeholder="(41) 99999-9999" required autocomplete="tel">
+          </label>
+
+          <label>
+            O que você precisa?
+            <select id="lead-need" name="necessidade">
+              <option>Quero contratar um dos modelos</option>
+              <option>Quero um site ou landing page sob medida</option>
+              <option>Quero um catálogo ou cardápio interativo</option>
+              <option>Preciso de integração ou automação</option>
+              <option>Quero conversar sobre outra ideia</option>
+            </select>
+          </label>
+
+          <button class="button button-primary submit-button" type="submit">
+            Continuar pelo WhatsApp <span>↗</span>
+          </button>
+
+          <small>
+            Ao continuar, o WhatsApp será aberto com uma mensagem preenchida. Você poderá revisar antes de enviar.
+          </small>
         </form>
-
-        <p id="mensagem-retorno" class="retorno">Atendimento direto com a equipe WVM Lab no WhatsApp — respondemos por ordem de chegada. Se preferir, envie fotos, textos e referências para contato.wvmlab@gmail.com.</p>
       </div>
     </section>
+
   </main>
 
-  <footer class="rodape">
-    <img src="img/logo-rodape.png" alt="WVM Lab" class="logo-rodape" />
-    <p>© 2026 WVM Lab. Todos os direitos reservados.</p>
+  <!-- MODAL DE DEMONSTRAÇÃO -->
+
+  <section
+    class="demo-modal"
+    id="demo-modal"
+    aria-hidden="true"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="demo-title"
+  >
+    <div class="demo-backdrop" data-close-demo></div>
+
+    <div class="demo-window">
+      <header class="demo-toolbar">
+        <div class="demo-heading">
+          <span class="demo-live-dot"></span>
+          <div>
+            <strong id="demo-title">Demonstração interativa</strong>
+            <small>Explore a página como se fosse seu visitante</small>
+          </div>
+        </div>
+
+        <div class="demo-tools">
+          <button type="button" class="demo-device active" data-device="desktop" aria-label="Visualizar em computador" title="Computador">▰</button>
+          <button type="button" class="demo-device" data-device="mobile" aria-label="Visualizar em celular" title="Celular">▯</button>
+          <button type="button" class="demo-close" data-close-demo aria-label="Fechar demonstração">✕</button>
+        </div>
+      </header>
+
+      <div class="demo-stage" id="demo-stage">
+        <iframe id="demo-frame" title="Demonstração ampliada" loading="eager" allow="clipboard-read; clipboard-write"></iframe>
+      </div>
+
+      <footer class="demo-footer">
+        <span>Prévia navegável • Os recursos disponíveis dependem do modelo.</span>
+        <button type="button" id="demo-choose">Quero este modelo ↗</button>
+      </footer>
+    </div>
+  </section>
+
+  <!-- RODAPÉ -->
+
+  <footer>
+    <a class="brand footer-brand" href="#inicio">
+      <span class="brand-mark">W</span>
+      <span>
+        WVM <b>LAB</b>
+        <small>TECNOLOGIA & EXPERIÊNCIA DIGITAL</small>
+      </span>
+    </a>
+
+    <p>
+      © <span id="year"></span> WVM Lab. Soluções digitais com propósito.
+    </p>
+
+    <a href="#inicio">Voltar ao topo ↑</a>
   </footer>
 
+  <!-- WHATSAPP FLUTUANTE COMPACTO -->
+
+  <a
+    class="whatsapp-float"
+    href="https://wa.me/5541985211280?text=Ol%C3%A1%2C%20WVM%20Lab!%20Quero%20conhecer%20as%20solu%C3%A7%C3%B5es."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Falar com a WVM Lab pelo WhatsApp"
+    title="Falar com a WVM Lab"
+  >
+    <img src="img/logo-topo.png" alt="WVM Lab">
+  </a>
+
   <script src="script.js"></script>
+
 </body>
 </html>

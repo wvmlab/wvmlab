@@ -1,0 +1,7 @@
+WVM Lab — arquivos atualizados
+
+Arquivos: index.html, style.css e script.js.
+
+Como aplicar: faça uma cópia de segurança dos três arquivos atuais e substitua-os pelos arquivos deste pacote. Mantenha as pastas img/ e modelos/ originais do seu projeto: elas não foram alteradas nem incluídas neste pacote.
+
+A chave PIX informada foi adicionada como contatowvmlab@gmail.com (sem ponto). O e-mail de contato continua contato.wvmlab@gmail.com (com ponto).

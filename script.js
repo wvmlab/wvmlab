@@ -1,343 +1,639 @@
-// 1. Menu mobile (abre e fecha no celular)
-const btnMenu = document.getElementById("menu-toggle");
-const menu = document.getElementById("menu");
 
-function fecharMenuMobile() {
-  if (!menu || !btnMenu) return;
-  menu.classList.remove("aberto");
-  btnMenu.setAttribute("aria-expanded", "false");
+/* =========================================================
+   WVM LAB — SCRIPT PRINCIPAL
+   Menu, filtros, demonstrações, formulário e fundo animado
+========================================================= */
+
+
+/* =========================================================
+   1. CONFIGURAÇÕES GERAIS
+========================================================= */
+
+const reduceMotion = window.matchMedia(
+  '(prefers-reduced-motion: reduce)'
+).matches;
+
+
+/* =========================================================
+   2. MENU RESPONSIVO
+========================================================= */
+
+const menuButton = document.getElementById('menu-toggle');
+const menu = document.getElementById('menu');
+
+menuButton?.addEventListener('click', () => {
+  const isOpen = menu?.classList.toggle('open') ?? false;
+
+  menuButton.setAttribute('aria-expanded', String(isOpen));
+  menuButton.textContent = isOpen ? '×' : '☰';
+});
+
+menu?.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    menu.classList.remove('open');
+    menuButton?.setAttribute('aria-expanded', 'false');
+
+    if (menuButton) {
+      menuButton.textContent = '☰';
+    }
+  });
+});
+
+
+/* =========================================================
+   3. PROGRESSO DA ROLAGEM E ANO
+========================================================= */
+
+const progress = document.getElementById('scroll-progress');
+const year = document.getElementById('year');
+
+function updateProgress() {
+  if (!progress) return;
+
+  const doc = document.documentElement;
+  const maxScroll = doc.scrollHeight - doc.clientHeight;
+
+  const percentage = maxScroll > 0
+    ? (window.scrollY / maxScroll) * 100
+    : 0;
+
+  progress.style.width = `${percentage}%`;
 }
 
-if (btnMenu && menu) {
-  btnMenu.addEventListener("click", () => {
-    const aberto = menu.classList.toggle("aberto");
-    btnMenu.setAttribute("aria-expanded", String(aberto));
-  });
+window.addEventListener('scroll', updateProgress, {
+  passive: true
+});
 
-  menu.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", fecharMenuMobile);
-  });
+window.addEventListener('resize', updateProgress, {
+  passive: true
+});
 
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") fecharMenuMobile();
-  });
+updateProgress();
+
+if (year) {
+  year.textContent = new Date().getFullYear();
 }
 
-// 2. Animação suave conforme os elementos entram na tela
-const observador = new IntersectionObserver(
-  (entradas) => {
-    entradas.forEach((entrada) => {
-      if (entrada.isIntersecting) {
-        entrada.target.classList.add("ativo");
-        observador.unobserve(entrada.target);
-      }
+
+/* =========================================================
+   4. FILTROS DA VITRINE
+========================================================= */
+
+const filters = [...document.querySelectorAll('.filter')];
+const modelCards = [...document.querySelectorAll('.model-card')];
+
+filters.forEach(button => {
+  button.addEventListener('click', () => {
+    filters.forEach(filter => {
+      filter.classList.toggle('active', filter === button);
     });
-  },
-  { threshold: 0.12 }
-);
 
-document.querySelectorAll(".revelar").forEach((el) => observador.observe(el));
+    const selectedFilter = button.dataset.filter;
 
-// 3. Modelo escolhido via URL ou cards + selo interativo no formulário
-const form = document.getElementById("form-lead");
-const retorno = document.getElementById("mensagem-retorno");
-const parametrosUrl = new URLSearchParams(window.location.search);
-let modeloEscolhido = (parametrosUrl.get("modelo") || "").trim();
+    modelCards.forEach(card => {
+      const shouldShow =
+        selectedFilter === 'todos' ||
+        card.dataset.category === selectedFilter;
 
-const caixaModelo = document.getElementById("modelo-selecionado-box");
-const textoModelo = document.getElementById("modelo-selecionado-texto");
-const btnLimparModelo = document.getElementById("btn-limpar-modelo");
-
-function renderizarModeloEscolhido(mensagemExtra = "") {
-  if (!caixaModelo || !textoModelo) return;
-  if (modeloEscolhido) {
-    textoModelo.innerHTML = `Modelo escolhido: <strong>${modeloEscolhido}</strong>`;
-    caixaModelo.classList.add("ativo");
-    caixaModelo.dataset.modeloSelecionado = modeloEscolhido;
-    if (retorno) {
-      retorno.textContent =
-        mensagemExtra ||
-        `Modelo selecionado: ${modeloEscolhido}. Preencha seus dados abaixo para enviar.`;
-      retorno.style.color = "#34d399";
-    }
-  } else {
-    caixaModelo.classList.remove("ativo");
-    delete caixaModelo.dataset.modeloSelecionado;
-    textoModelo.textContent = "";
-  }
-}
-
-renderizarModeloEscolhido();
-
-document.addEventListener("click", (e) => {
-  const btn = e.target.closest(".btn-selecionar-modelo");
-  if (!btn) return;
-  modeloEscolhido = (btn.dataset.modelo || "").trim();
-  renderizarModeloEscolhido(
-    `Modelo selecionado: ${modeloEscolhido}. Preencha seus dados para enviar.`
-  );
-  document.getElementById("contato")?.scrollIntoView({ behavior: "smooth" });
-  document.getElementById("nome")?.focus({ preventScroll: true });
-});
-
-btnLimparModelo?.addEventListener("click", () => {
-  modeloEscolhido = "";
-  renderizarModeloEscolhido();
-  if (retorno) retorno.textContent = "";
-  const urlLimpa = `${window.location.pathname}${window.location.hash}`;
-  window.history.replaceState({}, "", urlLimpa);
-});
-
-// 4. Contratação direta no WhatsApp comercial da WVM Lab
-const WHATSAPP_WVM_COMERCIAL = "5541985211280";
-
-if (form) {
-  form.addEventListener("submit", (evento) => {
-    evento.preventDefault();
-
-    const nome = document.getElementById("nome")?.value.trim() || "";
-    const empresa = document.getElementById("empresa")?.value.trim() || "";
-    const whatsapp = document.getElementById("whatsapp")?.value.trim() || "";
-    const digitosWhatsapp = whatsapp.replace(/\D/g, "");
-
-    if (nome.length < 2 || empresa.length < 2 || digitosWhatsapp.length < 8) {
-      if (retorno) {
-        retorno.textContent =
-          "Por favor, informe seu nome, empresa e um WhatsApp válido com DDD.";
-        retorno.style.color = "#fca5a5";
-      }
-      return;
-    }
-
-    const modelo = modeloEscolhido || "A definir";
-    const mensagem = [
-      "Olá, WVM Lab! Quero iniciar a contratação:",
-      `• Nome: ${nome}`,
-      `• Empresa/Produto: ${empresa}`,
-      `• WhatsApp do cliente: ${whatsapp}`,
-      `• Modelo: ${modelo}`
-    ].join("\n");
-
-    const url = `https://wa.me/${WHATSAPP_WVM_COMERCIAL}?text=${encodeURIComponent(mensagem)}`;
-
-    if (retorno) {
-      retorno.textContent =
-        "Atendimento direto com a equipe WVM Lab no WhatsApp — respondemos por ordem de chegada. Se preferir, envie fotos, textos e referências para contato.wvmlab@gmail.com.";
-      retorno.style.color = "#34d399";
-    }
-
-    const janela = window.open(url, "_blank", "noopener,noreferrer");
-    if (!janela) {
-      window.location.href = url;
-    }
-
-    form.reset();
-    modeloEscolhido = "";
-    renderizarModeloEscolhido();
-  });
-}
-
-// 5. Barra de progresso de leitura + destaque do link ativo no menu
-const barraProgresso = document.getElementById("leitura-progresso");
-const secoesNav = [...document.querySelectorAll("main section[id]")];
-const linksNav = [...document.querySelectorAll(".menu a[href^='#']")];
-
-function atualizarNavegacao() {
-  if (barraProgresso) {
-    const doc = document.documentElement;
-    const total = doc.scrollHeight - doc.clientHeight;
-    const pct = total > 0 ? (window.scrollY / total) * 100 : 0;
-    barraProgresso.style.width = `${Math.min(100, Math.max(0, pct))}%`;
-  }
-
-  const posicao = window.scrollY + 140;
-  let atual = "";
-  secoesNav.forEach((sec) => {
-    if (posicao >= sec.offsetTop) atual = sec.id;
-  });
-
-  linksNav.forEach((a) => {
-    const ativo = a.getAttribute("href") === `#${atual}`;
-    a.classList.toggle("ativo-nav", ativo);
-  });
-}
-
-window.addEventListener("scroll", atualizarNavegacao, { passive: true });
-atualizarNavegacao();
-
-// 6. Filtros interativos da seção de exemplos
-const botoesFiltro = document.querySelectorAll(".filtro-btn");
-const cardsExemplo = document.querySelectorAll(".card-exemplo");
-
-botoesFiltro.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    const filtro = btn.dataset.filtro;
-    botoesFiltro.forEach((b) => b.classList.toggle("ativo", b === btn));
-
-    cardsExemplo.forEach((card) => {
-      const cat = card.dataset.categoria;
-      const mostrar = filtro === "todos" || cat === filtro;
-      card.classList.toggle("escondido", !mostrar);
+      card.classList.toggle('hidden', !shouldShow);
     });
   });
 });
 
-// 7. Malha tech interativa no Hero (pausa fora da tela para economizar GPU)
-const canvas = document.getElementById("ondas-dna");
-const heroSection = canvas?.closest(".hero");
 
-if (canvas && heroSection) {
-  const ctx = canvas.getContext("2d");
-  const reduzirMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let largura = 0;
-  let altura = 0;
-  let pontos = [];
-  let heroVisivel = true;
-  let rafId = null;
-  const ponteiro = { x: -9999, y: -9999, ativo: false };
+/* =========================================================
+   5. ELEMENTOS DA DEMONSTRAÇÃO
+========================================================= */
 
-  function criarGrade() {
-    const espacamento = largura < 640 ? 72 : 58;
-    const cols = Math.ceil(largura / espacamento) + 1;
-    const rows = Math.ceil(altura / espacamento) + 1;
-    pontos = [];
+const demoModal = document.getElementById('demo-modal');
+const demoFrame = document.getElementById('demo-frame');
+const demoStage = document.getElementById('demo-stage');
+const demoTitle = document.getElementById('demo-title');
+const demoChoose = document.getElementById('demo-choose');
 
-    for (let r = 0; r < rows; r++) {
-      for (let c = 0; c < cols; c++) {
-        const baseX = c * espacamento;
-        const baseY = r * espacamento;
-        pontos.push({ x: baseX, y: baseY, baseX, baseY, fase: (c + r) * 0.45 });
-      }
-    }
-  }
+const selectedModel = document.getElementById('selected-model');
 
-  function ajustarTamanho() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    largura = heroSection.offsetWidth;
-    altura = heroSection.offsetHeight;
-    canvas.width = Math.floor(largura * dpr);
-    canvas.height = Math.floor(altura * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    criarGrade();
-  }
+let activeCard = null;
+let lastFocus = null;
+let chosenModel = '';
+let closeTimer = null;
 
-  heroSection.addEventListener(
-    "pointermove",
-    (e) => {
-      const rect = heroSection.getBoundingClientRect();
-      ponteiro.x = e.clientX - rect.left;
-      ponteiro.y = e.clientY - rect.top;
-      ponteiro.ativo = true;
-    },
-    { passive: true }
+
+/* =========================================================
+   6. ALTERNÂNCIA DE VERSÕES
+========================================================= */
+
+modelCards.forEach(card => {
+  const frame = card.querySelector('.preview-frame iframe');
+
+  const versionButtons = card.querySelectorAll(
+    '.version[data-src]'
   );
 
-  heroSection.addEventListener("pointerleave", () => {
-    ponteiro.ativo = false;
-  });
+  versionButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      if (!frame) return;
 
-  window.addEventListener("resize", ajustarTamanho);
-  ajustarTamanho();
+      const source = button.dataset.src;
 
-  let tempo = 0;
+      if (!source) return;
 
-  function desenharMalha() {
-    if (!heroVisivel) {
-      rafId = null;
-      return;
-    }
+      frame.src = source;
 
-    ctx.clearRect(0, 0, largura, altura);
-    if (!reduzirMovimento) tempo += 0.018;
+      card.querySelectorAll('.version').forEach(version => {
+        version.classList.toggle('active', version === button);
+      });
 
-    const raioInteracao = 135;
-    const distanciaConexao = 92;
+      const priceValue = card.querySelector(
+        '.model-price strong'
+      );
 
-    for (let i = 0; i < pontos.length; i++) {
-      const p = pontos[i];
-      const driftX = reduzirMovimento ? 0 : Math.cos(tempo + p.fase) * 5;
-      const driftY = reduzirMovimento ? 0 : Math.sin(tempo * 0.85 + p.fase) * 5;
-      let targetX = p.baseX + driftX;
-      let targetY = p.baseY + driftY;
-
-      if (ponteiro.ativo && !reduzirMovimento) {
-        const dx = p.baseX - ponteiro.x;
-        const dy = p.baseY - ponteiro.y;
-        const dist = Math.hypot(dx, dy);
-        if (dist < raioInteracao && dist > 0.001) {
-          const forca = (1 - dist / raioInteracao) * 14;
-          targetX += (dx / dist) * forca;
-          targetY += (dy / dist) * forca;
-        }
+      if (priceValue && button.dataset.price) {
+        priceValue.textContent =
+          'R$ ' +
+          Number(button.dataset.price).toLocaleString('pt-BR');
       }
 
-      p.x += (targetX - p.x) * 0.12;
-      p.y += (targetY - p.y) * 0.12;
+      if (
+        demoFrame &&
+        activeCard === card &&
+        demoModal?.classList.contains('open')
+      ) {
+        demoFrame.src = source;
+      }
+    });
+  });
+});
+
+
+/* =========================================================
+   7. ABRIR DEMONSTRAÇÃO
+========================================================= */
+
+function openDemo(card) {
+  if (!card || !demoModal || !demoFrame) return;
+
+  const source = card.querySelector(
+    '.preview-frame iframe'
+  );
+
+  if (!source) return;
+
+  if (closeTimer) {
+    clearTimeout(closeTimer);
+    closeTimer = null;
+  }
+
+  activeCard = card;
+  lastFocus = document.activeElement;
+
+  demoFrame.src = source.src;
+
+  if (demoTitle) {
+    demoTitle.textContent =
+      'Demonstração: ' +
+      (card.dataset.name || 'Modelo WVM');
+  }
+
+  demoModal.classList.add('open');
+  demoModal.setAttribute('aria-hidden', 'false');
+
+  document.body.classList.add('body-demo-open');
+
+  setDemoDevice('desktop');
+
+  window.setTimeout(() => {
+    if (demoModal.classList.contains('open')) {
+      demoModal.querySelector('.demo-close')?.focus();
+    }
+  }, reduceMotion ? 0 : 180);
+}
+
+
+/* =========================================================
+   8. FECHAR DEMONSTRAÇÃO
+========================================================= */
+
+function closeDemo() {
+  if (!demoModal) return;
+
+  if (!demoModal.classList.contains('open')) return;
+
+  demoModal.classList.remove('open');
+  demoModal.setAttribute('aria-hidden', 'true');
+
+  document.body.classList.remove('body-demo-open');
+
+  if (closeTimer) {
+    clearTimeout(closeTimer);
+  }
+
+  closeTimer = window.setTimeout(() => {
+    if (
+      !demoModal.classList.contains('open') &&
+      demoFrame
+    ) {
+      demoFrame.src = 'about:blank';
     }
 
-    ctx.lineWidth = 1;
-    for (let i = 0; i < pontos.length; i++) {
-      const a = pontos[i];
-      for (let j = i + 1; j < pontos.length; j++) {
-        const b = pontos[j];
-        const dist = Math.hypot(a.x - b.x, a.y - b.y);
-        if (dist < distanciaConexao) {
-          const alpha = (1 - dist / distanciaConexao) * 0.22;
-          ctx.strokeStyle = `rgba(52, 211, 153, ${alpha.toFixed(3)})`;
+    closeTimer = null;
+  }, reduceMotion ? 0 : 320);
+
+  activeCard = null;
+
+  lastFocus?.focus?.();
+}
+
+
+/* =========================================================
+   9. ALTERNAR DESKTOP E CELULAR
+========================================================= */
+
+function setDemoDevice(device) {
+  if (device !== 'desktop' && device !== 'mobile') {
+    return;
+  }
+
+  demoStage?.classList.toggle(
+    'mobile',
+    device === 'mobile'
+  );
+
+  document.querySelectorAll('.demo-device').forEach(button => {
+    button.classList.toggle(
+      'active',
+      button.dataset.device === device
+    );
+  });
+}
+
+
+/* =========================================================
+   10. EVENTOS DA DEMONSTRAÇÃO
+========================================================= */
+
+document.querySelectorAll('.preview-open').forEach(button => {
+  button.addEventListener('click', () => {
+    openDemo(button.closest('.model-card'));
+  });
+});
+
+document.querySelectorAll('.preview-frame').forEach(frame => {
+  frame.addEventListener('dblclick', () => {
+    openDemo(frame.closest('.model-card'));
+  });
+});
+
+demoModal?.querySelectorAll('[data-close-demo]').forEach(button => {
+  button.addEventListener('click', closeDemo);
+});
+
+document.querySelectorAll('.demo-device').forEach(button => {
+  button.addEventListener('click', () => {
+    setDemoDevice(button.dataset.device);
+  });
+});
+
+document.addEventListener('keydown', event => {
+  if (
+    event.key === 'Escape' &&
+    demoModal?.classList.contains('open')
+  ) {
+    closeDemo();
+  }
+});
+
+
+/* =========================================================
+   11. ESCOLHER MODELO
+========================================================= */
+
+function chooseCard(card) {
+  if (!card) return;
+
+  const baseModel =
+    card.querySelector('.choose-model')?.dataset.model || '';
+
+  const activeVersion =
+    card.querySelector('.version.active');
+
+  const versionLabel =
+    activeVersion?.dataset.label ||
+    card.querySelector('.version-label')?.textContent?.trim() ||
+    '';
+
+  const versionPrice =
+    activeVersion?.dataset.price ||
+    card.querySelector('.model-price strong')
+      ?.textContent?.replace(/[^0-9]/g, '') ||
+    '';
+
+  chosenModel =
+    baseModel +
+    (versionLabel ? ' — ' + versionLabel : '') +
+    (
+      versionPrice
+        ? ' — R$ ' +
+          Number(versionPrice).toLocaleString('pt-BR')
+        : ''
+    );
+
+  if (selectedModel) {
+    selectedModel.textContent = chosenModel
+      ? 'Modelo selecionado: ' + chosenModel
+      : 'Nenhum modelo selecionado — podemos definir juntos.';
+  }
+
+  closeDemo();
+
+  document.getElementById('contato')?.scrollIntoView({
+    behavior: reduceMotion ? 'auto' : 'smooth'
+  });
+
+  window.setTimeout(() => {
+    document.getElementById('lead-name')?.focus({
+      preventScroll: true
+    });
+  }, reduceMotion ? 0 : 450);
+}
+
+document.querySelectorAll('.choose-model').forEach(button => {
+  button.addEventListener('click', () => {
+    chooseCard(button.closest('.model-card'));
+  });
+});
+
+demoChoose?.addEventListener('click', () => {
+  chooseCard(activeCard);
+});
+
+
+/* =========================================================
+   12. FORMULÁRIO — CONTATO PELO WHATSAPP
+========================================================= */
+
+const form = document.getElementById('lead-form');
+
+form?.addEventListener('submit', event => {
+  event.preventDefault();
+
+  const name =
+    document.getElementById('lead-name')?.value.trim() || '';
+
+  const company =
+    document.getElementById('lead-company')?.value.trim() || '';
+
+  const phone =
+    document.getElementById('lead-phone')?.value.trim() || '';
+
+  const need =
+    document.getElementById('lead-need')?.value || '';
+
+  if (
+    name.length < 2 ||
+    company.length < 2 ||
+    phone.replace(/\D/g, '').length < 8
+  ) {
+    alert('Confira seu nome, empresa e WhatsApp com DDD.');
+    return;
+  }
+
+  const message = [
+    'Olá, WVM Lab! Quero conversar sobre um projeto.',
+    'Nome: ' + name,
+    'Empresa/projeto: ' + company,
+    'Meu WhatsApp: ' + phone,
+    'Interesse: ' + need,
+    'Modelo/versão: ' + (chosenModel || 'Ainda não escolhi')
+  ].join('\n');
+
+  const whatsappURL =
+    'https://wa.me/5541985211280?text=' +
+    encodeURIComponent(message);
+
+  window.open(
+    whatsappURL,
+    '_blank',
+    'noopener,noreferrer'
+  );
+});
+
+
+/* =========================================================
+   13. FUNDO TECNOLÓGICO — REDE DIGITAL
+========================================================= */
+
+(() => {
+  const motionPreference = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+  );
+
+  // Respeita a preferência de movimento reduzido.
+  if (motionPreference.matches) return;
+
+  // Impede a criação de canvas duplicado.
+  if (document.getElementById('wvm-network-bg')) return;
+
+  const canvas = document.createElement('canvas');
+
+  canvas.id = 'wvm-network-bg';
+  canvas.setAttribute('aria-hidden', 'true');
+
+  Object.assign(canvas.style, {
+    position: 'fixed',
+    inset: '0',
+    width: '100%',
+    height: '100%',
+    display: 'block',
+    pointerEvents: 'none',
+    zIndex: '0',
+    opacity: '0.48'
+  });
+
+  document.body.prepend(canvas);
+
+  const ctx = canvas.getContext('2d', {
+    alpha: true
+  });
+
+  if (!ctx) {
+    canvas.remove();
+    return;
+  }
+
+  let width = 0;
+  let height = 0;
+  let particles = [];
+  let animationId = null;
+  let pixelRatio = 1;
+
+  const connectionDistance = 135;
+
+  function getParticleCount() {
+    const area = width * height;
+
+    return Math.min(
+      85,
+      Math.max(28, Math.floor(area / 17000))
+    );
+  }
+
+  function resizeCanvas() {
+    pixelRatio = Math.min(
+      window.devicePixelRatio || 1,
+      2
+    );
+
+    width = window.innerWidth;
+    height = window.innerHeight;
+
+    canvas.width = Math.round(width * pixelRatio);
+    canvas.height = Math.round(height * pixelRatio);
+
+    ctx.setTransform(
+      pixelRatio,
+      0,
+      0,
+      pixelRatio,
+      0,
+      0
+    );
+
+    particles = Array.from(
+      { length: getParticleCount() },
+      () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.30,
+        vy: (Math.random() - 0.5) * 0.30,
+        radius: Math.random() * 1.2 + 0.6
+      })
+    );
+
+    drawNetwork();
+  }
+
+  function drawNetwork() {
+    ctx.clearRect(0, 0, width, height);
+
+    for (let i = 0; i < particles.length; i++) {
+      const particle = particles[i];
+
+      particle.x += particle.vx;
+      particle.y += particle.vy;
+
+      if (particle.x <= 0 || particle.x >= width) {
+        particle.vx *= -1;
+        particle.x = Math.max(0, Math.min(width, particle.x));
+      }
+
+      if (particle.y <= 0 || particle.y >= height) {
+        particle.vy *= -1;
+        particle.y = Math.max(0, Math.min(height, particle.y));
+      }
+
+      // Pontos luminosos.
+      ctx.beginPath();
+
+      ctx.arc(
+        particle.x,
+        particle.y,
+        particle.radius,
+        0,
+        Math.PI * 2
+      );
+
+      ctx.fillStyle = 'rgba(74, 222, 166, 0.72)';
+      ctx.fill();
+
+      // Linhas entre pontos próximos.
+      for (let j = i + 1; j < particles.length; j++) {
+        const other = particles[j];
+
+        const dx = particle.x - other.x;
+        const dy = particle.y - other.y;
+        const distance = Math.hypot(dx, dy);
+
+        if (distance < connectionDistance) {
+          const opacity =
+            (1 - distance / connectionDistance) * 0.20;
+
           ctx.beginPath();
-          ctx.moveTo(a.x, a.y);
-          ctx.lineTo(b.x, b.y);
+          ctx.moveTo(particle.x, particle.y);
+          ctx.lineTo(other.x, other.y);
+
+          ctx.strokeStyle =
+            `rgba(53, 211, 155, ${opacity})`;
+
+          ctx.lineWidth = 0.7;
           ctx.stroke();
         }
       }
     }
+  }
 
-    for (let i = 0; i < pontos.length; i++) {
-      const p = pontos[i];
-      const brilho = ponteiro.ativo
-        ? Math.max(0, 1 - Math.hypot(p.x - ponteiro.x, p.y - ponteiro.y) / raioInteracao)
-        : 0;
-      ctx.fillStyle =
-        brilho > 0.05
-          ? `rgba(16, 185, 129, ${(0.35 + brilho * 0.65).toFixed(3)})`
-          : "rgba(16, 185, 129, 0.35)";
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, 1.6 + brilho * 1.8, 0, Math.PI * 2);
-      ctx.fill();
+  function animate() {
+    if (document.hidden) {
+      animationId = null;
+      return;
     }
 
-    if (!reduzirMovimento) {
-      rafId = requestAnimationFrame(desenharMalha);
+    drawNetwork();
+
+    animationId = requestAnimationFrame(animate);
+  }
+
+  function startAnimation() {
+    if (animationId !== null || document.hidden) return;
+
+    animationId = requestAnimationFrame(animate);
+  }
+
+  function stopAnimation() {
+    if (animationId !== null) {
+      cancelAnimationFrame(animationId);
+      animationId = null;
     }
   }
 
-  const obsHero = new IntersectionObserver(
-    (entries) => {
-      heroVisivel = entries[0]?.isIntersecting ?? true;
-      if (heroVisivel && !reduzirMovimento && !rafId) {
-        rafId = requestAnimationFrame(desenharMalha);
-      }
-    },
-    { threshold: 0.02 }
-  );
-  obsHero.observe(heroSection);
-
-  desenharMalha();
-}
-
-// 8. Copiar e-mail de contato
-const btnCopiar = document.getElementById("btn-copiar-email");
-
-if (btnCopiar) {
-  btnCopiar.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText("contato.wvmlab@gmail.com");
-      btnCopiar.textContent = "Copiado!";
-    } catch {
-      btnCopiar.textContent = "contato.wvmlab@gmail.com";
+  function handleVisibilityChange() {
+    if (document.hidden) {
+      stopAnimation();
+    } else {
+      startAnimation();
     }
-    setTimeout(() => {
-      btnCopiar.textContent = "Copiar";
-    }, 2000);
+  }
+
+  function handleMotionChange(event) {
+    if (event.matches) {
+      stopAnimation();
+      canvas.remove();
+    } else if (!canvas.isConnected) {
+      document.body.prepend(canvas);
+      resizeCanvas();
+      startAnimation();
+    }
+  }
+
+  window.addEventListener('resize', resizeCanvas, {
+    passive: true
   });
-}
+
+  document.addEventListener(
+    'visibilitychange',
+    handleVisibilityChange
+  );
+
+  if (motionPreference.addEventListener) {
+    motionPreference.addEventListener(
+      'change',
+      handleMotionChange
+    );
+  } else {
+    motionPreference.addListener(handleMotionChange);
+  }
+
+  resizeCanvas();
+  startAnimation();
+
+})();
